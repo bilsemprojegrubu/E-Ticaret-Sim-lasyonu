@@ -118,7 +118,7 @@
     "kontrol_et": true
   },
   "sahis_sgk_aylik_kurus": {
-    "deger": 720000,
+    "deger": 350000,
     "birim": "kuruş/ay",
     "aciklama": "Şahıs işletmesi sahibinin SGK/Bağ-Kur primi aylık (tahmin).",
     "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",

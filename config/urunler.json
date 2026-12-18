@@ -363,7 +363,7 @@
         "kategori": "dijital",
         "tip": "dijital",
         "kdv": "g20",
-        "temel_talep": 45,
+        "temel_talep": 18,
         "fiyat_pazar_kurus": 90000,
         "maliyet_kurus": 0,
         "fiyat_duyarlilik": 1.6,

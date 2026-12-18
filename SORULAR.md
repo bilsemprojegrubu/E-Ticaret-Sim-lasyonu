@@ -25,3 +25,11 @@ Varyant (beden/renk), tekrar alım ve sadakat, sepet büyütme, e-posta pazarlam
 - `organik_baslangic` değerleri 8 ila 24 kat yükseltildi (kendi site 0,012; pazaryeri A 0,05; B 0,035; sosyal 0,015). PDF'te bu sayılar yok, tahminimdir. Gerçek pazaryeri verisiyle doğrulanmalı. Ayrıntı: `docs/denge.md`.
 - Bağ-Kur primi 7.200 TL/ay tahmini yıllık gideri ağırlaştırıyor. Gerçek tutar kontrol edilmeli.
 - `temizlik` hizmet ürünü bot stratejisinde sipariş almıyor, hizmet modeli ayrıca incelenmeli.
+
+## Ekonomi dengesi, ikinci geçiş (hepsi tahmin, doğrulanmalı)
+- `organik_baslangic`: pazaryeri_a 0,3, pazaryeri_b 0,2, kendi_site 0,08, sosyal 0,07. Gerçek pazar payı verisi yok.
+- Şahıs SGK primi aylık 3.500 TL. Güncel gerçek tutar kontrol edilmeli.
+- Güven artış hızları (`itibar.json`): günlük 0,004, sipariş başına 0,002, yorum başına 0,003.
+- `kurs.temel_talep` 18.
+- Kriz sonrası güven toparlanması (`kriz_toparlanma_gun`) PDF'te var, motorda yok.
+- Tedarikçi borcu gecikme faizi hangi oranı kullanmalı?

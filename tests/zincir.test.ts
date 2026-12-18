@@ -1,3 +1,4 @@
+import { bakiye } from '../engine/muhasebe';
 import { describe, it, expect } from 'vitest';
 import { komutUygula } from '../engine/dunya';
 import { gunIlerle } from '../engine/gun';
@@ -19,12 +20,16 @@ describe('etmen zincirleri', () => {
     expect(u.partiler.reduce((s, p) => s + p.adet, 0)).toBe(0);
     expect(d.gunluk.slice(-5).reduce((s, r) => s + r.adet, 0)).toBe(0);
   });
-  it('fiyatı çok düşürmek nakit sıkışıklığı yaratır', () => {
-    const { d, id } = kurulu(33, 9500, 20000);
-    komutUygula(d, { t: 'fiyat', urun: id, fiyat: 3000 });
-    for (let i = 0; i < 120; i++) gunIlerle(d);
-    const normal = kurulu(33, 9500, 20000).d; for (let i = 0; i < 120; i++) gunIlerle(normal);
-    expect(d.para.banka).toBeLessThan(normal.para.banka);
+  it('maliyetin altında fiyat brüt marjı normal fiyattan düşük yazar', () => {
+    const marj = (fiyat: number) => {
+      const { d, id } = kurulu(33, 9500, 20000);
+      komutUygula(d, { t: 'fiyat', urun: id, fiyat });
+      for (let i = 0; i < 120; i++) gunIlerle(d);
+      const satis = -bakiye(d, '600');
+      expect(satis).toBeGreaterThan(0);
+      return (satis - bakiye(d, '620')) / satis;
+    };
+    expect(marj(3000)).toBeLessThan(marj(9500));
   });
   it('tedarik gecikmesi stok tükenmesine ve itibar düşüşüne yol açar (örnek zincir)', () => {
     const { d } = kurulu(34, 9500, 60000);

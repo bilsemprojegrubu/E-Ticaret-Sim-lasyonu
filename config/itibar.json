@@ -109,7 +109,7 @@
     "kontrol_et": true
   },
   "guven_artis_gunluk": {
-    "deger": 0.0012,
+    "deger": 0.004,
     "birim": "değer/gün",
     "aciklama": "Güven değeri yavaş artar: günlük artış (tamamlanan sipariş başına ek).",
     "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
@@ -118,7 +118,7 @@
     "kontrol_et": true
   },
   "guven_siparis_basina": {
-    "deger": 0.0004,
+    "deger": 0.002,
     "birim": "değer",
     "aciklama": "Tamamlanan her sipariş güveni bu kadar artırır.",
     "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
@@ -127,7 +127,7 @@
     "kontrol_et": true
   },
   "guven_yorum_basina": {
-    "deger": 0.0008,
+    "deger": 0.003,
     "birim": "değer",
     "aciklama": "Olumlu yorum güveni bu kadar artırır.",
     "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
