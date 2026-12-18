@@ -1,0 +1,199 @@
+{
+  "_aciklama": "Tedarikçi profilleri (bölüm 10.4). Ürün kartı kendi taban değerlerini yazar, profil çarpar.",
+  "profiller": {
+    "deger": {
+      "ekonomik": {
+        "ad": "Ekonomik Toptan",
+        "fiyat_carpan": 0.88,
+        "min_carpan": 2,
+        "sure_carpan": 1.5,
+        "guvenilirlik": 0.78,
+        "hatali_parti": 0.06,
+        "odeme": "pesin",
+        "iskonto": [
+          [
+            200,
+            0.03
+          ],
+          [
+            500,
+            0.06
+          ]
+        ]
+      },
+      "dengeli": {
+        "ad": "Dengeli Tedarik",
+        "fiyat_carpan": 1,
+        "min_carpan": 1,
+        "sure_carpan": 1,
+        "guvenilirlik": 0.9,
+        "hatali_parti": 0.03,
+        "odeme": "vade30",
+        "iskonto": [
+          [
+            200,
+            0.02
+          ],
+          [
+            500,
+            0.04
+          ]
+        ]
+      },
+      "premium": {
+        "ad": "Premium Tedarik",
+        "fiyat_carpan": 1.15,
+        "min_carpan": 0.5,
+        "sure_carpan": 0.6,
+        "guvenilirlik": 0.97,
+        "hatali_parti": 0.01,
+        "odeme": "vade30",
+        "iskonto": [
+          [
+            200,
+            0.01
+          ],
+          [
+            500,
+            0.03
+          ]
+        ]
+      }
+    },
+    "birim": "",
+    "aciklama": "Üç tedarikçi profili. Güvenilirlik = zamanında gelme olasılığı; hatalı parti = kalite olasılığı; ödeme: peşin ya da vadeli.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gecikme_gun_araligi": {
+    "deger": [
+      1,
+      10
+    ],
+    "birim": "gün",
+    "aciklama": "Gecikme olursa gecikme süresi aralığı (gün).",
+    "kaynak": "Görev metni, bölüm 11",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "vade_gun": {
+    "deger": 30,
+    "birim": "gün",
+    "aciklama": "Vadeli tedarikte ödeme gecikmesi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "vade_fiyat_farki": {
+    "deger": 0.03,
+    "birim": "oran",
+    "aciklama": "Vadeli alımda peşine göre fiyat farkı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "toplu_indirim_basamak": {
+    "deger": true,
+    "birim": "",
+    "aciklama": "Toplu alımda birim fiyat düşer.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "on_siparis_vazgecme_gunluk": {
+    "deger": 0.08,
+    "birim": "oran/gün",
+    "aciklama": "Stok bitince ön sipariş açıksa bekleyen müşterinin günlük vazgeçme oranı.",
+    "kaynak": "Görev metni, bölüm 10.4",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "stok_tasima_gunluk_orani": {
+    "deger": 0.0006,
+    "birim": "oran/gün",
+    "aciklama": "Depolama maliyeti: stok değerinin günlük oranı (ev içi saklamada düşük).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "depo_kira_aylik_kurus": {
+    "deger": 250000,
+    "birim": "kuruş/ay",
+    "aciklama": "Ayrı depo kiralanırsa aylık kira.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "depo_kapasite_adet": {
+    "deger": 3000,
+    "birim": "adet",
+    "aciklama": "Ev içi saklama kapasitesi (adet, ürünlerin toplamı).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "depo_kapasite_depo_adet": {
+    "deger": 30000,
+    "birim": "adet",
+    "aciklama": "Kiralık depo kapasitesi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "stok_sigorta_oran_yillik": {
+    "deger": 0.006,
+    "birim": "oran/yıl",
+    "aciklama": "Stok sigortası: stok değerinin yıllık oranı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "olu_stok_gun": {
+    "deger": 120,
+    "birim": "gün",
+    "aciklama": "Bu kadar gündür satılmayan stok \"ölü stok\" sayılır.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "indirimle_eritme_sinir": {
+    "deger": 0.4,
+    "birim": "oran",
+    "aciklama": "İndirimle eritmede uygulanabilecek en yüksek indirim.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "guvenlik_stogu_gun": {
+    "deger": 3,
+    "birim": "gün",
+    "aciklama": "Yeniden sipariş noktası gösteriminde varsayılan güvenlik stoğu (talep günü).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "hatali_parti_iade_orani": {
+    "deger": 0.25,
+    "birim": "oran",
+    "aciklama": "Hatalı partinin müşteriye giden kısmında şikayet/iade oranı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}

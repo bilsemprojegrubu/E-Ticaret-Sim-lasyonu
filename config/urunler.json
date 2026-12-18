@@ -1,0 +1,594 @@
+{
+  "_aciklama": "Ürün kartları (bölüm 4-A, 7 aşama). Gerçek marka yok.",
+  "urunler": {
+    "deger": {
+      "su": {
+        "ad": "Damacana su (19 L)",
+        "kategori": "gida",
+        "tip": "fiziksel",
+        "kdv": "g10",
+        "temel_talep": 220,
+        "fiyat_pazar_kurus": 9500,
+        "maliyet_kurus": 4800,
+        "fiyat_duyarlilik": 0.4,
+        "mevsim": [
+          0.8,
+          0.8,
+          0.85,
+          0.95,
+          1.1,
+          1.3,
+          1.5,
+          1.5,
+          1.2,
+          0.95,
+          0.85,
+          0.8
+        ],
+        "hafta": [
+          1,
+          0.95,
+          0.95,
+          1,
+          1.1,
+          1.2,
+          1.15
+        ],
+        "kampanya_ilgisi": {
+          "sevgililer": 0,
+          "black_friday": 0.2,
+          "on_bir_on_bir": 0.2,
+          "ramazan": 0.6,
+          "kurban_bayrami": 0.3,
+          "ramazan_bayrami": 0.3,
+          "anneler_gunu": 0,
+          "okul_donemi": 0.1,
+          "yeni_yil": 0.1,
+          "yaz_kis_gecisi_bahar": 0,
+          "yaz_kis_gecisi_sonbahar": 0
+        },
+        "agirlik_kg": 19.5,
+        "boyut_cm": [
+          28,
+          28,
+          50
+        ],
+        "iade_orani": [
+          0.01,
+          0.02
+        ],
+        "yeniden_satilabilir": 0,
+        "fire": {
+          "kirilma": 0.004,
+          "calinma": 0.0005,
+          "raf_omru_gun": 120
+        },
+        "min_adet_tedarik": 40,
+        "tedarik_sure_gun": 3,
+        "kalite_beklentisi": 0.8,
+        "sepet_adedi_ort": 1.8,
+        "cayma_istisnasi": "bozulabilir_gida",
+        "trend_yillik": 0.02,
+        "iyilesme_hafif": 1
+      },
+      "elbise": {
+        "ad": "Yazlık elbise",
+        "kategori": "giyim",
+        "tip": "fiziksel",
+        "kdv": "g10",
+        "temel_talep": 90,
+        "fiyat_pazar_kurus": 65000,
+        "maliyet_kurus": 26000,
+        "fiyat_duyarlilik": 2.2,
+        "mevsim": [
+          0.5,
+          0.5,
+          0.8,
+          1.2,
+          1.7,
+          2.2,
+          2,
+          1.6,
+          1,
+          0.6,
+          0.5,
+          0.5
+        ],
+        "hafta": [
+          1,
+          0.95,
+          0.95,
+          1,
+          1.1,
+          1.2,
+          1.15
+        ],
+        "kampanya_ilgisi": {
+          "sevgililer": 0.5,
+          "black_friday": 1,
+          "on_bir_on_bir": 1,
+          "ramazan": 0.3,
+          "kurban_bayrami": 0.4,
+          "ramazan_bayrami": 0.8,
+          "anneler_gunu": 0.6,
+          "okul_donemi": 0.2,
+          "yeni_yil": 0.7,
+          "yaz_kis_gecisi_bahar": 1,
+          "yaz_kis_gecisi_sonbahar": 0.5
+        },
+        "agirlik_kg": 0.4,
+        "boyut_cm": [
+          30,
+          25,
+          5
+        ],
+        "iade_orani": [
+          0.2,
+          0.3
+        ],
+        "yeniden_satilabilir": 0.75,
+        "fire": {
+          "kirilma": 0,
+          "calinma": 0.001,
+          "raf_omru_gun": null
+        },
+        "min_adet_tedarik": 30,
+        "tedarik_sure_gun": 10,
+        "kalite_beklentisi": 1,
+        "sepet_adedi_ort": 1.3,
+        "cayma_istisnasi": null,
+        "trend_yillik": 0.05,
+        "varyantlar": {
+          "beden": {
+            "XS": 0.08,
+            "S": 0.22,
+            "M": 0.32,
+            "L": 0.24,
+            "XL": 0.14
+          },
+          "renk": {
+            "siyah": 0.4,
+            "beyaz": 0.3,
+            "mavi": 0.3
+          },
+          "beden_iade_carpani": 1
+        }
+      },
+      "kilif": {
+        "ad": "Telefon kılıfı",
+        "kategori": "aksesuar",
+        "tip": "fiziksel",
+        "kdv": "g20",
+        "temel_talep": 260,
+        "fiyat_pazar_kurus": 18000,
+        "maliyet_kurus": 3800,
+        "fiyat_duyarlilik": 2,
+        "mevsim": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1.05,
+          1.05,
+          1,
+          1.1,
+          1,
+          1.2,
+          1.3
+        ],
+        "hafta": [
+          1,
+          0.95,
+          0.95,
+          1,
+          1.1,
+          1.2,
+          1.15
+        ],
+        "kampanya_ilgisi": {
+          "sevgililer": 0.4,
+          "black_friday": 1,
+          "on_bir_on_bir": 1,
+          "ramazan": 0.1,
+          "kurban_bayrami": 0.1,
+          "ramazan_bayrami": 0.2,
+          "anneler_gunu": 0.2,
+          "okul_donemi": 0.3,
+          "yeni_yil": 0.6,
+          "yaz_kis_gecisi_bahar": 0,
+          "yaz_kis_gecisi_sonbahar": 0
+        },
+        "agirlik_kg": 0.05,
+        "boyut_cm": [
+          18,
+          10,
+          2
+        ],
+        "iade_orani": [
+          0.03,
+          0.06
+        ],
+        "yeniden_satilabilir": 0.9,
+        "fire": {
+          "kirilma": 0.001,
+          "calinma": 0.001,
+          "raf_omru_gun": null
+        },
+        "min_adet_tedarik": 100,
+        "tedarik_sure_gun": 12,
+        "kalite_beklentisi": 0.9,
+        "sepet_adedi_ort": 1.2,
+        "cayma_istisnasi": null,
+        "trend_yillik": 0
+      },
+      "elektronik": {
+        "ad": "Elektronik aksesuar (kulaklık)",
+        "kategori": "elektronik",
+        "tip": "fiziksel",
+        "kdv": "g20",
+        "temel_talep": 120,
+        "fiyat_pazar_kurus": 85000,
+        "maliyet_kurus": 52000,
+        "fiyat_duyarlilik": 2.4,
+        "mevsim": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1.05,
+          1.1,
+          1.5,
+          1.4
+        ],
+        "hafta": [
+          1,
+          0.95,
+          0.95,
+          1,
+          1.1,
+          1.2,
+          1.15
+        ],
+        "kampanya_ilgisi": {
+          "sevgililer": 0.3,
+          "black_friday": 1,
+          "on_bir_on_bir": 1,
+          "ramazan": 0.1,
+          "kurban_bayrami": 0.1,
+          "ramazan_bayrami": 0.3,
+          "anneler_gunu": 0.3,
+          "okul_donemi": 0.5,
+          "yeni_yil": 0.8,
+          "yaz_kis_gecisi_bahar": 0,
+          "yaz_kis_gecisi_sonbahar": 0
+        },
+        "agirlik_kg": 0.3,
+        "boyut_cm": [
+          20,
+          15,
+          8
+        ],
+        "iade_orani": [
+          0.08,
+          0.1
+        ],
+        "yeniden_satilabilir": 0.6,
+        "fire": {
+          "kirilma": 0.003,
+          "calinma": 0.002,
+          "raf_omru_gun": null
+        },
+        "min_adet_tedarik": 20,
+        "tedarik_sure_gun": 14,
+        "kalite_beklentisi": 1.1,
+        "sepet_adedi_ort": 1.1,
+        "cayma_istisnasi": null,
+        "trend_yillik": 0.03
+      },
+      "kahve": {
+        "ad": "Çekirdek kahve (1 kg)",
+        "kategori": "gida",
+        "tip": "fiziksel",
+        "kdv": "g10",
+        "temel_talep": 110,
+        "fiyat_pazar_kurus": 62000,
+        "maliyet_kurus": 34000,
+        "fiyat_duyarlilik": 1,
+        "mevsim": [
+          1.2,
+          1.1,
+          1,
+          0.9,
+          0.85,
+          0.8,
+          0.8,
+          0.8,
+          0.95,
+          1.1,
+          1.25,
+          1.3
+        ],
+        "hafta": [
+          1,
+          0.95,
+          0.95,
+          1,
+          1.1,
+          1.2,
+          1.15
+        ],
+        "kampanya_ilgisi": {
+          "sevgililer": 0.3,
+          "black_friday": 0.6,
+          "on_bir_on_bir": 0.5,
+          "ramazan": 0.2,
+          "kurban_bayrami": 0.2,
+          "ramazan_bayrami": 0.5,
+          "anneler_gunu": 0.3,
+          "okul_donemi": 0.1,
+          "yeni_yil": 0.7,
+          "yaz_kis_gecisi_bahar": 0,
+          "yaz_kis_gecisi_sonbahar": 0.2
+        },
+        "agirlik_kg": 1.1,
+        "boyut_cm": [
+          22,
+          14,
+          8
+        ],
+        "iade_orani": [
+          0.01,
+          0.02
+        ],
+        "yeniden_satilabilir": 0,
+        "fire": {
+          "kirilma": 0.001,
+          "calinma": 0.0008,
+          "raf_omru_gun": 240
+        },
+        "min_adet_tedarik": 20,
+        "tedarik_sure_gun": 7,
+        "kalite_beklentisi": 1,
+        "sepet_adedi_ort": 1.5,
+        "cayma_istisnasi": "bozulabilir_gida",
+        "trend_yillik": 0.04
+      },
+      "kurs": {
+        "ad": "Dijital kurs (video)",
+        "kategori": "dijital",
+        "tip": "dijital",
+        "kdv": "g20",
+        "temel_talep": 45,
+        "fiyat_pazar_kurus": 90000,
+        "maliyet_kurus": 0,
+        "fiyat_duyarlilik": 1.6,
+        "mevsim": [
+          1.4,
+          1.2,
+          1,
+          0.9,
+          0.9,
+          0.8,
+          0.8,
+          0.9,
+          1.4,
+          1.2,
+          1.1,
+          1
+        ],
+        "hafta": [
+          1.1,
+          1.1,
+          1.05,
+          1.05,
+          1,
+          0.85,
+          0.85
+        ],
+        "kampanya_ilgisi": {
+          "sevgililer": 0,
+          "black_friday": 1,
+          "on_bir_on_bir": 0.8,
+          "ramazan": 0,
+          "kurban_bayrami": 0,
+          "ramazan_bayrami": 0,
+          "anneler_gunu": 0,
+          "okul_donemi": 0.8,
+          "yeni_yil": 0.9,
+          "yaz_kis_gecisi_bahar": 0,
+          "yaz_kis_gecisi_sonbahar": 0
+        },
+        "agirlik_kg": 0,
+        "boyut_cm": [
+          0,
+          0,
+          0
+        ],
+        "iade_orani": [
+          0.02,
+          0.05
+        ],
+        "yeniden_satilabilir": 1,
+        "fire": {
+          "kirilma": 0,
+          "calinma": 0,
+          "raf_omru_gun": null
+        },
+        "min_adet_tedarik": 0,
+        "tedarik_sure_gun": 0,
+        "kalite_beklentisi": 1,
+        "sepet_adedi_ort": 1,
+        "cayma_istisnasi": "dijital_acilmis",
+        "trend_yillik": 0.1,
+        "uretim": {
+          "gelistirme_maliyet_kurus": 1800000,
+          "gelistirme_gun": 30,
+          "platform_barindirma_aylik_kurus": 25000,
+          "lisans_gerekir": 0
+        }
+      },
+      "temizlik": {
+        "ad": "Ev temizliği hizmeti",
+        "kategori": "hizmet",
+        "tip": "hizmet",
+        "kdv": "g20",
+        "temel_talep": 35,
+        "fiyat_pazar_kurus": 110000,
+        "maliyet_kurus": 52000,
+        "fiyat_duyarlilik": 1.2,
+        "mevsim": [
+          1,
+          1,
+          1.4,
+          1.5,
+          1.1,
+          1,
+          0.9,
+          0.9,
+          1.1,
+          1.1,
+          1,
+          1.2
+        ],
+        "hafta": [
+          1,
+          1,
+          1,
+          1,
+          1.1,
+          1.3,
+          0.8
+        ],
+        "kampanya_ilgisi": {
+          "sevgililer": 0,
+          "black_friday": 0.2,
+          "on_bir_on_bir": 0.2,
+          "ramazan": 0.9,
+          "kurban_bayrami": 0.5,
+          "ramazan_bayrami": 0.5,
+          "anneler_gunu": 0,
+          "okul_donemi": 0.2,
+          "yeni_yil": 0.5,
+          "yaz_kis_gecisi_bahar": 1,
+          "yaz_kis_gecisi_sonbahar": 0.7
+        },
+        "agirlik_kg": 0,
+        "boyut_cm": [
+          0,
+          0,
+          0
+        ],
+        "iade_orani": [
+          0.03,
+          0.08
+        ],
+        "yeniden_satilabilir": 0,
+        "fire": {
+          "kirilma": 0,
+          "calinma": 0,
+          "raf_omru_gun": null
+        },
+        "min_adet_tedarik": 0,
+        "tedarik_sure_gun": 0,
+        "kalite_beklentisi": 1.1,
+        "sepet_adedi_ort": 1,
+        "cayma_istisnasi": null,
+        "trend_yillik": 0.03,
+        "hizmet": {
+          "kapasite_gun_kisi": 3,
+          "saat_kisi_hizmet": 3,
+          "iptal_orani": 0.06,
+          "gelmeme_orani": 0.03
+        }
+      },
+      "yemek_kutusu": {
+        "ad": "Yemek kutusu aboneliği (haftalık)",
+        "kategori": "abonelik",
+        "tip": "abonelik",
+        "kdv": "g10",
+        "temel_talep": 25,
+        "fiyat_pazar_kurus": 75000,
+        "maliyet_kurus": 42000,
+        "fiyat_duyarlilik": 1.1,
+        "mevsim": [
+          1.1,
+          1,
+          1,
+          1,
+          0.95,
+          0.9,
+          0.85,
+          0.85,
+          1.05,
+          1.1,
+          1.1,
+          1.1
+        ],
+        "hafta": [
+          1.3,
+          1.1,
+          1,
+          1,
+          0.9,
+          0.6,
+          0.7
+        ],
+        "kampanya_ilgisi": {
+          "sevgililer": 0.1,
+          "black_friday": 0.5,
+          "on_bir_on_bir": 0.4,
+          "ramazan": 0.6,
+          "kurban_bayrami": 0.2,
+          "ramazan_bayrami": 0.2,
+          "anneler_gunu": 0.1,
+          "okul_donemi": 0.7,
+          "yeni_yil": 0.6,
+          "yaz_kis_gecisi_bahar": 0,
+          "yaz_kis_gecisi_sonbahar": 0
+        },
+        "agirlik_kg": 4,
+        "boyut_cm": [
+          40,
+          30,
+          20
+        ],
+        "iade_orani": [
+          0.03,
+          0.08
+        ],
+        "yeniden_satilabilir": 0,
+        "fire": {
+          "kirilma": 0.01,
+          "calinma": 0.001,
+          "raf_omru_gun": 4
+        },
+        "min_adet_tedarik": 30,
+        "tedarik_sure_gun": 2,
+        "kalite_beklentisi": 1.1,
+        "sepet_adedi_ort": 1,
+        "cayma_istisnasi": "bozulabilir_gida",
+        "trend_yillik": 0.05,
+        "abonelik": {
+          "donem_gun": 7,
+          "aylik_ayrilma": [
+            0.1,
+            0.18
+          ],
+          "ilk_ay_ayrilma_ek": 0.12,
+          "tekrar_tahsilat_basarisizlik": 0.05
+        }
+      }
+    },
+    "birim": "",
+    "aciklama": "Ürün kartlarının tamamı (her kart: temel talep, fiyat, maliyet, mevsim, iade, fire, tedarik).",
+    "kaynak": "Görev metni bölüm 10.1, 10.3, 10.4; sayısal değerler yaklaşık tahmin",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}

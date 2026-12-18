@@ -1,0 +1,237 @@
+{
+  "_aciklama": "Vergi ve yasal ayarlar (bölüm 10.3). Rakamlar yaklaşık tahmindir, güncel mevzuat için kontrol et.",
+  "kdv": {
+    "deger": {
+      "g1": 0.01,
+      "g10": 0.1,
+      "g20": 0.2
+    },
+    "birim": "",
+    "aciklama": "KDV grupları: %1, %10, %20.",
+    "kaynak": "Görev metni, bölüm 10.3",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "gelir_vergisi_dilimleri": {
+    "deger": [
+      {
+        "ust": 19000000,
+        "oran": 0.15
+      },
+      {
+        "ust": 40000000,
+        "oran": 0.2
+      },
+      {
+        "ust": 150000000,
+        "oran": 0.27
+      },
+      {
+        "ust": 530000000,
+        "oran": 0.35
+      },
+      {
+        "ust": null,
+        "oran": 0.4
+      }
+    ],
+    "birim": "kuruş/oran",
+    "aciklama": "Yıllık gelir vergisi dilimleri (şahıs). Tahmin.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kurumlar_vergisi": {
+    "deger": 0.25,
+    "birim": "oran",
+    "aciklama": "Kurumlar vergisi oranı (şirket).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gecici_vergi_donem_ay": {
+    "deger": 3,
+    "birim": "ay",
+    "aciklama": "Geçici vergi üç ayda bir.",
+    "kaynak": "Görev metni, bölüm 10.3",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "kdv_donem_gun": {
+    "deger": 30,
+    "birim": "gün",
+    "aciklama": "KDV ayda bir ödenir.",
+    "kaynak": "Görev metni, bölüm 10.3",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "eticaret_stopaji": {
+    "deger": 0.01,
+    "birim": "oran",
+    "aciklama": "E-ticaret stopajı (pazaryeri/ödeme aracısı satıcıya yapılan ödemeden keser; yıl sonunda mahsup).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "stopaj_gecerli_kanallar": {
+    "deger": [
+      "pazaryeri"
+    ],
+    "birim": "",
+    "aciklama": "Stopaj uygulanan kanal tipleri (varsayım).",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "asgari_ucret_net_aylik_kurus": {
+    "deger": 2807550,
+    "birim": "kuruş/ay",
+    "aciklama": "2026 net asgari ücret (tahmini).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "isveren_sgk_orani": {
+    "deger": 0.2175,
+    "birim": "oran",
+    "aciklama": "İşveren SGK payı brüt ücret üzerinden (tahmin).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "isci_kesinti_orani": {
+    "deger": 0.15,
+    "birim": "oran",
+    "aciklama": "İşçi payı + damga + gelir vergisi kesintileri toplamı brüt üstünden; net→brüt çevirimi için (tahmin).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "sahis_sgk_aylik_kurus": {
+    "deger": 720000,
+    "birim": "kuruş/ay",
+    "aciklama": "Şahıs işletmesi sahibinin SGK/Bağ-Kur primi aylık (tahmin).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kurulus_sahis_kurus": {
+    "deger": 150000,
+    "birim": "kuruş",
+    "aciklama": "Şahıs işletmesi açılış giderleri (tahmin).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kurulus_limited_kurus": {
+    "deger": 1400000,
+    "birim": "kuruş",
+    "aciklama": "Limited şirket kuruluş giderleri (tahmin).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "limited_sermaye_kurus": {
+    "deger": 5000000,
+    "birim": "kuruş",
+    "aciklama": "Limited şirket asgari sermaye (tahmin).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "muhasebeci_aylik_kurus": {
+    "deger": 180000,
+    "birim": "kuruş/ay",
+    "aciklama": "Mali müşavir aylık ücreti.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gecikme_faizi_aylik": {
+    "deger": 0.045,
+    "birim": "oran/ay",
+    "aciklama": "Vergi gecikme zammı aylık oranı (tahmin).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "vergi_ceza_carpani": {
+    "deger": 0.5,
+    "birim": "çarpan",
+    "aciklama": "Eksik/zamansız beyanda vergi ziyaı cezası katı (tahmin).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "fatura_zorunlu_eticaret": {
+    "deger": true,
+    "birim": "",
+    "aciklama": "E-ticarette fatura/e-arşiv zorunludur (varsayım).",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "cayma_hakki_gun": {
+    "deger": 14,
+    "birim": "gün",
+    "aciklama": "Mesafeli satışta cayma hakkı süresi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": true
+  },
+  "cayma_istisnalari": {
+    "deger": [
+      "dijital_acilmis",
+      "kisiye_ozel",
+      "bozulabilir_gida",
+      "hijyen_acilmis"
+    ],
+    "birim": "",
+    "aciklama": "Cayma hakkı istisnası olan ürün türleri.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "mal_ihrac_gumruk": {
+    "deger": {
+      "ab": 0,
+      "cin": 0.12,
+      "abd": 0.08
+    },
+    "birim": "oran",
+    "aciklama": "İthalatta gümrük vergisi oranları (örnek).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "asgari_ucret_arti_tarih_ay": {
+    "deger": 1,
+    "birim": "",
+    "aciklama": "Asgari ücret artışı ayı.",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  }
+}

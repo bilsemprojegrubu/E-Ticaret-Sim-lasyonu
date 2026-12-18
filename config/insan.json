@@ -1,0 +1,316 @@
+{
+  "_aciklama": "Zaman, uyku, enerji ve çalışan etmeni (bölüm 10.7). Hepsi ayardan kapatılabilir.",
+  "etkin": {
+    "deger": true,
+    "birim": "",
+    "aciklama": "İnsan etmeni açık/kapalı (kullanıcı ayarı da vardır).",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "enerji_alt": {
+    "deger": 0,
+    "birim": "",
+    "aciklama": "Enerji alt sınırı.",
+    "kaynak": "Görev metni, bölüm 10.7",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "enerji_ust": {
+    "deger": 100,
+    "birim": "",
+    "aciklama": "Enerji üst sınırı.",
+    "kaynak": "Görev metni, bölüm 10.7",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "uyku_ideal_alt_saat": {
+    "deger": 7,
+    "birim": "saat",
+    "aciklama": "İdeal uyku alt sınırı.",
+    "kaynak": "Görev metni, bölüm 10.7",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "uyku_ideal_ust_saat": {
+    "deger": 9,
+    "birim": "saat",
+    "aciklama": "İdeal uyku üst sınırı.",
+    "kaynak": "Görev metni, bölüm 10.7",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "baslangic_enerji": {
+    "deger": 80,
+    "birim": "puan",
+    "aciklama": "Başlangıç enerjisi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "enerji_yenilenme_ideal": {
+    "deger": 30,
+    "birim": "puan",
+    "aciklama": "İdeal uykuda günlük enerji yenilenmesi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "enerji_tuketim_is_saat": {
+    "deger": 5,
+    "birim": "puan/saat",
+    "aciklama": "İşletme işi için harcanan her saat enerji tüketimi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "enerji_dinlenme_saat": {
+    "deger": 1.5,
+    "birim": "puan/saat",
+    "aciklama": "Dinlenme/aile saati başına enerji kazancı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "uyku_borcu_hata_carpan": {
+    "deger": 1.1,
+    "birim": "çarpan/saat",
+    "aciklama": "Her 1 saat uyku borcu hata olasılığını %10 çarpar (1,1 ile).",
+    "kaynak": "Görev metni, bölüm 10.7",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "uyku_borcu_hasta_artis": {
+    "deger": 0.004,
+    "birim": "oran/saat",
+    "aciklama": "Her saat uyku borcu günlük hastalanma olasılığını bu kadar artırır.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "temel_hata_olasiligi": {
+    "deger": 0.02,
+    "birim": "oran",
+    "aciklama": "İşlem başına temel hata olasılığı (yanlış fiyat girişi, yanlış stok sayımı vb.).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "islem_saat_basi": {
+    "deger": 10,
+    "birim": "işlem/saat",
+    "aciklama": "Bir saatte 10 işlem (ortalama işlem).",
+    "kaynak": "Görev metni, bölüm 10.7",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "islem_sureleri_dakika": {
+    "deger": {
+      "fiyat_degistir": 3,
+      "urun_ekle": 25,
+      "stok_siparis": 10,
+      "reklam_ayar": 8,
+      "yoruma_cevap": 4,
+      "kargo_hazirla": 4,
+      "rapor_incele": 12,
+      "mesaj_cevap": 3,
+      "belge_islem": 15,
+      "kural_yaz": 20
+    },
+    "birim": "dakika",
+    "aciklama": "İşlem türüne göre süre (dakika).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gunluk_saat_toplam": {
+    "deger": 24,
+    "birim": "",
+    "aciklama": "Günün saat sayısı.",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "varsayilan_dagilim": {
+    "deger": {
+      "uyku": 8,
+      "isletme": 6,
+      "yemek": 2,
+      "dinlenme": 4,
+      "aile": 3,
+      "kisisel": 1
+    },
+    "birim": "saat",
+    "aciklama": "Başlangıç saat dağılımı (kullanıcı değiştirir). Toplamı 24.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "tukenmislik_esik_enerji": {
+    "deger": 15,
+    "birim": "puan",
+    "aciklama": "Enerji bunun altında kalırsa tükenmişlik riski.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "tukenmislik_gunluk_olasilik": {
+    "deger": 0.03,
+    "birim": "oran",
+    "aciklama": "Eşik altındayken günlük tükenmişlik olasılığı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "hastalik_kapasite_dusus": {
+    "deger": 0.5,
+    "birim": "çarpan",
+    "aciklama": "Hastalıkta işletme saati kapasite çarpanı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "hizli_karar_kalitesi_dusus_saat": {
+    "deger": 0.03,
+    "birim": "oran/saat",
+    "aciklama": "Her saat uyku borcunda hızlı karar kalitesi düşüşü.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "calisan_tipleri": {
+    "deger": {
+      "depo": {
+        "ad": "Depo/paketleme",
+        "maas_carpan": 1,
+        "kapasite_siparis_gun": 60,
+        "hata": 0.01
+      },
+      "musteri_hizmeti": {
+        "ad": "Müşteri hizmetleri",
+        "maas_carpan": 1.1,
+        "kapasite_mesaj_gun": 80,
+        "hata": 0.015
+      },
+      "pazarlama": {
+        "ad": "Pazarlama",
+        "maas_carpan": 1.3,
+        "kapasite_islem_gun": 40,
+        "hata": 0.02
+      },
+      "muhasebe": {
+        "ad": "Muhasebe",
+        "maas_carpan": 1.4,
+        "kapasite_islem_gun": 40,
+        "hata": 0.01
+      }
+    },
+    "birim": "",
+    "aciklama": "Çalışan tipleri: maaş, günlük kapasite, hata.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "calisan_is_saati": {
+    "deger": 8,
+    "birim": "saat",
+    "aciklama": "Çalışanın günlük iş saati.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "calisan_baslangic_moral": {
+    "deger": 70,
+    "birim": "puan",
+    "aciklama": "Başlangıç morali.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "fazla_mesai_moral_dusus": {
+    "deger": 3,
+    "birim": "puan/saat",
+    "aciklama": "Fazla mesai saati başına moral düşüşü.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "fazla_mesai_hata_artis": {
+    "deger": 0.15,
+    "birim": "oran/saat",
+    "aciklama": "Fazla mesai saati başına hata oranı artışı (çarpan toplamı).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "fazla_mesai_ucret_carpan": {
+    "deger": 1.5,
+    "birim": "çarpan",
+    "aciklama": "Fazla mesai ücret katı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "moral_iyilesme_gunluk": {
+    "deger": 0.5,
+    "birim": "puan/gün",
+    "aciklama": "Normal günde moral iyileşmesi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "istifa_moral_esik": {
+    "deger": 30,
+    "birim": "puan",
+    "aciklama": "Moral bunun altında istifa olasılığı artar.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "ise_alim_maliyet_kurus": {
+    "deger": 250000,
+    "birim": "kuruş",
+    "aciklama": "İşe alım (ilan/mülakat) maliyeti.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "tazminat_aylik_kidem": {
+    "deger": 1,
+    "birim": "maaş/yıl",
+    "aciklama": "Kıdem tazminatı: yıl başına maaş sayısı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}

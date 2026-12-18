@@ -1,0 +1,204 @@
+{
+  "_aciklama": "Oyun modları ve başlangıç ayarları (bölüm 1, 7, 12).",
+  "modlar": {
+    "deger": {
+      "serbest": {
+        "ad": "Serbest",
+        "aciklama": "Hiçbir yardım yok. Dünya kendi kurallarıyla işler."
+      },
+      "ogrenme": {
+        "ad": "Öğrenme",
+        "aciklama": "Sözlük, \"neden böyle oldu\" paneli ve \"eğer yapsaydım\" açık."
+      },
+      "ders": {
+        "ad": "Ders",
+        "aciklama": "Öğretmen paneli, ortak tohum ve doğrulama açık."
+      }
+    },
+    "birim": "",
+    "aciklama": "Üç mod. Varsayılan Serbest.",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "varsayilan_mod": {
+    "deger": "serbest",
+    "birim": "",
+    "aciklama": "İlk açılışta seçilmezse Serbest.",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "varsayilan_gorunum": {
+    "deger": "basit",
+    "birim": "",
+    "aciklama": "Basit/uzman görünüm anahtarı. Basit dilde terimler sözlükten açılır.",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "baslangic_sermaye_kurus": {
+    "deger": 5000000,
+    "birim": "kuruş",
+    "aciklama": "Varsayılan başlangıç sermayesi (kullanıcı değiştirir). Sanal TL.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "baslangic_tarihi": {
+    "deger": "2027-01-01",
+    "birim": "",
+    "aciklama": "Oyun başlangıç tarihi.",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "hiz_gun_saniye": {
+    "deger": {
+      "x1": 2,
+      "x5": 0.4,
+      "x30": 0.07
+    },
+    "birim": "saniye/gün",
+    "aciklama": "Oyun hızı: gün başına bekleme (saniye).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": false
+  },
+  "uyari_metni": {
+    "deger": "Bu bir simülasyondur. Buradaki kazanç gerçek hayatta aynı sonucu garanti etmez. Gerçek para yatırmadan önce kendi araştırmanı yap.",
+    "birim": "",
+    "aciklama": "Kapatılamayan uyarı (açılış ekranı ve rapor altlığı).",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "yasak_ayarlar": {
+    "deger": {
+      "otomatik_aksiyon": false,
+      "popup": false,
+      "ipucu_varsayilan": false
+    },
+    "birim": "",
+    "aciklama": "Varsayılan olarak kapalı özellikler. Kullanıcı Ayarlar'dan açar.",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "kalici_kural_ucret_kurus": {
+    "deger": 10,
+    "birim": "kuruş",
+    "aciklama": "Kalıcı kuralın her çalışmasında alınan ücret (işlem başına).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kalici_kural_hata_orani": {
+    "deger": 0.03,
+    "birim": "oran",
+    "aciklama": "Kalıcı kural hata payı: kuralın yanlış uygulanma olasılığı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kalici_kural_maks": {
+    "deger": 12,
+    "birim": "adet",
+    "aciklama": "En çok kalıcı kural sayısı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kredi_tipleri": {
+    "deger": {
+      "esnaf": {
+        "ad": "Esnaf kredisi",
+        "faiz_yillik": 0.42,
+        "vade_ay": 24,
+        "maks_kurus": 50000000,
+        "gecikme_faiz_carpan": 1.5
+      },
+      "tuketici_kk": {
+        "ad": "Kredi kartı borcu",
+        "faiz_yillik": 0.95,
+        "vade_ay": 12,
+        "maks_kurus": 10000000,
+        "gecikme_faiz_carpan": 1.7
+      },
+      "kgf": {
+        "ad": "KGF destekli kredi",
+        "faiz_yillik": 0.35,
+        "vade_ay": 36,
+        "maks_kurus": 150000000,
+        "gecikme_faiz_carpan": 1.3
+      },
+      "yatirimci": {
+        "ad": "Yatırımcıdan sermaye",
+        "faiz_yillik": 0,
+        "vade_ay": 0,
+        "maks_kurus": 60000000,
+        "gecikme_faiz_carpan": 1
+      }
+    },
+    "birim": "",
+    "aciklama": "Kredi türleri ve koşulları (tahmin; teşvik/kredi karşılaştırması için).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "yasak_secenekler": {
+    "deger": {
+      "sahte_yorum": {
+        "ad": "Sahte yorum yazdırmak",
+        "maliyet_kurus": 150000,
+        "puan_artis": 0.4,
+        "yakalanma_yillik": 0.5,
+        "ceza_kurus": 2500000
+      },
+      "sahte_takipci": {
+        "ad": "Sahte takipçi almak",
+        "maliyet_kurus": 80000,
+        "gorunurluk_artis": 0.1,
+        "yakalanma_yillik": 0.4,
+        "ceza_kurus": 0
+      },
+      "faturasiz_satis": {
+        "ad": "Faturasız satış",
+        "vergi_kazanc_orani": 0.2,
+        "yakalanma_yillik": 0.1,
+        "ceza_carpani": 3
+      },
+      "yanıltıcı_indirim": {
+        "ad": "Yanıltıcı indirim (önce fiyat şişir)",
+        "talep_artis": 0.15,
+        "yakalanma_yillik": 0.15,
+        "ceza_kurus": 3000000
+      },
+      "kisisel_veri_satisi": {
+        "ad": "Müşteri verisini satmak",
+        "gelir_kurus": 500000,
+        "yakalanma_yillik": 0.2,
+        "ceza_kurus": 15000000,
+        "guven_dusus": 0.3
+      }
+    },
+    "birim": "",
+    "aciklama": "Etik olmayan seçenekler: gerçek sonuçlarla var; oyun kaçma ipucu vermez (bölüm 12).",
+    "kaynak": "Görev metni bölüm 12 (değerler tahmin)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "_aciklama": "Ödeme yöntemleri (bölüm 4 ek, 10.3). Başlangıç dağılımı: kart %66, havale %26, kapıda %3, diğer %5.",
+  "yontemler": {
+    "deger": {
+      "kart": {
+        "ad": "Kredi/banka kartı",
+        "pay": 0.66,
+        "komisyon": 0.027,
+        "sabit_kurus": 25,
+        "tahsilat_gun": [
+          2,
+          7
+        ],
+        "iade_komisyon_geri": 0,
+        "teslim_reddi": 0
+      },
+      "havale": {
+        "ad": "Havale/EFT",
+        "pay": 0.26,
+        "komisyon": 0,
+        "sabit_kurus": 0,
+        "tahsilat_gun": [
+          0,
+          1
+        ],
+        "iade_komisyon_geri": 1,
+        "teslim_reddi": 0
+      },
+      "kapida": {
+        "ad": "Kapıda ödeme",
+        "pay": 0.03,
+        "komisyon": 0,
+        "sabit_kurus": 0,
+        "tahsilat_gun": [
+          7,
+          14
+        ],
+        "iade_komisyon_geri": 1,
+        "teslim_reddi": 0.08
+      },
+      "diger": {
+        "ad": "Diğer (cüzdan vb.)",
+        "pay": 0.05,
+        "komisyon": 0.02,
+        "sabit_kurus": 25,
+        "tahsilat_gun": [
+          1,
+          3
+        ],
+        "iade_komisyon_geri": 0,
+        "teslim_reddi": 0
+      }
+    },
+    "birim": "",
+    "aciklama": "Her yöntemin komisyonu, tahsilat gecikmesi, iade şekli ve teslim reddi riski ayrı. Başlangıç payları metinden.",
+    "kaynak": "Görev metni, bölüm 4-S",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "komisyon_alt": {
+    "deger": 0.02,
+    "birim": "",
+    "aciklama": "Ödeme komisyonu alt sınırı (kartta).",
+    "kaynak": "Görev metni, bölüm 10.3",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "komisyon_ust": {
+    "deger": 0.035,
+    "birim": "",
+    "aciklama": "Ödeme komisyonu üst sınırı.",
+    "kaynak": "Görev metni, bölüm 10.3",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "taksit_ek_komisyon": {
+    "deger": {
+      "t1": 0,
+      "t3": 0.012,
+      "t6": 0.025,
+      "t9": 0.035
+    },
+    "birim": "oran",
+    "aciklama": "Taksit seçeneği eklenince komisyon artar.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kapida_odeme_bedeli_kurus": {
+    "deger": 1400,
+    "birim": "kuruş",
+    "aciklama": "Kapıda ödemede kargo firmasına ödenen ek hizmet bedeli.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "chargeback_cezasi_kurus": {
+    "deger": 15000,
+    "birim": "kuruş",
+    "aciklama": "Ödeme itirazında banka masrafı/ceza (sipariş başına).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "odeme_saglayici_kesinti_gun": {
+    "deger": [
+      0.25,
+      1
+    ],
+    "birim": "gün",
+    "aciklama": "Ödeme sağlayıcı kesintisinde (ort. gün) süre aralığı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}

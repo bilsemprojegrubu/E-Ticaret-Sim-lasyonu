@@ -1,0 +1,47 @@
+{
+  "_aciklama": "Muhasebe (bölüm 4-F, 4-S). Çift taraflı kayıt, Tekdüzen Hesap Planı'na yakın sade plan.",
+  "hesaplar": {
+    "deger": {
+      "100": "Kasa",
+      "102": "Bankalar",
+      "120": "Alıcılar",
+      "121": "Pazaryeri/Ödeme Alacakları",
+      "153": "Ticari Mallar",
+      "190": "Devreden KDV",
+      "191": "İndirilecek KDV",
+      "254": "Taşıtlar ve Demirbaşlar",
+      "300": "Banka Kredileri",
+      "320": "Satıcılar",
+      "321": "Borç Senetleri",
+      "360": "Ödenecek Vergi ve Fonlar",
+      "391": "Hesaplanan KDV",
+      "500": "Sermaye",
+      "570": "Geçmiş Yıllar Kârları",
+      "590": "Dönem Net Kârı",
+      "591": "Dönem Net Zararı",
+      "600": "Yurtiçi Satışlar",
+      "610": "Satıştan İadeler (-)",
+      "620": "Satılan Ticari Mallar Maliyeti (-)",
+      "632": "Genel Yönetim Giderleri (-)",
+      "689": "Diğer Olağandışı Gider ve Zararlar",
+      "760": "Pazarlama Giderleri (-)",
+      "770": "Genel Yönetim Giderleri",
+      "780": "Finansman Giderleri"
+    },
+    "birim": "",
+    "aciklama": "Hesap planı (özet).",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "kdv_beyan_gun": {
+    "deger": 26,
+    "birim": "gün",
+    "aciklama": "KDV beyan/ödeme günü (ayın 26'sı); gün sayısı model sabiti.",
+    "kaynak": "Görev metni, bölüm 10.3",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "_aciklama": "Müşteri grupları ve nüfus dağılımı (bölüm 4-B).",
+  "gruplar": {
+    "deger": {
+      "firsatci": {
+        "ad": "Fırsatçı (ucuz arayan)",
+        "pay": 0.28,
+        "fiyat_duyarlilik_katsayi": 1.6,
+        "marka_sadakati": 0.1,
+        "hiz_beklentisi_gun": 6,
+        "yorum_agirligi": 0.5,
+        "tavan_carpan": 0.92,
+        "tekrar_alim": 0.08
+      },
+      "markaci": {
+        "ad": "Markacı",
+        "pay": 0.14,
+        "fiyat_duyarlilik_katsayi": 0.5,
+        "marka_sadakati": 0.9,
+        "hiz_beklentisi_gun": 4,
+        "yorum_agirligi": 0.8,
+        "tavan_carpan": 1.35,
+        "tekrar_alim": 0.18
+      },
+      "acilci": {
+        "ad": "Acılıcı (acele eden)",
+        "pay": 0.16,
+        "fiyat_duyarlilik_katsayi": 0.6,
+        "marka_sadakati": 0.3,
+        "hiz_beklentisi_gun": 1,
+        "yorum_agirligi": 0.5,
+        "tavan_carpan": 1.3,
+        "tekrar_alim": 0.1
+      },
+      "temkinli": {
+        "ad": "Temkinli (yorumlara bakan)",
+        "pay": 0.26,
+        "fiyat_duyarlilik_katsayi": 1,
+        "marka_sadakati": 0.4,
+        "hiz_beklentisi_gun": 4,
+        "yorum_agirligi": 1.6,
+        "tavan_carpan": 1.1,
+        "tekrar_alim": 0.14
+      },
+      "sadik": {
+        "ad": "Sadık",
+        "pay": 0.16,
+        "fiyat_duyarlilik_katsayi": 0.7,
+        "marka_sadakati": 0.8,
+        "hiz_beklentisi_gun": 4,
+        "yorum_agirligi": 0.6,
+        "tavan_carpan": 1.2,
+        "tekrar_alim": 0.35
+      }
+    },
+    "birim": "",
+    "aciklama": "Beş müşteri grubu: pay, fiyat duyarlılığı katsayısı (ürün duyarlılığıyla çarpılır), marka sadakati, hız beklentisi, yorum ağırlığı, ödeme isteği tavanı (pazar ortalamasının katı), tekrar alım eğilimi. Tüm sayılar tahmin.",
+    "kaynak": "Görev metni, bölüm 4-B",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "sadik_baslangic_orani": {
+    "deger": 0,
+    "birim": "oran",
+    "aciklama": "Yeni mağazada başlangıçta sadık müşteri payı: ilk siparişten önce sadık yoktur (pay sipariş geçmişinden birikir).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "cihaz_telefon_payi": {
+    "deger": 0.72,
+    "birim": "oran",
+    "aciklama": "Ziyaretçilerin telefondan gelen payı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "bolge_dagilimi": {
+    "deger": {
+      "yakin": 0.3,
+      "orta": 0.42,
+      "uzak": 0.28
+    },
+    "birim": "oran",
+    "aciklama": "Müşterilerin kargo bölgeleri (şehir dağılımının sadeleştirilmiş hali).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "yas_dagilimi": {
+    "deger": {
+      "y18_24": 0.22,
+      "y25_34": 0.34,
+      "y35_49": 0.3,
+      "y50": 0.14
+    },
+    "birim": "oran",
+    "aciklama": "Yaş grupları payları.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gelir_dagilimi": {
+    "deger": {
+      "dusuk": 0.35,
+      "orta": 0.5,
+      "yuksek": 0.15
+    },
+    "birim": "oran",
+    "aciklama": "Gelir grupları payları.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gelir_tavan_carpani": {
+    "deger": {
+      "dusuk": 0.85,
+      "orta": 1,
+      "yuksek": 1.3
+    },
+    "birim": "çarpan",
+    "aciklama": "Gelir grubunun ödeme isteği tavanı çarpanı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "yas_sosyal_ilgi": {
+    "deger": {
+      "y18_24": 1.6,
+      "y25_34": 1.2,
+      "y35_49": 0.8,
+      "y50": 0.4
+    },
+    "birim": "çarpan",
+    "aciklama": "Yaş grubunun sosyal medya satın alma eğilimi çarpanı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "vergi_bolge_kargo_carpani": {
+    "deger": {
+      "yakin": 1,
+      "orta": 1.25,
+      "uzak": 1.55
+    },
+    "birim": "çarpan",
+    "aciklama": "Bölgeye göre kargo ücreti çarpanı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}

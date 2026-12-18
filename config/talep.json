@@ -1,0 +1,388 @@
+{
+  "_aciklama": "Talep modeli (bölüm 10.1). Çarpanların başlangıç aralıkları metinden.",
+  "carpim_tavani_alt": {
+    "deger": 0.2,
+    "birim": "",
+    "aciklama": "Pazar çapı çarpanlarının çarpımı bunun altına inmez.",
+    "kaynak": "Görev metni, bölüm 10.1 düzeltmeleri",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "carpim_tavani_ust": {
+    "deger": 5,
+    "birim": "",
+    "aciklama": "Pazar çapı çarpanlarının çarpımı bunun üstüne çıkmaz.",
+    "kaynak": "Görev metni, bölüm 10.1 düzeltmeleri",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "mevsim_alt": {
+    "deger": 0.4,
+    "birim": "",
+    "aciklama": "Mevsim çarpanı alt sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "mevsim_ust": {
+    "deger": 2.5,
+    "birim": "",
+    "aciklama": "Mevsim çarpanı üst sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "haftanin_gunu_alt": {
+    "deger": 0.8,
+    "birim": "",
+    "aciklama": "Haftanın günü çarpanı alt sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "haftanin_gunu_ust": {
+    "deger": 1.25,
+    "birim": "",
+    "aciklama": "Haftanın günü çarpanı üst sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "haftanin_gunu_varsayilan": {
+    "deger": [
+      1,
+      0.95,
+      0.95,
+      1,
+      1.1,
+      1.2,
+      1.15
+    ],
+    "birim": "",
+    "aciklama": "Pzt..Paz çarpanı varsayılan eğrisi (ürün kendi eğrisini yazabilir).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kampanya_alt": {
+    "deger": 1,
+    "birim": "",
+    "aciklama": "Kampanya günü çarpanı alt sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "kampanya_ust": {
+    "deger": 8,
+    "birim": "",
+    "aciklama": "Kampanya günü çarpanı üst sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "trend_alt": {
+    "deger": 0.2,
+    "birim": "",
+    "aciklama": "Trend çarpanı alt sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "trend_ust": {
+    "deger": 5,
+    "birim": "",
+    "aciklama": "Trend çarpanı üst sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "fiyat_duyarlilik_alt": {
+    "deger": 0.3,
+    "birim": "",
+    "aciklama": "Fiyat duyarlılığı alt sınırı (zorunlu ürün).",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "fiyat_duyarlilik_ust": {
+    "deger": 3,
+    "birim": "",
+    "aciklama": "Fiyat duyarlılığı üst sınırı (lüks ürün).",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "gorunurluk_alt": {
+    "deger": 0,
+    "birim": "",
+    "aciklama": "Görünürlük (pazar payı) alt sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "gorunurluk_ust": {
+    "deger": 1,
+    "birim": "",
+    "aciklama": "Görünürlük (pazar payı) üst sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "puan_basamaklari": {
+    "deger": [
+      [
+        3,
+        0.25
+      ],
+      [
+        3.5,
+        0.6
+      ],
+      [
+        4,
+        0.9
+      ],
+      [
+        4.5,
+        1.1
+      ]
+    ],
+    "birim": "",
+    "aciklama": "Mağaza/ürün puanı (5 üzerinden) → çarpan; basamaklar arası doğrusal geçiş. 3,0 altı ×0,25; 4,5 üstü ×1,1.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "teslim_alt": {
+    "deger": 0.6,
+    "birim": "",
+    "aciklama": "Teslimat süresi çarpanı alt sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "teslim_ust": {
+    "deger": 1.2,
+    "birim": "",
+    "aciklama": "Teslimat süresi çarpanı üst sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "teslim_referans_gun": {
+    "deger": 3,
+    "birim": "gün",
+    "aciklama": "Bu teslimat süresi çarpan=1 demektir. Kısaltınca artar, uzatınca düşer.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "teslim_etki_gun_basina": {
+    "deger": 0.07,
+    "birim": "çarpan/gün",
+    "aciklama": "Referanstan sapılan her gün için çarpana eklenen/çıkarılan değer.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "guven_alt": {
+    "deger": 0.3,
+    "birim": "",
+    "aciklama": "Güven çarpanı alt sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "guven_ust": {
+    "deger": 1.2,
+    "birim": "",
+    "aciklama": "Güven çarpanı üst sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "guven_yeni_magaza": {
+    "deger": 0.5,
+    "birim": "",
+    "aciklama": "Yeni mağaza güven çarpanıyla başlar.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "guven_tam": {
+    "deger": 1,
+    "birim": "",
+    "aciklama": "Güven çarpanı bu değere kadar yavaşça yükselir (1,0 = tam güven).",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "rakip_alt": {
+    "deger": 0.3,
+    "birim": "",
+    "aciklama": "Rakipler çarpanı alt sınırı (pay azalma).",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "rakip_ust": {
+    "deger": 1.5,
+    "birim": "",
+    "aciklama": "Rakipler çarpanı üst sınırı (pay artış).",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "olay_alt": {
+    "deger": 0,
+    "birim": "",
+    "aciklama": "Hava/haber/olay çarpanı alt sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "olay_ust": {
+    "deger": 5,
+    "birim": "",
+    "aciklama": "Hava/haber/olay çarpanı üst sınırı.",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "fiyat_referans_kayma": {
+    "deger": 0,
+    "birim": "oran",
+    "aciklama": "Pazar ortalama fiyatı referansının ek kayması (şimdilik 0).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "fiyat_tavan_keskinlik": {
+    "deger": 14,
+    "birim": "katsayı",
+    "aciklama": "Ödeme isteği tavanının üstünde satışın ne kadar hızlı çöktüğü (büyük = daha keskin).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gorunurluk_logit_ussu": {
+    "deger": 1,
+    "birim": "katsayı",
+    "aciklama": "Pay hesabında görünürlüğün üssü.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "fiyat_logit_katsayi": {
+    "deger": 1,
+    "birim": "katsayı",
+    "aciklama": "Pay hesabında fiyat duyarlılığı ile çarpılan katsayı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "marka_logit_katsayi": {
+    "deger": 0.8,
+    "birim": "katsayı",
+    "aciklama": "Marka sadakati/bilinirliğin paya etkisi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "bakiyordum_orani": {
+    "deger": 0.42,
+    "birim": "",
+    "aciklama": "\"Sadece bakıyordum\" grubu: ziyaretçilerin bu kısmı ne olursa olsun almaz. Kaynak: Baymard sepet terk araştırmaları, ABD verisi.",
+    "kaynak": "Baymard sepet terk araştırmaları (ABD verisi), görev metni bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "fiyat_guncelleme_gecikme_min": {
+    "deger": 1,
+    "birim": "gün",
+    "aciklama": "Fiyat değişikliğinin pazara yansıma süresi alt (gün).",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "fiyat_guncelleme_gecikme_max": {
+    "deger": 3,
+    "birim": "gün",
+    "aciklama": "Fiyat değişikliğinin pazara yansıma süresi üst (gün).",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "sepet_adet_sapma": {
+    "deger": 0.5,
+    "birim": "katsayı",
+    "aciklama": "Sipariş başına adet dağılımının yayılımı (0 = herkes ürün başına ortalamayı alır).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "capraz_satis_olasiligi": {
+    "deger": 0.06,
+    "birim": "oran",
+    "aciklama": "Birden fazla ürünü olan mağazada bir siparişe ek ürün eklenme olasılığı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "paket_capraz_carpani": {
+    "deger": 2.5,
+    "birim": "çarpan",
+    "aciklama": "Paket fiyat tanımlıysa çapraz satış olasılığı bu kadar katına çıkar.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "talep_yenileme_pencere_gun": {
+    "deger": 14,
+    "birim": "gün",
+    "aciklama": "Fiyat/puan gibi geçmiş değerlerin ortalama penceresi.",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  }
+}

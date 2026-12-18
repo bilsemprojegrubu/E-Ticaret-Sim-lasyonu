@@ -1,0 +1,160 @@
+{
+  "_aciklama": "Lojistik ve gemi (bölüm 10.9). İthalat sevkiyatı ayrı ihtimallerle işler.",
+  "yollar": {
+    "deger": {
+      "deniz": {
+        "ad": "Deniz yolu",
+        "gecikme": 0.15,
+        "gecikme_gun": [
+          3,
+          30
+        ],
+        "agir_ariza": 0.005,
+        "kayip": 0.002,
+        "hasar": 0,
+        "sure_gun": [
+          25,
+          45
+        ],
+        "birim_navlun_kurus_kg": 1400
+      },
+      "hava": {
+        "ad": "Hava yolu",
+        "gecikme": 0.05,
+        "gecikme_gun": [
+          1,
+          5
+        ],
+        "agir_ariza": 0,
+        "kayip": 0,
+        "hasar": 0.003,
+        "sure_gun": [
+          4,
+          8
+        ],
+        "birim_navlun_kurus_kg": 12000
+      },
+      "kara": {
+        "ad": "Kara yolu",
+        "gecikme": 0.08,
+        "gecikme_gun": [
+          1,
+          7
+        ],
+        "agir_ariza": 0.01,
+        "kayip": 0,
+        "hasar": 0,
+        "sure_gun": [
+          7,
+          14
+        ],
+        "birim_navlun_kurus_kg": 3500
+      }
+    },
+    "birim": "",
+    "aciklama": "Taşıma yolları: gecikme, ciddi arıza, kayıp, hasar olasılıkları. Navlun birim fiyatları tahmin.",
+    "kaynak": "Görev metni, bölüm 10.9",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "sigorta_prim_orani": {
+    "deger": [
+      0.002,
+      0.01
+    ],
+    "birim": "oran",
+    "aciklama": "Sigorta primi mal değerinin %0,2 ile 1'i.",
+    "kaynak": "Görev metni, bölüm 10.9",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "sigorta_odememe_olasiligi": {
+    "deger": 0.12,
+    "birim": "oran",
+    "aciklama": "Sigortacı eksik belge gerekçesiyle ödemeyebilir.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gumruk": {
+    "deger": {
+      "ulkeler": {
+        "cin": {
+          "ad": "Doğu Ülkesi A",
+          "bekleme_gun": [
+            3,
+            10
+          ],
+          "ek_vergi": 0.12,
+          "belge_eksik": 0.1,
+          "el_koyma": 0.012
+        },
+        "ab": {
+          "ad": "Batı Ülkesi B",
+          "bekleme_gun": [
+            1,
+            4
+          ],
+          "ek_vergi": 0,
+          "belge_eksik": 0.05,
+          "el_koyma": 0.004
+        },
+        "yakin": {
+          "ad": "Yakın Ülke C",
+          "bekleme_gun": [
+            1,
+            3
+          ],
+          "ek_vergi": 0.05,
+          "belge_eksik": 0.07,
+          "el_koyma": 0.006
+        }
+      }
+    },
+    "birim": "",
+    "aciklama": "Gümrükte bekleme süresi, ek vergi, belge eksikliği ve el koyma olasılığı ülkeye göre (uydurma ülke adları).",
+    "kaynak": "Görev metni, bölüm 10.9 (ülke değerleri tahmin)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "ardiye_gunluk_kurus": {
+    "deger": 3500,
+    "birim": "kuruş/gün",
+    "aciklama": "Gümrükte/limanda ardiye günlük gideri sevkiyat başına.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "musavir_gumruk_kurus": {
+    "deger": 250000,
+    "birim": "kuruş",
+    "aciklama": "Gümrük müşaviri ücreti (sevkiyat başına).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "ithalat_belge_tamamlama_gun": {
+    "deger": 3,
+    "birim": "gün",
+    "aciklama": "Eksik belge tamamlama süresi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "ithalat_min_sevkiyat_kurus": {
+    "deger": 3000000,
+    "birim": "kuruş",
+    "aciklama": "En küçük anlamlı ithalat sevkiyatı (tahmin).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}

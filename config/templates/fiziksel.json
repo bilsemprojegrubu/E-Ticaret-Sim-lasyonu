@@ -1,0 +1,10 @@
+{
+  "_aciklama": "İş şablonu: Fiziksel ürün mağazası",
+  "ad": "Fiziksel ürün mağazası",
+  "urun": "kilif",
+  "kanallar": [
+    "kendi_site",
+    "pazaryeri_a"
+  ],
+  "aciklama": "Kendi stoğun var; kargo ve iade seninle."
+}

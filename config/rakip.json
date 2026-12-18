@@ -1,0 +1,179 @@
+{
+  "_aciklama": "Rakip modeli (bölüm 10.1). Rakipler oyuncuya özel hedef almaz, kendi kurallarıyla hareket eder.",
+  "tipler": {
+    "deger": {
+      "fiyat_kiran": {
+        "ad": "Fiyat kıran",
+        "fiyat_carpan": 0.9,
+        "puan": 4,
+        "reklam": 0.4,
+        "stok_olasiligi": 0.9,
+        "fiyat_degistirme_ay": 0.5
+      },
+      "kaliteli": {
+        "ad": "Kaliteli",
+        "fiyat_carpan": 1.15,
+        "puan": 4.6,
+        "reklam": 0.5,
+        "stok_olasiligi": 0.95,
+        "fiyat_degistirme_ay": 0.15
+      },
+      "acikgozlu": {
+        "ad": "Açıkgözlü",
+        "fiyat_carpan": 1,
+        "puan": 4.2,
+        "reklam": 0.7,
+        "stok_olasiligi": 0.85,
+        "fiyat_degistirme_ay": 0.3
+      },
+      "sakin": {
+        "ad": "Sakin",
+        "fiyat_carpan": 1,
+        "puan": 4.3,
+        "reklam": 0.2,
+        "stok_olasiligi": 0.92,
+        "fiyat_degistirme_ay": 0.08
+      }
+    },
+    "birim": "",
+    "aciklama": "Rakip davranış tipleri: fiyat kıran, kaliteli, açıkgözlü (reklam harcayan), sakin.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "tip_dagilimi": {
+    "deger": {
+      "fiyat_kiran": 0.3,
+      "kaliteli": 0.2,
+      "acikgozlu": 0.25,
+      "sakin": 0.25
+    },
+    "birim": "",
+    "aciklama": "Yeni rakip üretiminde tip dağılımı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gorunurluk_toplam_rakip": {
+    "deger": 0.62,
+    "birim": "oran",
+    "aciklama": "Rakiplerin toplam görünürlük payı (kalanı büyük oyuncular/diğer).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gorunurluk_diger": {
+    "deger": 0.3,
+    "birim": "oran",
+    "aciklama": "Hiçbir şey almayan/diğer satıcılara giden görünürlük payı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "cekicilik_fiyat_us": {
+    "deger": 2,
+    "birim": "katsayı",
+    "aciklama": "Rakip çekiciliğinde fiyat üssü.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "cekicilik_puan_us": {
+    "deger": 1.2,
+    "birim": "katsayı",
+    "aciklama": "Rakip çekiciliğinde puan etkisi katsayısı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "fiyat_degisim_adimi": {
+    "deger": 0.04,
+    "birim": "oran",
+    "aciklama": "Rakibin fiyat oynatma adımı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "fiyat_alt_sinir_maliyet_carpani": {
+    "deger": 1.05,
+    "birim": "çarpan",
+    "aciklama": "Rakip, maliyetin bu katının altına inmez (zararına satış tuzağı hariç).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "stok_bitis_gun": {
+    "deger": [
+      3,
+      14
+    ],
+    "birim": "gün",
+    "aciklama": "Rakibin stoğu bittiğinde stoksuz kalma süresi aralığı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "rakip_cikis_yillik": {
+    "deger": 0.12,
+    "birim": "oran/yıl",
+    "aciklama": "Rakibin bir yılda çıkma/batma olasılığı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "rakip_giris_yillik": {
+    "deger": 1.5,
+    "birim": "adet/yıl",
+    "aciklama": "Yeni rakip girişi sayısı yıllık (olaylardan bağımsız temel eğilim; olay kataloğundaki girişe ek değil, aynı).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "reklam_tepki_carpani": {
+    "deger": 1.3,
+    "birim": "çarpan",
+    "aciklama": "Açıkgözlü rakip oyuncunun görünürlüğüne bu kadar tepki verir.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "zararina_satis_olasiligi": {
+    "deger": 0.02,
+    "birim": "oran/ay",
+    "aciklama": "Fiyat savaşında zararına satış tuzağı olasılığı (aylık).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "fiyat_savasi_tetik_oran": {
+    "deger": 0.9,
+    "birim": "oran",
+    "aciklama": "Rakip, oyuncunun fiyatı kendi fiyatının bu katının altına inerse tepki verebilir.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "taklit_urun_talep_dususu": {
+    "deger": 0.25,
+    "birim": "oran",
+    "aciklama": "Taklit ürün çıkınca talep düşüşü (olay etkisi).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}

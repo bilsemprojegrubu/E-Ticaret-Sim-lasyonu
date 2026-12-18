@@ -1,0 +1,237 @@
+{
+  "_aciklama": "Puan, yorum ve itibar (bölüm 10.5).",
+  "yorum_olasiligi_alt": {
+    "deger": 0.05,
+    "birim": "oran",
+    "aciklama": "Teslim edilen siparişin yorum bırakma olasılığı alt sınırı.",
+    "kaynak": "Görev metni, bölüm 10.5",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "yorum_olasiligi_ust": {
+    "deger": 0.15,
+    "birim": "oran",
+    "aciklama": "Yorum bırakma olasılığı üst sınırı.",
+    "kaynak": "Görev metni, bölüm 10.5",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "puan_penceresi_gun": {
+    "deger": 90,
+    "birim": "gün",
+    "aciklama": "Mağaza puanı son 90 günün ağırlıklı ortalamasıdır.",
+    "kaynak": "Görev metni, bölüm 10.5",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "yeni_yorum_agirlik_yari_omur_gun": {
+    "deger": 45,
+    "birim": "gün",
+    "aciklama": "Yorum ağırlığı bu kadar günde yarıya iner (yeniler daha ağır).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "baslangic_memnuniyet": {
+    "deger": 4.35,
+    "birim": "puan",
+    "aciklama": "Sorunsuz teslimde beklenen yorum puanı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gecikme_puan_dusus_gun": {
+    "deger": 0.22,
+    "birim": "puan/gün",
+    "aciklama": "Beklenen süreden her gün gecikme için puan düşüşü.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "hasarli_urun_puani": {
+    "deger": 1.6,
+    "birim": "puan",
+    "aciklama": "Hasarlı/yanlış ürün gelirse yorum puan ortalaması.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kalite_sorunu_puani": {
+    "deger": 2,
+    "birim": "puan",
+    "aciklama": "Hatalı partiden gelen ürünün yorum puan ortalaması.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "fiyat_deger_etkisi": {
+    "deger": 0.5,
+    "birim": "katsayı",
+    "aciklama": "Pahalı ürünün (fiyat/pazar oranı) puana etkisi katsayısı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "yorum_sapma": {
+    "deger": 0.85,
+    "birim": "puan",
+    "aciklama": "Yorum puanının rastgele yayılımı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "cevap_olumsuz_etki_azalma": {
+    "deger": 0.25,
+    "birim": "oran",
+    "aciklama": "Olumsuz yoruma cevap verilirse etkisi bu kadar azalır; cevap verilmezse oyun bir şey yapmaz.",
+    "kaynak": "Görev metni, bölüm 10.5",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "cevap_maliyeti_dakika": {
+    "deger": 4,
+    "birim": "dakika",
+    "aciklama": "Bir yoruma cevap yazmanın işletme zamanı maliyeti.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "guven_artis_gunluk": {
+    "deger": 0.0012,
+    "birim": "değer/gün",
+    "aciklama": "Güven değeri yavaş artar: günlük artış (tamamlanan sipariş başına ek).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "guven_siparis_basina": {
+    "deger": 0.0004,
+    "birim": "değer",
+    "aciklama": "Tamamlanan her sipariş güveni bu kadar artırır.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "guven_yorum_basina": {
+    "deger": 0.0008,
+    "birim": "değer",
+    "aciklama": "Olumlu yorum güveni bu kadar artırır.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "guven_olumsuz_dusus": {
+    "deger": 0.012,
+    "birim": "değer",
+    "aciklama": "Olumsuz yorum (1-2 yıldız) güveni bu kadar düşürür (hızlı düşer).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "guven_kriz_dusus": {
+    "deger": 0.25,
+    "birim": "değer",
+    "aciklama": "Bir krizde (olumsuz haber, veri sızıntısı) güven düşüşü.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "guven_zayiflama_gunluk": {
+    "deger": 0.0003,
+    "birim": "değer/gün",
+    "aciklama": "Zamanla (hiç faaliyet olmazsa) güvenin yavaş sönmesi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "guven_kriz_toparlanma_gun": {
+    "deger": 120,
+    "birim": "gün",
+    "aciklama": "Krizden toparlanma süresi (aylar sürer).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "soru_cevap_etkisi": {
+    "deger": 0.03,
+    "birim": "değer",
+    "aciklama": "Soru-cevap yanıtlanma oranının güvene günlük etkisi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "musteri_hizmeti_yanit_saat": {
+    "deger": 24,
+    "birim": "saat",
+    "aciklama": "Müşteri hizmetleri varsayılan yanıt süresi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "sikayet_cozum_gun": {
+    "deger": 2,
+    "birim": "gün",
+    "aciklama": "Şikayetin çözüm süresi (kullanıcı ilgilenirse).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "marka_birikim_gunluk": {
+    "deger": 0.00015,
+    "birim": "değer/gün",
+    "aciklama": "Marka oluşturma (logo, hikâye) uzun vadeli güven birikimi (günlük).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "stok_bitis_puan_dususu": {
+    "deger": 0.02,
+    "birim": "puan",
+    "aciklama": "Stok bitmesi (kayıp satış) mağaza puanına dolaylı etkisi (kayıp sipariş başına).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "fazla_satis_iptali_puan_dususu": {
+    "deger": 0.35,
+    "birim": "puan",
+    "aciklama": "Fazla satış iptali yorumu puan düşüşü (iptal edilen siparişin yorumu).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "sahte_yorum_riski_yillik": {
+    "deger": 0.5,
+    "birim": "oran/yıl",
+    "aciklama": "Sahte yorum yazılırsa yakalanma olasılığı yıllık (ceza + güven kaybı).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}

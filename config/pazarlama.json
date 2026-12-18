@@ -1,0 +1,200 @@
+{
+  "_aciklama": "Pazarlama (bölüm 10.6). Reklam, SEO, marka, fenomen, kupon, e-posta, sosyal medya.",
+  "reklam": {
+    "deger": {
+      "tbm_taban_kurus": 320,
+      "tbm_sezon_duyarlilik": 0.4,
+      "tbm_rekabet_duyarlilik": 0.5,
+      "maks_gunluk_butce_kurus": 5000000,
+      "kalite_dusuk": 0.6,
+      "kalite_yuksek": 1.4,
+      "getiri_azalma_ussu": 0.6,
+      "referans_butce_kurus": 50000,
+      "gosterim_basi_tbm_carpan": 40
+    },
+    "birim": "karışık",
+    "aciklama": "Reklam: tıklama maliyeti (TBM), sezon ve rekabete göre oynar; harcama arttıkça getirisi azalır (üs < 1).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "reklam_yorgunluk": {
+    "deger": {
+      "gunluk_artis": 0.012,
+      "taban_etki": 0.4
+    },
+    "birim": "",
+    "aciklama": "Aynı reklam uzun süre gösterilirse etkisi yavaş azalır; yenileyince sıfırlanır.",
+    "kaynak": "Görev metni, bölüm 10.6",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "reklam_yenileme_maliyet_kurus": {
+    "deger": 15000,
+    "birim": "kuruş",
+    "aciklama": "Reklamı yenilemenin (yeni içerik) işletme maliyeti.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "seo": {
+    "deger": {
+      "gunluk_artis": 0.0006,
+      "icerik_katki": 0.35,
+      "hiz_katki": 0.2,
+      "yorum_katki": 0.3,
+      "tavan": 0.05
+    },
+    "birim": "",
+    "aciklama": "Arama sırası: içerik, hız, yorum ve zamanla yavaş artar.",
+    "kaynak": "Görev metni, bölüm 10.6",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "seo_icerik_gunluk_maliyet_kurus": {
+    "deger": 4000,
+    "birim": "kuruş/gün",
+    "aciklama": "SEO içeriği için günlük emek/gider.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "marka": {
+    "deger": {
+      "harcama_basi_artis": 0.00002,
+      "azalma_gunluk": 0.004,
+      "tavan": 0.6
+    },
+    "birim": "",
+    "aciklama": "Marka bilinirliği: harcamayla artar, durdurunca yavaş azalır.",
+    "kaynak": "Görev metni, bölüm 10.6",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "fenomen_paketleri": {
+    "deger": {
+      "mikro": {
+        "ad": "Mikro fenomen",
+        "maliyet_kurus": 150000,
+        "ulasim": 5000,
+        "guvenilirlik": 0.8,
+        "sahte_takipci": 0.2,
+        "sure_gun": 7
+      },
+      "orta": {
+        "ad": "Orta ölçek fenomen",
+        "maliyet_kurus": 700000,
+        "ulasim": 40000,
+        "guvenilirlik": 0.65,
+        "sahte_takipci": 0.35,
+        "sure_gun": 7
+      },
+      "buyuk": {
+        "ad": "Büyük fenomen",
+        "maliyet_kurus": 3000000,
+        "ulasim": 250000,
+        "guvenilirlik": 0.5,
+        "sahte_takipci": 0.45,
+        "sure_gun": 7
+      }
+    },
+    "birim": "",
+    "aciklama": "Fenomen: maliyet, ulaşım, güvenilirlik, sahte takipçi oranı. Sahte takipçi çıkarsa para boşa gider.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "fenomen_gosterim_tik_orani": {
+    "deger": 0.01,
+    "birim": "oran",
+    "aciklama": "Fenomen ulaşımından tıklamaya dönüşüm oranı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kupon": {
+    "deger": {
+      "ilk_alim_indirim": 0.1,
+      "kampanya_talep_artis": 0.2,
+      "marj_yakma": 1
+    },
+    "birim": "oran",
+    "aciklama": "Kupon/kampanya: talebe etkisi ve fiyata indirim olarak yansır.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "eposta": {
+    "deger": {
+      "liste_buyume_gunluk": 0.003,
+      "aylik_gonderim_maliyet_kurus": 20000,
+      "donusum": 0.012,
+      "liste_basi_aylik_alim": 0.01
+    },
+    "birim": "",
+    "aciklama": "E-posta pazarlaması: liste büyür, kampanya gönderilince dönüşüm.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "sosyal": {
+    "deger": {
+      "gunluk_icerik_maliyet_kurus": 3000,
+      "organik_artis": 0.0004,
+      "azalma": 0.002,
+      "tavan": 0.04
+    },
+    "birim": "",
+    "aciklama": "Sosyal medya içeriği: organik görünürlük.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gorunurluk_agirliklari": {
+    "deger": {
+      "arama": 0.35,
+      "reklam": 0.4,
+      "sosyal": 0.1,
+      "marka": 0.15
+    },
+    "birim": "",
+    "aciklama": "Görünürlük = arama sırası, reklam, sosyal medya ve marka bilinirliğinin toplamı; ağırlıklar.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kaliteli_icerik_maliyet_kurus": {
+    "deger": 50000,
+    "birim": "kuruş",
+    "aciklama": "Ürün fotoğrafı/açıklama iyileştirme tek seferlik maliyeti (ürün başına).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "ab_testi": {
+    "deger": {
+      "maliyet_kurus": 10000,
+      "sure_gun": 14,
+      "olcum_gurultu": 0.15
+    },
+    "birim": "",
+    "aciklama": "A/B testi: iki seçenek yarı yarıya gösterilir; sonuç gürültülüdür.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}

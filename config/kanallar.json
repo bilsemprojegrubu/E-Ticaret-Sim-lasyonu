@@ -1,0 +1,226 @@
+{
+  "_aciklama": "Satış kanalları (bölüm 4-E). Her kanalın müşteri kitlesi, maliyeti ve kuralı farklıdır. Adlar uydurmadır.",
+  "kanallar": {
+    "deger": {
+      "kendi_site": {
+        "ad": "Kendi sitem",
+        "tip": "kendi",
+        "trafik_payi": 0.25,
+        "organik_baslangic": 0.0005,
+        "kurulum_kurus": 350000,
+        "aylik_bakim_kurus": 45000,
+        "alan_adi_yillik_kurus": 40000,
+        "komisyon": 0,
+        "hizmet_bedeli_kurus": 0,
+        "odeme_vade_gun": [
+          2,
+          7
+        ],
+        "odeme_saglayici_gerekli": 1,
+        "site_hizi_ms": 2200,
+        "mobil_uyum": 1,
+        "guvenlik_sertifikasi": 1,
+        "zorunlu_uyelik": 0,
+        "kargo_anlasma_indirimi": 0,
+        "kampanya_zorunlulugu": 0,
+        "yas_ilgi_agirligi": 0
+      },
+      "pazaryeri_a": {
+        "ad": "PazarYeri-A",
+        "tip": "pazaryeri",
+        "trafik_payi": 0.38,
+        "organik_baslangic": 0.006,
+        "kurulum_kurus": 0,
+        "aylik_bakim_kurus": 15000,
+        "alan_adi_yillik_kurus": 0,
+        "komisyon": null,
+        "hizmet_bedeli_kurus": 850,
+        "odeme_vade_gun": [
+          14,
+          30
+        ],
+        "odeme_saglayici_gerekli": 0,
+        "site_hizi_ms": 1800,
+        "mobil_uyum": 1,
+        "guvenlik_sertifikasi": 1,
+        "zorunlu_uyelik": 0,
+        "kargo_anlasma_indirimi": 0.3,
+        "kampanya_zorunlulugu": 1,
+        "puan_esik": 3.5,
+        "gecikme_esik": 0.12,
+        "yas_ilgi_agirligi": 0
+      },
+      "pazaryeri_b": {
+        "ad": "PazarYeri-B",
+        "tip": "pazaryeri",
+        "trafik_payi": 0.22,
+        "organik_baslangic": 0.004,
+        "kurulum_kurus": 0,
+        "aylik_bakim_kurus": 0,
+        "alan_adi_yillik_kurus": 0,
+        "komisyon": null,
+        "hizmet_bedeli_kurus": 500,
+        "odeme_vade_gun": [
+          7,
+          21
+        ],
+        "odeme_saglayici_gerekli": 0,
+        "site_hizi_ms": 2000,
+        "mobil_uyum": 1,
+        "guvenlik_sertifikasi": 1,
+        "zorunlu_uyelik": 0,
+        "kargo_anlasma_indirimi": 0.15,
+        "kampanya_zorunlulugu": 0,
+        "puan_esik": 3.2,
+        "gecikme_esik": 0.15,
+        "yas_ilgi_agirligi": 0
+      },
+      "sosyal": {
+        "ad": "Sosyal medya mağazası",
+        "tip": "sosyal",
+        "trafik_payi": 0.15,
+        "organik_baslangic": 0.0008,
+        "kurulum_kurus": 0,
+        "aylik_bakim_kurus": 0,
+        "alan_adi_yillik_kurus": 0,
+        "komisyon": 0,
+        "hizmet_bedeli_kurus": 0,
+        "odeme_vade_gun": [
+          0,
+          2
+        ],
+        "odeme_saglayici_gerekli": 0,
+        "site_hizi_ms": 1500,
+        "mobil_uyum": 1,
+        "guvenlik_sertifikasi": 0,
+        "zorunlu_uyelik": 0,
+        "kargo_anlasma_indirimi": 0,
+        "kampanya_zorunlulugu": 0,
+        "yas_ilgi_agirligi": 1,
+        "mesajla_satis_dakika": 6
+      }
+    },
+    "birim": "",
+    "aciklama": "Kanal tanımları: trafik payı (pazarın o kanaldan gelen kısmı), organik görünürlük başlangıcı, kurulum/bakım, komisyon (pazaryerinde kategoriye göre aşağıda), ödeme vadesi, kurallar.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "pazaryeri_komisyon": {
+    "deger": {
+      "pazaryeri_a": {
+        "giyim": 0.19,
+        "elektronik": 0.09,
+        "aksesuar": 0.14,
+        "gida": 0.11,
+        "kozmetik": 0.16,
+        "ev": 0.15,
+        "kitap": 0.13,
+        "dijital": 0.2,
+        "hizmet": 0.18,
+        "abonelik": 0.12
+      },
+      "pazaryeri_b": {
+        "giyim": 0.17,
+        "elektronik": 0.07,
+        "aksesuar": 0.12,
+        "gida": 0.1,
+        "kozmetik": 0.14,
+        "ev": 0.13,
+        "kitap": 0.1,
+        "dijital": 0.18,
+        "hizmet": 0.16,
+        "abonelik": 0.1
+      }
+    },
+    "birim": "",
+    "aciklama": "Pazaryeri komisyonu: kategoriye göre %5 ile %25 arası, satış fiyatı (KDV dahil) üzerinden. Tahmin.",
+    "kaynak": "Görev metni, bölüm 10.3",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "pazaryeri_siralama_agirlik": {
+    "deger": {
+      "puan": 0.3,
+      "teslim": 0.25,
+      "fiyat": 0.2,
+      "stok": 0.1,
+      "reklam": 0.15
+    },
+    "birim": "",
+    "aciklama": "Pazaryeri iç sıralama algoritması ağırlıkları.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "pazaryeri_ceza_gorunurluk_carpani": {
+    "deger": 0.5,
+    "birim": "çarpan",
+    "aciklama": "Pazaryeri performans cezasında görünürlük çarpanı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "pazaryeri_ceza_gun": {
+    "deger": 21,
+    "birim": "gün",
+    "aciklama": "Performans cezası süresi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "buybox_agirlik": {
+    "deger": {
+      "fiyat": 0.4,
+      "puan": 0.3,
+      "teslim": 0.3
+    },
+    "birim": "",
+    "aciklama": "Satış kutusu (buybox) için ağırlıklar.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "stok_senkron_modlari": {
+    "deger": {
+      "gunluk": {
+        "ad": "Günde bir kez eşitle",
+        "aylik_kurus": 0
+      },
+      "anlik": {
+        "ad": "Anlık eşitle (yazılım)",
+        "aylik_kurus": 60000
+      }
+    },
+    "birim": "",
+    "aciklama": "Çok kanallı satışta stok eşitleme. Günlükte fazla satış olabilir.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "yazilim_abonelik_kurus": {
+    "deger": 25000,
+    "birim": "kuruş/ay",
+    "aciklama": "Mağaza yazılımı/muhasebe programı aylık gideri.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "site_kesinti_organik_etkisi": {
+    "deger": 0.7,
+    "birim": "çarpan",
+    "aciklama": "Site yavaşsa organik görünürlük çarpanı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}

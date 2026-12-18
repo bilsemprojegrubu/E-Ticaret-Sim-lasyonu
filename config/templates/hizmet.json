@@ -1,0 +1,10 @@
+{
+  "_aciklama": "İş şablonu: Hizmet işletmesi",
+  "ad": "Hizmet işletmesi",
+  "urun": "temizlik",
+  "kanallar": [
+    "kendi_site",
+    "sosyal"
+  ],
+  "aciklama": "Stok yok; kapasite ve zamanlama var."
+}

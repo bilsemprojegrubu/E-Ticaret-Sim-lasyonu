@@ -1,0 +1,184 @@
+{
+  "_aciklama": "Kargo (bölüm 10.3, 10.9). Desi = max(gerçek ağırlık kg, en×boy×yükseklik/3000). Ücret tablosu uydurma firmalar için tahmin.",
+  "desi_bolen": {
+    "deger": 3000,
+    "birim": "",
+    "aciklama": "Hacimsel desi bölen.",
+    "kaynak": "Görev metni, bölüm 10.3",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "minimum_desi": {
+    "deger": 1,
+    "birim": "desi",
+    "aciklama": "Ücretlendirilecek en küçük desi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "desi_basamaklari": {
+    "deger": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      15,
+      20,
+      30
+    ],
+    "birim": "",
+    "aciklama": "Fiyat tablosu desi basamakları (üstündeki desi için son basamak + ek).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "firmalar": {
+    "deger": {
+      "hizli": {
+        "ad": "HızlıKargo",
+        "fiyat_carpan": 1,
+        "gun": [
+          1,
+          2
+        ],
+        "gecikme": 0.04,
+        "hasar": 0.006,
+        "kayip": 0.002,
+        "hizli_gun": 1
+      },
+      "eko": {
+        "ad": "EkoKargo",
+        "fiyat_carpan": 0.78,
+        "gun": [
+          3,
+          5
+        ],
+        "gecikme": 0.12,
+        "hasar": 0.014,
+        "kayip": 0.004,
+        "hizli_gun": 3
+      },
+      "bolge": {
+        "ad": "BölgeKargo",
+        "fiyat_carpan": 0.9,
+        "gun": [
+          2,
+          4
+        ],
+        "gecikme": 0.07,
+        "hasar": 0.01,
+        "kayip": 0.003,
+        "hizli_gun": 2
+      }
+    },
+    "birim": "",
+    "aciklama": "Kargo firmaları: fiyat çarpanı, teslim süresi aralığı, gecikme/hasar/kayıp olasılıkları (firma ortalaması: gecikme %6, hasar %1, kayıp %0,3).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "fiyat_tablosu_kurus": {
+    "deger": [
+      6200,
+      6800,
+      7400,
+      8500,
+      11500,
+      14500,
+      17500,
+      24000
+    ],
+    "birim": "kuruş",
+    "aciklama": "Yakın bölge, HızlıKargo, KDV hariç fiyat (desi basamağına göre).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "desi_ustu_ek_kurus": {
+    "deger": 800,
+    "birim": "kuruş/desi",
+    "aciklama": "Son basamağın üzerindeki her desi için ek ücret.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "yakit_ek_orani": {
+    "deger": 0.04,
+    "birim": "oran",
+    "aciklama": "Kargo faturasına yakıt ek ücreti oranı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "iade_kargo_carpani": {
+    "deger": 1,
+    "birim": "çarpan",
+    "aciklama": "İade kargosu ücreti gönderim ücretinin katı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "hazirlama_gun_varsayilan": {
+    "deger": 1,
+    "birim": "gün",
+    "aciklama": "Sipariş hazırlama süresi (kendi stok).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "hazirlama_gun_dropship": {
+    "deger": 2,
+    "birim": "gün",
+    "aciklama": "Dropshipping hazırlama süresi (tedarikçi).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "ucretsiz_kargo_esigi_varsayilan_kurus": {
+    "deger": 50000,
+    "birim": "kuruş",
+    "aciklama": "Ücretsiz kargo eşiği varsayılanı (kullanıcı değiştirir).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "musteri_kargo_ucreti_gosterim": {
+    "deger": 1,
+    "birim": "çarpan",
+    "aciklama": "Müşteriye gösterilen kargo ücreti maliyet + KDV üzerinden.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "hasar_yanlis_urun_orani": {
+    "deger": 0.0015,
+    "birim": "oran",
+    "aciklama": "Yanlış ürün gönderme olasılığı (sipariş başına).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kargo_kapanma_hasar_orani": {
+    "deger": 0.015,
+    "birim": "oran",
+    "aciklama": "Pazar kargo hasarı/kayıp/yanlış teslim siparişlerin %1-2'si (kargoda hasar olayı).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}

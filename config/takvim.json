@@ -1,0 +1,231 @@
+{
+  "_aciklama": "Özel günler ve kampanya dönemleri (bölüm 4-A). Hareketli günler 2027-2031 için yazıldı; tarihler tahmindir, kontrol et.",
+  "varsayilan_kampanya_ilgisi": {
+    "deger": 0.5,
+    "birim": "katsayı",
+    "aciklama": "Ürün kartı bir kampanya için ilgi yazmazsa varsayılan ilgi (0-1).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "sabit_gunler": {
+    "deger": [
+      {
+        "id": "sevgililer",
+        "ad": "Sevgililer Günü",
+        "ay": 2,
+        "gun": 14,
+        "once": 6,
+        "sonra": 0,
+        "zirve": 3
+      },
+      {
+        "id": "yeni_yil",
+        "ad": "Yeni yıl",
+        "ay": 12,
+        "gun": 31,
+        "once": 11,
+        "sonra": 0,
+        "zirve": 1.8
+      },
+      {
+        "id": "on_bir_on_bir",
+        "ad": "11.11",
+        "ay": 11,
+        "gun": 11,
+        "once": 3,
+        "sonra": 1,
+        "zirve": 8
+      },
+      {
+        "id": "okul_donemi",
+        "ad": "Okul dönemi",
+        "ay": 9,
+        "gun": 8,
+        "once": 14,
+        "sonra": 7,
+        "zirve": 2
+      },
+      {
+        "id": "yaz_kis_gecisi_bahar",
+        "ad": "Mevsim geçişi (bahar)",
+        "ay": 4,
+        "gun": 10,
+        "once": 12,
+        "sonra": 12,
+        "zirve": 1.5
+      },
+      {
+        "id": "yaz_kis_gecisi_sonbahar",
+        "ad": "Mevsim geçişi (sonbahar)",
+        "ay": 10,
+        "gun": 10,
+        "once": 12,
+        "sonra": 12,
+        "zirve": 1.5
+      }
+    ],
+    "birim": "",
+    "aciklama": "Sabit tarihli kampanya dönemleri: zirve gününün ayı/günü, zirveye kaç gün kala artış başlar, zirveden sonra kaç gün sürer.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "hareketli_gunler": {
+    "deger": {
+      "ramazan_bayrami": {
+        "ad": "Ramazan Bayramı",
+        "zirve": 2,
+        "once": 7,
+        "sonra": 1,
+        "tarihler": {
+          "2027": [
+            3,
+            9
+          ],
+          "2028": [
+            2,
+            26
+          ],
+          "2029": [
+            2,
+            14
+          ],
+          "2030": [
+            2,
+            4
+          ],
+          "2031": [
+            1,
+            24
+          ]
+        }
+      },
+      "kurban_bayrami": {
+        "ad": "Kurban Bayramı",
+        "zirve": 1.7,
+        "once": 7,
+        "sonra": 1,
+        "tarihler": {
+          "2027": [
+            5,
+            16
+          ],
+          "2028": [
+            5,
+            5
+          ],
+          "2029": [
+            4,
+            24
+          ],
+          "2030": [
+            4,
+            13
+          ],
+          "2031": [
+            4,
+            2
+          ]
+        }
+      },
+      "ramazan": {
+        "ad": "Ramazan ayı",
+        "zirve": 1.35,
+        "once": 3,
+        "sonra": 28,
+        "tarihler": {
+          "2027": [
+            2,
+            8
+          ],
+          "2028": [
+            1,
+            28
+          ],
+          "2029": [
+            1,
+            16
+          ],
+          "2030": [
+            1,
+            5
+          ],
+          "2031": [
+            12,
+            15
+          ]
+        }
+      },
+      "anneler_gunu": {
+        "ad": "Anneler Günü (Mayıs 2. Pazar)",
+        "zirve": 2.8,
+        "once": 6,
+        "sonra": 0,
+        "ayin_haftasi": {
+          "ay": 5,
+          "hafta": 2
+        }
+      },
+      "black_friday": {
+        "ad": "Black Friday (Kasım son Cuması)",
+        "zirve": 7,
+        "once": 3,
+        "sonra": 3,
+        "ayin_haftasi": {
+          "ay": 11,
+          "hafta": -1,
+          "gun_adi": "cuma"
+        }
+      }
+    },
+    "birim": "",
+    "aciklama": "Hareketli kampanya günleri. tarihler: yıl → [ay, gün]. ayin_haftasi: ayın n. haftasında Pazar (ya da gün_adi). Tahmin, kontrol et.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "rampa_kesinligi": {
+    "deger": 1,
+    "birim": "katsayı",
+    "aciklama": "Zirveye giden rampa şekli: 1 = doğrusal.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "hava_mevsim_sicaklik": {
+    "deger": [
+      2,
+      3,
+      7,
+      13,
+      18,
+      23,
+      26,
+      26,
+      21,
+      15,
+      9,
+      4
+    ],
+    "birim": "°C",
+    "aciklama": "Aylık ortalama sıcaklık (°C), hava etkisi için merkez.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "hava_gunluk_sapma": {
+    "deger": 4,
+    "birim": "°C",
+    "aciklama": "Günlük sıcaklık sapması (standart sapma).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}

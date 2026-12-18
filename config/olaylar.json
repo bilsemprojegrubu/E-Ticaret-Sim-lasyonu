@@ -1,0 +1,1066 @@
+{
+  "_aciklama": "Olay kataloğu (bölüm 11). Sıklıklar \"gerçekçi\" ön ayardır. Her olay ayardan açılıp kapanabilir, sıklık/şiddet çarpanıyla oynanır. Oyun olayı bildirmez; sonuçlarını işler. \"secenekler\" yalnız kullanıcıya gösterilen menüdür.",
+  "onayarlar": {
+    "deger": {
+      "gercekci": {
+        "ad": "Gerçekçi",
+        "hepsi_acik": true,
+        "siklik_carpan": 1,
+        "siddet_carpan": 1
+      },
+      "olaysiz": {
+        "ad": "Olaysız",
+        "hepsi_acik": false,
+        "siklik_carpan": 0,
+        "siddet_carpan": 1
+      },
+      "ozel": {
+        "ad": "Özel",
+        "hepsi_acik": true,
+        "siklik_carpan": 1,
+        "siddet_carpan": 1
+      }
+    },
+    "birim": "",
+    "aciklama": "Ön ayarlar. \"Özel\"de her olayı tek tek açıp kapatır, sıklık ve şiddeti değiştirirsin.",
+    "kaynak": "Görev metni, bölüm 1 ve 11",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": false
+  },
+  "siklik_birimleri": {
+    "deger": {
+      "yillik": "yılda",
+      "aylik": "ayda",
+      "sevkiyat": "sevkiyat başına",
+      "siparis": "sipariş başına",
+      "siparis_tedarik": "tedarik siparişi başına",
+      "iade": "iade başına",
+      "calisan_yillik": "çalışan başına yılda",
+      "takvim": "takvime göre",
+      "kosullu": "koşula bağlı"
+    },
+    "birim": "",
+    "aciklama": "Sıklık birimleri.",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "katalog": {
+    "deger": [
+      {
+        "id": "gemi_gecikme",
+        "ad": "Gemi veya uçak arızası, gecikme",
+        "grup": "O",
+        "birim": "sevkiyat",
+        "siklik": 0.15,
+        "etki": {
+          "gecikme_gun": [
+            3,
+            30
+          ]
+        },
+        "secenekler": [
+          "Başka yoldan acil mal almak",
+          "Müşteriyi bilgilendirmek",
+          "Siparişi iptal etmek",
+          "Hiçbir şey yapmamak"
+        ]
+      },
+      {
+        "id": "gemi_kaybi",
+        "ad": "Gemi kazası veya mal kaybı",
+        "grup": "O",
+        "birim": "sevkiyat",
+        "siklik": 0.002,
+        "etki": {
+          "mal_kaybi": 1
+        },
+        "secenekler": [
+          "Sigorta talebi",
+          "Tedarikçiyi dava etmek",
+          "Zararı üstlenmek"
+        ]
+      },
+      {
+        "id": "liman_bekleme",
+        "ad": "Liman veya gümrükte bekleme",
+        "grup": "O",
+        "birim": "sevkiyat",
+        "siklik": 0.1,
+        "etki": {
+          "gecikme_gun": [
+            2,
+            10
+          ],
+          "ardiye_gunluk_kurus": 3500
+        },
+        "secenekler": [
+          "Belge tamamlamak",
+          "Müşavir tutmak",
+          "Beklemek"
+        ]
+      },
+      {
+        "id": "gumruk_elkoyma",
+        "ad": "Gümrükte el koyma veya yasak",
+        "grup": "O",
+        "birim": "sevkiyat",
+        "siklik": 0.01,
+        "etki": {
+          "alikonma": 1
+        },
+        "secenekler": [
+          "İtiraz",
+          "Avukat",
+          "Vazgeçmek"
+        ]
+      },
+      {
+        "id": "navlun_patlamasi",
+        "ad": "Konteyner veya navlun fiyat patlaması",
+        "grup": "O",
+        "birim": "yillik",
+        "siklik": 1.5,
+        "etki": {
+          "navlun_carpan": [
+            2,
+            5
+          ],
+          "sure_gun": [
+            30,
+            120
+          ]
+        },
+        "secenekler": [
+          "Fiyat artırmak",
+          "Sevkiyatı ertelemek",
+          "Başka yol"
+        ]
+      },
+      {
+        "id": "kargo_zam_grev",
+        "ad": "Kargo firması zam, grev veya iflas",
+        "grup": "O",
+        "birim": "yillik",
+        "siklik": 1,
+        "etki": {
+          "kargo_maliyet_carpan": [
+            1.1,
+            1.4
+          ],
+          "kargo_sure_ek_gun": [
+            1,
+            4
+          ],
+          "sure_gun": [
+            10,
+            60
+          ]
+        },
+        "secenekler": [
+          "Firma değiştirmek",
+          "Zammı fiyata yansıtmak"
+        ]
+      },
+      {
+        "id": "kargo_hasar_kayip",
+        "ad": "Kargoda hasar, kayıp, yanlış teslim",
+        "grup": "H",
+        "birim": "siparis",
+        "siklik": 0.015,
+        "etki": {
+          "hasar": 1
+        },
+        "secenekler": [
+          "Yeniden göndermek",
+          "Tazminat ödemek",
+          "Kargoya dava"
+        ]
+      },
+      {
+        "id": "depo_yangin",
+        "ad": "Depo yangını, su baskını, hırsızlık",
+        "grup": "L",
+        "birim": "yillik",
+        "siklik": 0.3,
+        "etki": {
+          "stok_kaybi_orani": [
+            0.3,
+            1
+          ],
+          "kapanma_gun": [
+            3,
+            20
+          ]
+        },
+        "secenekler": [
+          "Sigorta",
+          "Yeni depo",
+          "Hiçbir şey yapmamak"
+        ]
+      },
+      {
+        "id": "tedarikci_gecikme",
+        "ad": "Tedarikçi gecikmesi",
+        "grup": "G",
+        "birim": "siparis_tedarik",
+        "siklik": 0.1,
+        "etki": {
+          "gecikme_gun": [
+            1,
+            10
+          ]
+        },
+        "secenekler": [
+          "Alternatif tedarikçi",
+          "Beklemek",
+          "Ceza kesmek"
+        ]
+      },
+      {
+        "id": "tedarikci_hatali_parti",
+        "ad": "Tedarikçi hatalı parti",
+        "grup": "G",
+        "birim": "siparis_tedarik",
+        "siklik": 0.03,
+        "etki": {
+          "hatali": 1
+        },
+        "secenekler": [
+          "Partiyi iade etmek",
+          "İndirimle satmak",
+          "Tedarikçiyi dava etmek"
+        ]
+      },
+      {
+        "id": "tedarikci_zam",
+        "ad": "Tedarikçi zam",
+        "grup": "G",
+        "birim": "yillik",
+        "siklik": 2,
+        "etki": {
+          "maliyet_carpan": [
+            1.05,
+            1.25
+          ]
+        },
+        "secenekler": [
+          "Fiyat artırmak",
+          "Başka tedarikçi",
+          "Zararına devam"
+        ]
+      },
+      {
+        "id": "tedarikci_iflas",
+        "ad": "Tedarikçi iflas veya bağlantı kopması",
+        "grup": "G",
+        "birim": "yillik",
+        "siklik": 0.2,
+        "etki": {
+          "tedarik_durur_gun": [
+            30,
+            120
+          ]
+        },
+        "secenekler": [
+          "Yeni tedarikçi aramak"
+        ]
+      },
+      {
+        "id": "rakip_fiyat_kirar",
+        "ad": "Rakip fiyat kırar",
+        "grup": "J",
+        "birim": "aylik",
+        "siklik": 1,
+        "etki": {
+          "rakip_fiyat_carpan": [
+            0.8,
+            0.95
+          ],
+          "sure_gun": [
+            10,
+            45
+          ]
+        },
+        "secenekler": [
+          "Aynı indirim",
+          "Farklılaşma",
+          "Görmezden gelme"
+        ]
+      },
+      {
+        "id": "yeni_rakip",
+        "ad": "Yeni rakip girişi",
+        "grup": "J",
+        "birim": "yillik",
+        "siklik": 2,
+        "etki": {
+          "yeni_rakip": 1
+        },
+        "secenekler": [
+          "Fiyat, kalite, reklam kararları"
+        ]
+      },
+      {
+        "id": "buyuk_oyuncu_baski",
+        "ad": "Büyük oyuncu fiyat baskısı",
+        "grup": "J",
+        "birim": "yillik",
+        "siklik": 1,
+        "etki": {
+          "fiyat_tavan_carpan": [
+            0.8,
+            0.92
+          ],
+          "sure_gun": [
+            60,
+            240
+          ]
+        },
+        "secenekler": [
+          "Nişe çekilmek",
+          "Farklı ürün"
+        ]
+      },
+      {
+        "id": "taklit_urun",
+        "ad": "Taklit ürün",
+        "grup": "J",
+        "birim": "yillik",
+        "siklik": 1,
+        "etki": {
+          "talep_carpan": [
+            0.7,
+            0.85
+          ],
+          "marka_zarar": 0.05,
+          "sure_gun": [
+            60,
+            200
+          ]
+        },
+        "secenekler": [
+          "Dava açmak",
+          "Marka tescili",
+          "Farklılaşmak"
+        ]
+      },
+      {
+        "id": "viral",
+        "ad": "Viral olma",
+        "grup": "I",
+        "birim": "yillik",
+        "siklik": 1.5,
+        "etki": {
+          "talep_carpan": [
+            3,
+            10
+          ],
+          "sure_gun": [
+            2,
+            9
+          ]
+        },
+        "secenekler": [
+          "Stok yetiştirmek",
+          "Fiyat artırmak",
+          "Fırsatı kaçırmak"
+        ]
+      },
+      {
+        "id": "olumsuz_haber",
+        "ad": "Olumsuz haber veya sosyal medya krizi",
+        "grup": "I",
+        "birim": "yillik",
+        "siklik": 1,
+        "etki": {
+          "guven_dusus": [
+            0.15,
+            0.35
+          ],
+          "talep_carpan": [
+            0.6,
+            0.85
+          ],
+          "sure_gun": [
+            14,
+            60
+          ]
+        },
+        "secenekler": [
+          "Açıklama yapmak",
+          "Özür",
+          "Davaya gitmek",
+          "Sessiz kalmak"
+        ]
+      },
+      {
+        "id": "fenomen_skandal",
+        "ad": "Fenomen skandalı",
+        "grup": "D",
+        "birim": "yillik",
+        "siklik": 0.5,
+        "etki": {
+          "guven_dusus": [
+            0.05,
+            0.2
+          ]
+        },
+        "secenekler": [
+          "Anlaşmayı bitirmek",
+          "Açıklama"
+        ],
+        "kosul": "fenomen_anlasmasi"
+      },
+      {
+        "id": "sahte_yorum_saldiri",
+        "ad": "Sahte yorum saldırısı",
+        "grup": "I",
+        "birim": "yillik",
+        "siklik": 1,
+        "etki": {
+          "puan_dusus": [
+            0.2,
+            0.6
+          ],
+          "sure_gun": [
+            30,
+            90
+          ],
+          "platform_cezasi": 0.3
+        },
+        "secenekler": [
+          "Şikâyet",
+          "Hukuki yol",
+          "Cevap yazmak"
+        ]
+      },
+      {
+        "id": "reklam_fiyat_artisi",
+        "ad": "Reklam platformu fiyat artışı",
+        "grup": "D",
+        "birim": "yillik",
+        "siklik": 2,
+        "etki": {
+          "tbm_carpan": [
+            1.1,
+            1.4
+          ],
+          "sure_gun": [
+            60,
+            365
+          ]
+        },
+        "secenekler": [
+          "Bütçe değiştirmek",
+          "Kanal değiştirmek"
+        ]
+      },
+      {
+        "id": "algoritma_degisikligi",
+        "ad": "Platform algoritma değişikliği",
+        "grup": "D",
+        "birim": "yillik",
+        "siklik": 1,
+        "etki": {
+          "seo_carpan": [
+            0.6,
+            1.3
+          ],
+          "sure_gun": [
+            30,
+            120
+          ]
+        },
+        "secenekler": [
+          "Uyum sağlamak",
+          "Başka kanal"
+        ]
+      },
+      {
+        "id": "hesap_askiya",
+        "ad": "Platform hesabının askıya alınması",
+        "grup": "E",
+        "birim": "yillik",
+        "siklik": 0.2,
+        "etki": {
+          "satis_durur_gun": [
+            5,
+            30
+          ]
+        },
+        "secenekler": [
+          "İtiraz",
+          "Başka kanal"
+        ]
+      },
+      {
+        "id": "komisyon_degisikligi",
+        "ad": "Platform kural veya komisyon değişikliği",
+        "grup": "E",
+        "birim": "yillik",
+        "siklik": 1,
+        "etki": {
+          "komisyon_ek": [
+            0.01,
+            0.04
+          ]
+        },
+        "secenekler": [
+          "Fiyat, kanal kararı"
+        ]
+      },
+      {
+        "id": "kampanya_gunu",
+        "ad": "Kampanya günü",
+        "grup": "A",
+        "birim": "takvim",
+        "siklik": 0,
+        "etki": {
+          "talep_carpan_takvimden": 1
+        },
+        "secenekler": [
+          "Hazırlık, indirim, stok kararları"
+        ]
+      },
+      {
+        "id": "salgin_afet",
+        "ad": "Salgın veya afet",
+        "grup": "R",
+        "birim": "yillik",
+        "siklik": 0.05,
+        "etki": {
+          "talep_carpan": [
+            0.4,
+            1.8
+          ],
+          "tedarik_gecikme_gun": [
+            5,
+            40
+          ],
+          "sure_gun": [
+            30,
+            180
+          ]
+        },
+        "secenekler": [
+          "Tamamen kullanıcıya kalmış"
+        ]
+      },
+      {
+        "id": "elektrik_internet",
+        "ad": "Elektrik veya internet kesintisi",
+        "grup": "L",
+        "birim": "yillik",
+        "siklik": 1,
+        "etki": {
+          "satis_durur_gun": [
+            0.2,
+            3
+          ]
+        },
+        "secenekler": [
+          "Yedek çözüm",
+          "Beklemek"
+        ]
+      },
+      {
+        "id": "site_cokme",
+        "ad": "Site çökmesi veya siber saldırı",
+        "grup": "L",
+        "birim": "yillik",
+        "siklik": 0.5,
+        "etki": {
+          "satis_durur_gun": [
+            1,
+            5
+          ],
+          "veri_kaybi": 0.2
+        },
+        "secenekler": [
+          "Müdahale",
+          "Uzman tutmak",
+          "Bildirim"
+        ]
+      },
+      {
+        "id": "veri_sizintisi",
+        "ad": "Veri sızıntısı",
+        "grup": "K",
+        "birim": "yillik",
+        "siklik": 0.2,
+        "etki": {
+          "guven_dusus": [
+            0.2,
+            0.4
+          ],
+          "ceza_kurus": [
+            1500000,
+            20000000
+          ],
+          "dava_olasiligi": 0.4
+        },
+        "secenekler": [
+          "Bildirmek",
+          "Açıklama",
+          "Savunma"
+        ]
+      },
+      {
+        "id": "dolandiricilik",
+        "ad": "Dolandırıcılık (sahte sipariş, kart hilesi)",
+        "grup": "L",
+        "birim": "siparis",
+        "siklik": 0.005,
+        "etki": {
+          "zarar": 1
+        },
+        "secenekler": [
+          "Güvenlik önlemi almak",
+          "Siparişi iptal etmek"
+        ]
+      },
+      {
+        "id": "chargeback",
+        "ad": "Ödeme itirazı (chargeback)",
+        "grup": "F",
+        "birim": "siparis",
+        "siklik": 0.003,
+        "etki": {
+          "para_geri": 1
+        },
+        "secenekler": [
+          "İtiraz etmek",
+          "Kabul etmek"
+        ]
+      },
+      {
+        "id": "iade_dolandiriciligi",
+        "ad": "İade dolandırıcılığı",
+        "grup": "L",
+        "birim": "iade",
+        "siklik": 0.03,
+        "etki": {
+          "zarar": 1
+        },
+        "secenekler": [
+          "Reddetmek",
+          "Kabul etmek"
+        ]
+      },
+      {
+        "id": "tuketici_sikayet",
+        "ad": "Tüketici şikâyeti ve hakem heyeti",
+        "grup": "P",
+        "birim": "siparis",
+        "siklik": 0.002,
+        "etki": {
+          "dava_turu": "tuketici_hakem"
+        },
+        "secenekler": [
+          "Savunma",
+          "Uzlaşma",
+          "Görmezden gelme"
+        ]
+      },
+      {
+        "id": "dava_acilmasi",
+        "ad": "Dava açılması",
+        "grup": "P",
+        "birim": "yillik",
+        "siklik": 0.75,
+        "etki": {
+          "dava_turu": "rastgele"
+        },
+        "secenekler": [
+          "Avukat",
+          "Uzlaşma",
+          "Savunma",
+          "Hiçbir şey yapmamak"
+        ]
+      },
+      {
+        "id": "vergi_denetimi",
+        "ad": "Vergi denetimi",
+        "grup": "K",
+        "birim": "yillik",
+        "siklik": 0.1,
+        "etki": {
+          "denetim": 1
+        },
+        "secenekler": [
+          "Belgeleri sunmak",
+          "İtiraz"
+        ]
+      },
+      {
+        "id": "kvkk_sikayeti",
+        "ad": "Kişisel veri kurulu şikâyeti",
+        "grup": "K",
+        "birim": "yillik",
+        "siklik": 0.1,
+        "etki": {
+          "ceza_kurus": [
+            500000,
+            6000000
+          ]
+        },
+        "secenekler": [
+          "Düzeltmek",
+          "Savunma"
+        ]
+      },
+      {
+        "id": "kanun_degisikligi",
+        "ad": "Kanun veya vergi değişikliği",
+        "grup": "K",
+        "birim": "yillik",
+        "siklik": 1,
+        "etki": {
+          "kdv_degisim_olasiligi": 0.2,
+          "maliyet_carpan": [
+            1,
+            1.05
+          ]
+        },
+        "secenekler": [
+          "Uyum",
+          "Görmezden gelme (ceza riski)"
+        ]
+      },
+      {
+        "id": "asgari_ucret",
+        "ad": "Asgari ücret artışı",
+        "grup": "M",
+        "birim": "yillik",
+        "siklik": 1,
+        "etki": {
+          "ucret_artis": [
+            0.1,
+            0.35
+          ]
+        },
+        "secenekler": [
+          "Fiyat",
+          "Personel kararları"
+        ],
+        "sabit_ay": 1
+      },
+      {
+        "id": "makro_degisim",
+        "ad": "Enflasyon, kur, faiz değişimi",
+        "grup": "F",
+        "birim": "aylik",
+        "siklik": 1,
+        "etki": {
+          "makro": 1
+        },
+        "secenekler": [
+          "Fiyat, borç, stok kararları"
+        ]
+      },
+      {
+        "id": "banka_bloke",
+        "ad": "Banka hesap bloke veya kredi limiti düşürme",
+        "grup": "F",
+        "birim": "yillik",
+        "siklik": 0.1,
+        "etki": {
+          "bloke_gun": [
+            3,
+            30
+          ],
+          "limit_dusus": 0.3
+        },
+        "secenekler": [
+          "Bankayla görüşmek",
+          "Başka banka"
+        ]
+      },
+      {
+        "id": "calisan_hastalik_istifa",
+        "ad": "Çalışan hastalığı veya istifa",
+        "grup": "Q",
+        "birim": "calisan_yillik",
+        "siklik": 1,
+        "etki": {
+          "yok_gun": [
+            2,
+            14
+          ],
+          "istifa_olasiligi": 0.25
+        },
+        "secenekler": [
+          "Yeni işe alım",
+          "Mesai",
+          "Beklemek"
+        ]
+      },
+      {
+        "id": "calisan_hata_zimmet",
+        "ad": "Çalışan hatası veya zimmet",
+        "grup": "Q",
+        "birim": "calisan_yillik",
+        "siklik": 0.2,
+        "etki": {
+          "zarar_kurus": [
+            30000,
+            800000
+          ]
+        },
+        "secenekler": [
+          "Uyarı",
+          "İşten çıkarma",
+          "Dava"
+        ]
+      },
+      {
+        "id": "kullanici_hastalik",
+        "ad": "Kullanıcının hastalanması veya tükenmişliği",
+        "grup": "Q",
+        "birim": "kosullu",
+        "siklik": 0,
+        "etki": {
+          "kapasite_dusus": [
+            0.3,
+            0.7
+          ],
+          "sure_gun": [
+            2,
+            10
+          ]
+        },
+        "secenekler": [
+          "Dinlenmek",
+          "Devam etmek"
+        ]
+      },
+      {
+        "id": "ortak_anlasmazlik",
+        "ad": "Ortak anlaşmazlığı",
+        "grup": "M",
+        "birim": "yillik",
+        "siklik": 0.2,
+        "etki": {
+          "karar_kilit_gun": [
+            10,
+            60
+          ]
+        },
+        "secenekler": [
+          "Anlaşma",
+          "Ayrılma",
+          "Dava"
+        ],
+        "kosul": "ortak_var"
+      },
+      {
+        "id": "urun_geri_cagirma",
+        "ad": "Ürün geri çağırma veya zarar",
+        "grup": "K",
+        "birim": "yillik",
+        "siklik": 0.1,
+        "etki": {
+          "guven_dusus": [
+            0.1,
+            0.3
+          ],
+          "maliyet_birim_carpan": 1.2
+        },
+        "secenekler": [
+          "Geri çağırmak",
+          "Tazminat",
+          "Savunma"
+        ]
+      },
+      {
+        "id": "yatirimci_teklifi",
+        "ad": "Yatırımcı teklifi",
+        "grup": "M",
+        "birim": "yillik",
+        "siklik": 0.3,
+        "etki": {
+          "sermaye_kurus": [
+            10000000,
+            60000000
+          ],
+          "hisse": [
+            0.1,
+            0.3
+          ]
+        },
+        "secenekler": [
+          "Kabul",
+          "Ret",
+          "Pazarlık"
+        ],
+        "kosul": "buyuk_magaza"
+      },
+      {
+        "id": "satin_alma_teklifi",
+        "ad": "Satın alma teklifi",
+        "grup": "M",
+        "birim": "yillik",
+        "siklik": 0.2,
+        "etki": {
+          "deger_katsayi_aylik_ciro": [
+            8,
+            20
+          ]
+        },
+        "secenekler": [
+          "Kabul",
+          "Ret",
+          "Pazarlık"
+        ],
+        "kosul": "buyuk_magaza"
+      },
+      {
+        "id": "kur_soku",
+        "ad": "Kur şoku",
+        "grup": "F",
+        "birim": "yillik",
+        "siklik": 1,
+        "etki": {
+          "kur_degisim": [
+            -0.1,
+            0.25
+          ],
+          "sure_gun": [
+            3,
+            7
+          ]
+        },
+        "secenekler": [
+          "Fiyat",
+          "Stok",
+          "Tedarikçi"
+        ]
+      },
+      {
+        "id": "odeme_kesintisi",
+        "ad": "Ödeme sağlayıcı kesintisi",
+        "grup": "F",
+        "birim": "yillik",
+        "siklik": 2,
+        "etki": {
+          "kart_tahsilat_durur_gun": [
+            0.2,
+            2
+          ],
+          "bekleyen_kaybolma": 0.35
+        },
+        "secenekler": [
+          "Havale seçeneği açmak",
+          "Beklemek"
+        ]
+      },
+      {
+        "id": "fazla_satis_iptali",
+        "ad": "Fazla satış iptali",
+        "grup": "G",
+        "birim": "kosullu",
+        "siklik": 0,
+        "etki": {
+          "iptal": 1
+        },
+        "secenekler": [
+          "Stok eşitleme",
+          "Sipariş iptali"
+        ]
+      },
+      {
+        "id": "pazaryeri_ceza",
+        "ad": "Pazaryeri performans cezası",
+        "grup": "E",
+        "birim": "kosullu",
+        "siklik": 0,
+        "etki": {
+          "gorunurluk_carpan_kanaldan": 1
+        },
+        "secenekler": [
+          "Performansı düzeltmek"
+        ]
+      },
+      {
+        "id": "beden_iade_dalgasi",
+        "ad": "Beden iadesi dalgası",
+        "grup": "H",
+        "birim": "kosullu",
+        "siklik": 0,
+        "etki": {
+          "iade_carpan": [
+            1.4,
+            2.2
+          ],
+          "sure_gun": [
+            7,
+            14
+          ]
+        },
+        "secenekler": [
+          "Beden tablosu",
+          "Kabul"
+        ]
+      },
+      {
+        "id": "kapida_red",
+        "ad": "Kapıda ödeme teslim reddi",
+        "grup": "H",
+        "birim": "kosullu",
+        "siklik": 0,
+        "etki": {
+          "red": 1
+        },
+        "secenekler": [
+          "Kapıda ödemeyi kapatmak",
+          "Kabul"
+        ]
+      },
+      {
+        "id": "tesvik_firsati",
+        "ad": "Teşvik fırsatı",
+        "grup": "M",
+        "birim": "yillik",
+        "siklik": 1,
+        "etki": {
+          "gelen_kutusu": 1,
+          "sure_gun": [
+            30,
+            90
+          ]
+        },
+        "secenekler": [
+          "Başvurmak",
+          "Görmezden gelmek"
+        ]
+      },
+      {
+        "id": "vergi_dairesi_yazisi",
+        "ad": "Vergi dairesi yazısı / tebligat",
+        "grup": "K",
+        "birim": "yillik",
+        "siklik": 1,
+        "etki": {
+          "gelen_kutusu": 1,
+          "sure_gun": [
+            15,
+            30
+          ]
+        },
+        "secenekler": [
+          "Cevap vermek",
+          "Görmezden gelmek"
+        ]
+      }
+    ],
+    "birim": "",
+    "aciklama": "Olay listesi. siklik: birime göre ortalama olasılık/sayı. Metindeki rakamlar yaklaşık tahmindir.",
+    "kaynak": "Görev metni, bölüm 11 (sıklık ve etki aralıkları; etki ayrıntıları tahmin)",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  }
+}

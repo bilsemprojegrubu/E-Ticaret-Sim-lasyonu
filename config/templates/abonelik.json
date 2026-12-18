@@ -1,0 +1,10 @@
+{
+  "_aciklama": "İş şablonu: Abonelik kutusu",
+  "ad": "Abonelik kutusu",
+  "urun": "yemek_kutusu",
+  "kanallar": [
+    "kendi_site",
+    "sosyal"
+  ],
+  "aciklama": "Tekrarlayan tahsilat; ayrılma oranı önemli."
+}

@@ -1,0 +1,64 @@
+{
+  "_aciklama": "İş şablonları (aşama 7). Kullanıcı sihirbazda seçer, her şeyi sonradan değiştirebilir.",
+  "sablonlar": {
+    "deger": {
+      "fiziksel": {
+        "ad": "Fiziksel ürün mağazası",
+        "urun": "kilif",
+        "kanallar": [
+          "kendi_site",
+          "pazaryeri_a"
+        ],
+        "aciklama": "Kendi stoğun var; kargo ve iade seninle."
+      },
+      "hizmet": {
+        "ad": "Hizmet işletmesi",
+        "urun": "temizlik",
+        "kanallar": [
+          "kendi_site",
+          "sosyal"
+        ],
+        "aciklama": "Stok yok; kapasite ve zamanlama var."
+      },
+      "abonelik": {
+        "ad": "Abonelik kutusu",
+        "urun": "yemek_kutusu",
+        "kanallar": [
+          "kendi_site",
+          "sosyal"
+        ],
+        "aciklama": "Tekrarlayan tahsilat; ayrılma oranı önemli."
+      },
+      "dijital": {
+        "ad": "Dijital ürün",
+        "urun": "kurs",
+        "kanallar": [
+          "kendi_site"
+        ],
+        "aciklama": "Stok ve kargo yok; geliştirme ve platform gideri var."
+      },
+      "dropshipping": {
+        "ad": "Dropshipping",
+        "urun": "elektronik",
+        "kanallar": [
+          "pazaryeri_a",
+          "pazaryeri_b"
+        ],
+        "aciklama": "Stok tedarikçide; hazırlama süresi uzun, fazla satış riski var.",
+        "dropship": true
+      },
+      "ozel": {
+        "ad": "Özel",
+        "urun": null,
+        "kanallar": [],
+        "aciklama": "Her şeyi kendin kurarsın."
+      }
+    },
+    "birim": "",
+    "aciklama": "İş şablonları listesi.",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  }
+}

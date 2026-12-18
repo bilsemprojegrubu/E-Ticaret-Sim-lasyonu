@@ -1,0 +1,11 @@
+{
+  "_aciklama": "İş şablonu: Dropshipping",
+  "ad": "Dropshipping",
+  "urun": "elektronik",
+  "kanallar": [
+    "pazaryeri_a",
+    "pazaryeri_b"
+  ],
+  "aciklama": "Stok tedarikçide; hazırlama süresi uzun, fazla satış riski var.",
+  "dropship": true
+}

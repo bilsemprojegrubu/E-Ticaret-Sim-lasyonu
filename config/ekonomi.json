@@ -1,0 +1,102 @@
+{
+  "_aciklama": "Ekonomi ayarları: enflasyon, kur, faiz, asgari ücret. Tüm değerler tahmindir; güncel değeri kontrol et.",
+  "enflasyon_yillik": {
+    "deger": 0.3,
+    "birim": "oran/yıl",
+    "aciklama": "Yıllık enflasyon. Gün gün yavaşça maliyetlere ve fiyatlara yansır.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "enflasyon_fiyat_gecikme_gun": {
+    "deger": 30,
+    "birim": "gün",
+    "aciklama": "Satıcı fiyatları enflasyona bu kadar gün gecikmeyle uyar (fiyat güncelleme gecikmesi).",
+    "kaynak": "Görev metni, bölüm 10.1",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "enflasyon_gunluk_oynaklik": {
+    "deger": 0.00005,
+    "birim": "oran/gün",
+    "aciklama": "Enflasyonun günlük rastgele sapması.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kur_baslangic_usd_try": {
+    "deger": 4500,
+    "birim": "kuruş",
+    "aciklama": "Başlangıç dolar kuru (kuruş cinsinden: 4500 = 45,00 TL).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kur_yillik_artis": {
+    "deger": 0.32,
+    "birim": "oran/yıl",
+    "aciklama": "Dolar kurunun yıllık ortalama artışı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kur_gunluk_oynaklik": {
+    "deger": 0.004,
+    "birim": "oran/gün",
+    "aciklama": "Kurun günlük rastgele hareketi (standart sapma).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "mevduat_faizi_yillik": {
+    "deger": 0.35,
+    "birim": "oran/yıl",
+    "aciklama": "Bankadaki nakit için yıllık faiz getirisi (sadece pozitif bakiyeye).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "eksi_hesap_faizi_yillik": {
+    "deger": 0.75,
+    "birim": "oran/yıl",
+    "aciklama": "Nakit sıfırın altına inince (eksi hesap) işleyen yıllık faiz.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "baslangic_yili": {
+    "deger": 2027,
+    "birim": "",
+    "aciklama": "Oyun takviminde başlangıç yılı (gerçek tarihten bağımsız, sabit).",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "baslangic_ay": {
+    "deger": 1,
+    "birim": "",
+    "aciklama": "Başlangıç ayı (1-12).",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "baslangic_gun": {
+    "deger": 1,
+    "birim": "",
+    "aciklama": "Başlangıç günü.",
+    "kaynak": "Yapısal sabit (takvim/birim)",
+    "tarih": "2026-12-18",
+    "guven": "yüksek",
+    "kontrol_et": false
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "_aciklama": "Dava ve hukuk (bölüm 10.8). Süreler gün olarak (ay x 30).",
+  "surecler_gun": {
+    "deger": {
+      "ihtar_arabuluculuk": [
+        30,
+        60
+      ],
+      "tuketici_hakem": [
+        30,
+        90
+      ],
+      "tuketici_mahkemesi": [
+        180,
+        540
+      ],
+      "ticaret_is_mahkemesi": [
+        360,
+        1080
+      ],
+      "icra_takibi": [
+        30,
+        360
+      ],
+      "itiraz_temyiz_ek": [
+        180,
+        540
+      ]
+    },
+    "birim": "",
+    "aciklama": "Süre aralıkları (gün): ihtar ve arabuluculuk 1-2 ay, hakem heyeti 1-3 ay, tüketici mahkemesi 6-18 ay, ticaret ve iş mahkemesi 12-36 ay, icra 1-12 ay, itiraz/temyiz ek 6-18 ay.",
+    "kaynak": "Görev metni, bölüm 10.8",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "kazanma_agirliklari": {
+    "deger": {
+      "kanit": 0.35,
+      "avukat": 0.2,
+      "haklilik": 0.3,
+      "sans": 0.15
+    },
+    "birim": "",
+    "aciklama": "Kazanma ihtimali = kanıt gücü, avukat tecrübesi, davanın haklılığı ve şans değerinin ağırlıklı toplamı. Ağırlıklar tahmin.",
+    "kaynak": "Görev metni, bölüm 10.8 (ağırlık değerleri tahmin)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kanit_kaynaklari": {
+    "deger": {
+      "fatura": 0.2,
+      "sozlesme": 0.25,
+      "yazisma": 0.15,
+      "kargo_tutanagi": 0.15,
+      "teslim_belgesi": 0.15,
+      "foto": 0.1
+    },
+    "birim": "ağırlık",
+    "aciklama": "Kanıt gücü, arşivdeki belgelerden gelir; her belge türünün katkısı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "avukat_tipleri": {
+    "deger": {
+      "yok": {
+        "ad": "Avukatsız",
+        "ucret_kurus": 0,
+        "tecrube": 0.2
+      },
+      "genc": {
+        "ad": "Genç avukat",
+        "ucret_kurus": 600000,
+        "tecrube": 0.5
+      },
+      "deneyimli": {
+        "ad": "Deneyimli avukat",
+        "ucret_kurus": 2500000,
+        "tecrube": 0.85
+      }
+    },
+    "birim": "",
+    "aciklama": "Avukat tipleri: dava başına ücret ve tecrübe.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "giderler_kurus": {
+    "deger": {
+      "harc": 90000,
+      "bilirkisi": 400000,
+      "tebligat": 35000,
+      "hakem_basvuru": 0,
+      "arabulucu": 120000
+    },
+    "birim": "kuruş",
+    "aciklama": "Dava giderleri (tahmin).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kaybedince_karsi_gider_orani": {
+    "deger": 1,
+    "birim": "oran",
+    "aciklama": "Kaybedilirse karşı tarafın giderinin eklenme oranı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gibabinda_karar_haklilik_dusus": {
+    "deger": 0.6,
+    "birim": "çarpan",
+    "aciklama": "Süre kaçırma/duruşmaya gitmeme sonucu kazanma ihtimali çarpanı (gıyabında karar).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "savunma_suresi_gun": {
+    "deger": 14,
+    "birim": "gün",
+    "aciklama": "Savunma verme süresi.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "dava_turleri": {
+    "deger": {
+      "tuketici": {
+        "ad": "Tüketici davası",
+        "mahkeme": "tuketici_mahkemesi",
+        "tutar_kurus": [
+          50000,
+          4000000
+        ]
+      },
+      "ticari": {
+        "ad": "Ticari dava",
+        "mahkeme": "ticaret_is_mahkemesi",
+        "tutar_kurus": [
+          1000000,
+          40000000
+        ]
+      },
+      "is": {
+        "ad": "İş davası",
+        "mahkeme": "ticaret_is_mahkemesi",
+        "tutar_kurus": [
+          1500000,
+          25000000
+        ]
+      },
+      "marka": {
+        "ad": "Marka davası",
+        "mahkeme": "ticaret_is_mahkemesi",
+        "tutar_kurus": [
+          2000000,
+          30000000
+        ]
+      },
+      "vergi": {
+        "ad": "Vergi davası",
+        "mahkeme": "ticaret_is_mahkemesi",
+        "tutar_kurus": [
+          1000000,
+          50000000
+        ]
+      },
+      "tuketici_hakem": {
+        "ad": "Tüketici hakem heyeti",
+        "mahkeme": "tuketici_hakem",
+        "tutar_kurus": [
+          20000,
+          1500000
+        ]
+      }
+    },
+    "birim": "",
+    "aciklama": "Dava türleri ve tutar aralıkları (tahmin).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "dava_tur_dagilimi": {
+    "deger": {
+      "tuketici": 0.5,
+      "ticari": 0.2,
+      "is": 0.1,
+      "marka": 0.1,
+      "vergi": 0.1
+    },
+    "birim": "oran",
+    "aciklama": "Rastgele dava açılınca tür dağılımı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "uzlasma_orani": {
+    "deger": 0.5,
+    "birim": "oran",
+    "aciklama": "Uzlaşmada tutarın ödenen kısmı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "haksiz_cevap_ihtimali": {
+    "deger": 0.35,
+    "birim": "oran",
+    "aciklama": "Davanın kullanıcı lehine haklı olma (haklılık değeri) ortalaması.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}

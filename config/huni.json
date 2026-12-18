@@ -1,0 +1,179 @@
+{
+  "_aciklama": "Alışveriş hunisi (bölüm 10.2). Her adımın kaybı ayrı kaydedilir.",
+  "gorunme_tiklama": {
+    "deger": 0.02,
+    "birim": "oran",
+    "aciklama": "Görünme → tıklama oranı.",
+    "kaynak": "Görev metni, bölüm 10.2",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "sayfa_sepet": {
+    "deger": 0.08,
+    "birim": "oran",
+    "aciklama": "Ürün sayfası → sepete ekleme oranı.",
+    "kaynak": "Görev metni, bölüm 10.2",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "sepet_odeme": {
+    "deger": 0.45,
+    "birim": "oran",
+    "aciklama": "Sepet → ödemeye geçme oranı.",
+    "kaynak": "Görev metni, bölüm 10.2",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "odeme_siparis": {
+    "deger": 0.8,
+    "birim": "oran",
+    "aciklama": "Ödeme → sipariş oranı.",
+    "kaynak": "Görev metni, bölüm 10.2",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "tik_carpan_alt": {
+    "deger": 0.5,
+    "birim": "çarpan",
+    "aciklama": "Tıklama adımı çarpanı alt sınırı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "tik_carpan_ust": {
+    "deger": 1.5,
+    "birim": "çarpan",
+    "aciklama": "Tıklama adımı çarpanı üst sınırı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "adim_carpan_alt": {
+    "deger": 0.4,
+    "birim": "çarpan",
+    "aciklama": "Sayfa/sepet/ödeme adımı çarpanı alt sınırı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "adim_carpan_ust": {
+    "deger": 1.4,
+    "birim": "çarpan",
+    "aciklama": "Sayfa/sepet/ödeme adımı çarpanı üst sınırı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "adim_orani_ust": {
+    "deger": 0.97,
+    "birim": "oran",
+    "aciklama": "Hiçbir adımın oranı bunu aşamaz.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "sepet_terk_nedenleri": {
+    "deger": {
+      "ek_maliyet": 0.48,
+      "zorunlu_uyelik": 0.26,
+      "guvensizlik": 0.25,
+      "yavas_teslimat": 0.22
+    },
+    "birim": "",
+    "aciklama": "Sepet terk nedenleri başlangıç dağılımı. Toplam %100'ü aşabilir (kişi birden fazla neden gösterebilir).",
+    "kaynak": "Görev metni, bölüm 10.2",
+    "tarih": "2026-12-18",
+    "guven": "orta",
+    "kontrol_et": true
+  },
+  "ucretsiz_kargo_sepet_bonusu": {
+    "deger": 1.15,
+    "birim": "çarpan",
+    "aciklama": "Kargo bedava ise sepet→ödeme adımına çarpan.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "zorunlu_uyelik_cezasi": {
+    "deger": 0.8,
+    "birim": "çarpan",
+    "aciklama": "Zorunlu üyelik açıksa sepet→ödeme adımına çarpan (kendi sitede).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "site_hizi_referans_ms": {
+    "deger": 2500,
+    "birim": "ms",
+    "aciklama": "Bu yükleme süresi çarpan=1 demektir.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "guvenli_odeme_bonusu": {
+    "deger": 1.1,
+    "birim": "çarpan",
+    "aciklama": "Güvenlik sertifikası/güvenli ödeme varsa ödeme adımına çarpan.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "mobil_uyum_cezasi": {
+    "deger": 0.85,
+    "birim": "çarpan",
+    "aciklama": "Mobil uyumsuz kendi site: telefondan gelenler için tıklama/sayfa çarpanı.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "baslik_foto_etkisi": {
+    "deger": 0.3,
+    "birim": "katsayı",
+    "aciklama": "Başlık/fotoğraf kalitesinin (0-1) tıklama çarpanına etkisi genliği.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "aciklama_etkisi": {
+    "deger": 0.3,
+    "birim": "katsayı",
+    "aciklama": "Açıklama kalitesinin (0-1) sayfa→sepet çarpanına etkisi genliği.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "taksit_bonusu": {
+    "deger": 1.08,
+    "birim": "çarpan",
+    "aciklama": "Taksit seçeneği varsa ödeme adımına çarpan.",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "yorum_sayisi_doygunluk": {
+    "deger": 50,
+    "birim": "adet",
+    "aciklama": "Yorum sayısı etkisi bu sayıda doyar (güven göstergesi).",
+    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
+}
