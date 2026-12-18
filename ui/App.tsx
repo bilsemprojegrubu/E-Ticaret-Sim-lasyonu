@@ -1,0 +1,219 @@
+import { useRef, useState } from 'react';
+import { yeniDunya, komutUygula } from '../engine/dunya';
+import { gunleriIlerle } from '../engine/gun';
+import { kartlar } from '../engine/talep';
+import { kayitYaz, kayitOku } from '../engine/kayitdosya';
+import { tlYaz } from '../engine/para';
+import { a } from '../engine/ayar';
+import type { Dunya, Komut } from '../engine/tipler';
+
+const UYARI = a<string>('onayarlar.uyari_metni');
+const ANAHTAR = 'eticaret-sim-kayit';
+type Sekme = 'panel' | 'urunler' | 'stok' | 'pazarlama' | 'gelen' | 'finans' | 'ayar';
+const SEKMELER: [Sekme, string][] = [['panel', 'Ana panel'], ['urunler', 'Ürünler'], ['stok', 'Stok'], ['pazarlama', 'Pazarlama'], ['gelen', 'Gelen kutusu'], ['finans', 'Finans'], ['ayar', 'Ayarlar']];
+const TL = (k: number) => tlYaz(k);
+
+export function App() {
+  const dRef = useRef<Dunya | null>(null);
+  const [, yenile] = useState(0);
+  const [sekme, setSekme] = useState<Sekme>('panel');
+  const [ileti, setIleti] = useState('');
+  const [tohum, setTohum] = useState('42');
+  const d = dRef.current;
+  const tazele = () => yenile((x) => x + 1);
+
+  const kmt = (k: Komut) => { if (!d) return; const s = komutUygula(d, k); setIleti(s.mesaj); tazele(); };
+  const ilerle = (n: number) => { if (!d) return; gunleriIlerle(d, n); setIleti(''); tazele(); };
+  const kaydet = () => { if (d) { localStorage.setItem(ANAHTAR, kayitYaz(d)); setIleti('Kaydedildi (bu tarayıcıda).'); } };
+  const yukle = () => {
+    const m = localStorage.getItem(ANAHTAR); if (!m) { setIleti('Kayıt bulunamadı.'); return; }
+    const s = kayitOku(m); if (!s.ok) { setIleti(s.hata); return; }
+    dRef.current = s.d; setIleti('Kayıt yüklendi.'); tazele();
+  };
+  const basla = () => {
+    const nd = yeniDunya(Number(tohum) || 42);
+    komutUygula(nd, { t: 'yapiSec', yapi: 'sahis' });
+    dRef.current = nd; tazele();
+  };
+
+  if (!d) return (
+    <main>
+      <div className="kart">
+        <h1>E-Ticaret Simülatörü</h1>
+        <p><b>{UYARI}</b></p>
+        <p className="soluk">Sanal TL ile kendi mağazanı kur, gün gün yönet. Oyun sana karışmaz: ipucu, uyarı ve puan yok. Kaybetmek ücretsiz. Hesap ve veri toplama yok.</p>
+        <div className="satir">
+          <label>Tohum (aynı sayı = aynı dünya): <input value={tohum} onChange={(e) => setTohum(e.target.value)} size={8} /></label>
+          <button className="ana" onClick={basla}>Mağaza kur</button>
+          <button onClick={yukle}>Kaydı yükle</button>
+        </div>
+        {ileti && <div className="ileti">{ileti}</div>}
+      </div>
+      <div className="uyari">{UYARI}</div>
+    </main>
+  );
+
+  return (
+    <>
+      <header>
+        <h1>E-Ticaret Simülatörü</h1>
+        <span>Gün {d.gun} · Banka {TL(d.para.banka)}</span>
+      </header>
+      <main>
+        <div className="satir">
+          <button className="ana" onClick={() => ilerle(1)}>1 gün</button>
+          <button className="ana" onClick={() => ilerle(7)}>1 hafta</button>
+          <button className="ana" onClick={() => ilerle(30)}>1 ay</button>
+          <button onClick={kaydet}>Kaydet</button>
+        </div>
+        {ileti && <div className="ileti">{ileti}</div>}
+        <nav>{SEKMELER.map(([k, ad]) => <button key={k} className={k === sekme ? 'secili' : ''} onClick={() => setSekme(k)}>{ad}{k === 'gelen' && d.gelenKutusu.some((x) => !x.okundu) ? ' •' : ''}</button>)}</nav>
+        {sekme === 'panel' && <Panel d={d} />}
+        {sekme === 'urunler' && <Urunler d={d} kmt={kmt} />}
+        {sekme === 'stok' && <Stok d={d} kmt={kmt} />}
+        {sekme === 'pazarlama' && <Pazarlama d={d} kmt={kmt} />}
+        {sekme === 'gelen' && <Gelen d={d} kmt={kmt} />}
+        {sekme === 'finans' && <Finans d={d} />}
+        {sekme === 'ayar' && <Ayar d={d} kmt={kmt} sifirla={() => { dRef.current = null; tazele(); }} />}
+      </main>
+      <div className="uyari">{UYARI}</div>
+    </>
+  );
+}
+
+function Sayi({ ad, deger, renk }: { ad: string; deger: string; renk?: string }) {
+  return <div className="kart"><div className="soluk">{ad}</div><div className={'sayi ' + (renk ?? '')}>{deger}</div></div>;
+}
+
+function Cizgi({ veri }: { veri: number[] }) {
+  if (veri.length < 2) return <div className="soluk">Grafik için en az 2 gün ilerle.</div>;
+  const mn = Math.min(...veri), mx = Math.max(...veri), r = mx - mn || 1;
+  const p = veri.map((v, i) => `${(i / (veri.length - 1)) * 300},${60 - ((v - mn) / r) * 56 - 2}`).join(' ');
+  return <svg viewBox="0 0 300 60" width="100%" height="80" role="img" aria-label="Banka bakiyesi grafiği"><polyline points={p} fill="none" stroke="var(--vurgu)" strokeWidth="2" /></svg>;
+}
+
+function Panel({ d }: { d: Dunya }) {
+  const son = d.gunluk[d.gunluk.length - 1];
+  const son30 = d.gunluk.slice(-30);
+  const ciro = son30.reduce((s, r) => s + r.ciro, 0);
+  const sip = son30.reduce((s, r) => s + r.siparis, 0);
+  return (
+    <>
+      <div className="izgara">
+        <Sayi ad="Banka" deger={TL(d.para.banka)} renk={d.para.banka < 0 ? 'kotu' : ''} />
+        <Sayi ad="Son 30 gün ciro" deger={TL(ciro)} />
+        <Sayi ad="Son 30 gün sipariş" deger={String(sip)} />
+        <Sayi ad="Mağaza puanı" deger={d.magaza.puan ? d.magaza.puan.toFixed(2) : '—'} />
+        <Sayi ad="Güven" deger={d.magaza.guven ? d.magaza.guven.toFixed(2) : '—'} />
+        <Sayi ad="Enerji" deger={son ? String(Math.round(son.enerji)) : '—'} />
+      </div>
+      <div className="kart"><h2>Banka bakiyesi</h2><Cizgi veri={d.gunluk.map((r) => r.banka)} /></div>
+      {son && <div className="kart"><h2>Dün ne oldu? (gün {son.gun})</h2>
+        <div className="soluk">Sipariş {son.siparis} · Ciro {TL(son.ciro)} · İade {son.iadeAdet} · Kaçan satış {son.kayipSatis} · Reklam {TL(son.reklam)}</div>
+        {son.olaylar.length > 0 && <ul>{son.olaylar.map((o, i) => <li key={i}>{o}</li>)}</ul>}
+      </div>}
+      {!son && <div className="kart">Henüz gün geçmedi. Önce <b>Ürünler</b> sekmesinden ürün ekle, <b>Stok</b>'tan mal sipariş et, <b>Pazarlama</b>'dan reklam ver, sonra günü ilerlet.</div>}
+    </>
+  );
+}
+
+function Urunler({ d, kmt }: { d: Dunya; kmt: (k: Komut) => void }) {
+  const kl = kartlar(d);
+  const [kartId, setKartId] = useState(Object.keys(kl)[0]);
+  const [tedarikci, setTedarikci] = useState('dengeli');
+  const [fiyat, setFiyat] = useState<Record<string, string>>({});
+  return (
+    <>
+      <div className="kart"><h2>Ürün ekle</h2>
+        <div className="satir">
+          <select value={kartId} onChange={(e) => setKartId(e.target.value)}>{Object.entries(kl).map(([id, k]) => <option key={id} value={id}>{k.ad}</option>)}</select>
+          <select value={tedarikci} onChange={(e) => setTedarikci(e.target.value)}><option value="ekonomik">Ekonomik tedarikçi</option><option value="dengeli">Dengeli tedarikçi</option><option value="premium">Premium tedarikçi</option></select>
+          <button className="ana" onClick={() => { kmt({ t: 'kanalAc', kanal: 'kendi_site', acik: true }); kmt({ t: 'urunEkle', kartId, fiyat: kl[kartId].fiyat_pazar_kurus, kanallar: ['kendi_site'], tedarikci }); }}>Kendi sitemde sat</button>
+        </div>
+        <div className="soluk">Başlangıç fiyatı piyasa fiyatıdır. Sonra istediğin gibi değiştir.</div>
+      </div>
+      {Object.values(d.magaza.urunler).map((u) => (
+        <div className="kart" key={u.id}><h2>{u.ad}</h2>
+          <div className="satir">Fiyat: <b>{TL(u.fiyat)}</b>
+            <input type="number" min="0" step="0.5" placeholder="Yeni fiyat (TL)" value={fiyat[u.id] ?? ''} onChange={(e) => setFiyat({ ...fiyat, [u.id]: e.target.value })} />
+            <button onClick={() => { const v = Number(fiyat[u.id]); if (v > 0) kmt({ t: 'fiyat', urun: u.id, fiyat: Math.round(v * 100) }); }}>Fiyatı değiştir</button></div>
+          {u.bekleyenFiyat && <div className="soluk">Yeni fiyat {u.bekleyenFiyat.gun}. günde yansıyacak.</div>}
+          <div className="soluk">Stokta: {u.partiler.reduce((s, p) => s + p.adet, 0)} adet</div>
+        </div>
+      ))}
+    </>
+  );
+}
+
+function Stok({ d, kmt }: { d: Dunya; kmt: (k: Komut) => void }) {
+  const [adet, setAdet] = useState('100');
+  return (
+    <>
+      {Object.values(d.magaza.urunler).map((u) => (
+        <div className="kart" key={u.id}><h2>{u.ad}</h2>
+          <div>Elde: <b>{u.partiler.reduce((s, p) => s + p.adet, 0)}</b> adet · Yolda: {d.tedarik.filter((t) => t.urun === u.id && t.durum === 'yolda').reduce((s, t) => s + t.adet, 0)} adet</div>
+          <div className="satir"><input type="number" min="1" value={adet} onChange={(e) => setAdet(e.target.value)} />
+            <button className="ana" onClick={() => kmt({ t: 'tedarikSiparis', urun: u.id, adet: Math.max(1, Math.floor(Number(adet))) })}>Tedarikçiden sipariş ver</button></div>
+          <div className="soluk">Geliş süresi ve gecikme tedarikçiye göre değişir. Yeniden sipariş noktasını sen belirlersin.</div>
+        </div>
+      ))}
+      {Object.keys(d.magaza.urunler).length === 0 && <div className="kart">Önce bir ürün ekle.</div>}
+    </>
+  );
+}
+
+function Pazarlama({ d, kmt }: { d: Dunya; kmt: (k: Komut) => void }) {
+  const [b, setB] = useState('200');
+  return (
+    <>
+      {Object.values(d.magaza.urunler).map((u) => (
+        <div className="kart" key={u.id}><h2>{u.ad}</h2>
+          <div>Günlük reklam bütçesi (kendi site): <b>{TL(u.reklamButce['kendi_site'] ?? 0)}</b></div>
+          <div className="satir"><input type="number" min="0" value={b} onChange={(e) => setB(e.target.value)} />
+            <button className="ana" onClick={() => kmt({ t: 'reklam', urun: u.id, kanal: 'kendi_site', butce: Math.round(Number(b) * 100) })}>Bütçeyi ayarla (TL/gün)</button></div>
+        </div>
+      ))}
+      {Object.keys(d.magaza.urunler).length === 0 && <div className="kart">Önce bir ürün ekle.</div>}
+      <div className="soluk">Reklamsız satış çok düşük olur. Reklam yorgunluğu ve tıklama sahtekârlığı gerçektir; sonucu rapordan izle.</div>
+    </>
+  );
+}
+
+function Gelen({ d, kmt }: { d: Dunya; kmt: (k: Komut) => void }) {
+  const ms = [...d.gelenKutusu].reverse();
+  return (
+    <>
+      {ms.length === 0 && <div className="kart">Gelen kutusu boş. Bildirim yoktur; zaman zaman buraya bakmak sana kalmış.</div>}
+      {ms.map((m) => (
+        <div className="kart" key={m.no} style={{ opacity: m.okundu ? 0.7 : 1 }}>
+          <b>{m.baslik}</b> <span className="soluk">gün {m.gun} · {m.tur}</span>
+          <div>{m.metin}</div>
+          {!m.okundu && <button onClick={() => kmt({ t: 'mesajOku', no: m.no })}>Okundu</button>}
+        </div>
+      ))}
+    </>
+  );
+}
+
+function Finans({ d }: { d: Dunya }) {
+  const b = d.muhasebe.bakiye;
+  const satir: [string, string][] = [['100 Kasa', '100'], ['102 Bankalar', '102'], ['120 Alıcılar', '120'], ['153 Ticari mallar', '153'], ['191 İndirilecek KDV', '191'], ['320 Satıcılar', '320'], ['391 Hesaplanan KDV', '391'], ['600 Satışlar', '600'], ['621 Satılan mal maliyeti', '632'], ['770 Genel yönetim gideri', '770']];
+  return (
+    <div className="kart"><h2>Hesap bakiyeleri (Tekdüzen Hesap Planı)</h2>
+      <table><tbody>{satir.map(([ad, h]) => <tr key={h}><td>{ad}</td><td>{TL(b[h] ?? 0)}</td></tr>)}</tbody></table>
+      <div className="soluk">Yevmiye fişi sayısı: {d.muhasebe.fisSayisi}. Bu sürümde gelir tablosu ve bilanço ayrı ekran değil.</div>
+    </div>
+  );
+}
+
+function Ayar({ d, kmt, sifirla }: { d: Dunya; kmt: (k: Komut) => void; sifirla: () => void }) {
+  return (
+    <div className="kart"><h2>Olay ayarı</h2>
+      <div className="satir">
+        {(['gercekci', 'olaysiz'] as const).map((o) => <button key={o} className={d.ayar.olayOnayar === o ? 'secili' : ''} onClick={() => kmt({ t: 'olayAyar', onayar: o })}>{o === 'gercekci' ? 'Gerçekçi' : 'Olaysız'}</button>)}
+      </div>
+      <div className="soluk">Tohum: {d.tohum}. Aynı tohum ve aynı kararlar aynı sonucu verir.</div>
+      <div className="satir"><button onClick={sifirla}>Yeni oyun (kaydedilmemiş ilerleme gider)</button></div>
+    </div>
+  );
+}
