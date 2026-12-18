@@ -20,3 +20,8 @@
 
 ## Bilinen boşluklar (dürüst liste)
 Varyant (beden/renk), tekrar alım ve sadakat, sepet büyütme, e-posta pazarlama, fenomen komutu, yoruma cevap komutu, etik olmayan seçenekler, A/B testi, toptan satış, çok ülkeli satış, kendi üretim, haciz/iflas, sözleşme yazma, beceri kazanma, hedef/bütçe, `config/yasak.json`, performans ölçümü, Web Worker, IndexedDB, PWA.
+
+## Ekonomi dengesi (2026-12-18)
+- `organik_baslangic` değerleri 8 ila 24 kat yükseltildi (kendi site 0,012; pazaryeri A 0,05; B 0,035; sosyal 0,015). PDF'te bu sayılar yok, tahminimdir. Gerçek pazaryeri verisiyle doğrulanmalı. Ayrıntı: `docs/denge.md`.
+- Bağ-Kur primi 7.200 TL/ay tahmini yıllık gideri ağırlaştırıyor. Gerçek tutar kontrol edilmeli.
+- `temizlik` hizmet ürünü bot stratejisinde sipariş almıyor, hizmet modeli ayrıca incelenmeli.

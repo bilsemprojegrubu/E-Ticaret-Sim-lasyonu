@@ -57,7 +57,11 @@ describe('davranış testleri (bölüm 13)', () => {
     expect(d.magaza.urunler[id].partiler.reduce((s, p) => s + p.adet, 0)).toBeGreaterThanOrEqual(0);
   });
   it('7. İade para kaybettirir', () => {
-    const { d } = kurulu(14, 9500, 150000); gunler(d, 150);
+    const d = yeniDunya(14); komutUygula(d, { t: 'yapiSec', yapi: 'sahis' });
+    komutUygula(d, { t: 'kanalAc', kanal: 'pazaryeri_a', acik: true });
+    komutUygula(d, { t: 'urunEkle', kartId: 'elbise', fiyat: 65000, kanallar: ['pazaryeri_a'], tedarikci: 'dengeli' });
+    const urun = Object.keys(d.magaza.urunler)[0];
+    komutUygula(d, { t: 'tedarikSiparis', urun, adet: 300 }); gunler(d, 150);
     const iade = d.gunluk.reduce((s, r) => s + r.iadeAdet, 0), tutar = d.gunluk.reduce((s, r) => s + r.iadeTutar, 0);
     expect(iade).toBeGreaterThan(0); expect(tutar).toBeGreaterThan(0);
   });
