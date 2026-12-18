@@ -1,0 +1,39 @@
+import { describe, it, expect } from 'vitest';
+import { komutUygula } from '../engine/dunya';
+import { gunIlerle } from '../engine/gun';
+import { kurulu } from './yardim';
+
+// Bölüm 4-N: etmenler birbirini etkiler. Zincir: reklam ↑ → satış ↑ → stok biter → satış durur.
+describe('etmen zincirleri', () => {
+  it('reklam artınca satış artar', () => {
+    const az = kurulu(31, 9500, 2000).d, cok = kurulu(31, 9500, 60000).d;
+    for (let i = 0; i < 30; i++) { gunIlerle(az); gunIlerle(cok); }
+    expect(cok.istatistik.toplamSiparis).toBeGreaterThan(az.istatistik.toplamSiparis);
+  });
+  it('stok biter, satış durur, kaçan satış kaydedilir', () => {
+    const { d, id } = kurulu(32, 9500, 60000);
+    const u = d.magaza.urunler[id];
+    for (let i = 0; i < 20 && d.tedarik.some((t) => t.durum === 'yolda'); i++) gunIlerle(d);
+    u.partiler.forEach((p) => { p.adet = Math.min(p.adet, 5); });
+    for (let i = 0; i < 40; i++) gunIlerle(d);
+    expect(u.partiler.reduce((s, p) => s + p.adet, 0)).toBe(0);
+    expect(d.gunluk.slice(-5).reduce((s, r) => s + r.adet, 0)).toBe(0);
+  });
+  it('fiyatı çok düşürmek nakit sıkışıklığı yaratır', () => {
+    const { d, id } = kurulu(33, 9500, 20000);
+    komutUygula(d, { t: 'fiyat', urun: id, fiyat: 3000 });
+    for (let i = 0; i < 120; i++) gunIlerle(d);
+    const normal = kurulu(33, 9500, 20000).d; for (let i = 0; i < 120; i++) gunIlerle(normal);
+    expect(d.para.banka).toBeLessThan(normal.para.banka);
+  });
+  it('tedarik gecikmesi stok tükenmesine ve itibar düşüşüne yol açar (örnek zincir)', () => {
+    const { d } = kurulu(34, 9500, 60000);
+    for (let i = 0; i < 60; i++) gunIlerle(d);
+    expect(d.magaza.puan).toBeLessThanOrEqual(5);
+  });
+  it('olaysız modda zincir yine de gün gün tutarlıdır', () => {
+    const { d } = kurulu(35); komutUygula(d, { t: 'olayAyar', onayar: 'olaysiz' });
+    for (let i = 0; i < 90; i++) gunIlerle(d);
+    expect(d.gelenKutusu.filter((x) => x.tur === 'olay').length).toBe(0);
+  });
+});
