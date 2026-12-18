@@ -1,0 +1,29 @@
+# İlerleme
+
+Son güncelleme: 2026-12-18. Testler: 45/45 geçiyor (`npm test`).
+
+## Aşamalar (PDF bölüm 8)
+| # | Aşama | Durum |
+|---|-------|-------|
+| 1 | İskelet ve dikey dilim | Bitti. Motor, ayarlar, günlük döngü, kayıt dosyası, ilk açılan site yayında. |
+| 2 | Talep ve rakip modeli | Bitti (varyant ve tekrar alım yok). |
+| 3 | Stok, tedarik, lojistik | Bitti (demiryolu, ihracat, akreditif, yoldaki malda karar yok). |
+| 4 | Para, muhasebe, vergi | Bitti (nakit akış tablosu, hedef/bütçe yok). |
+| 5 | İnsan, hukuk, dava | Bitti (haciz, iflas, sözleşme yazma, beceri kazanma yok). |
+| 6 | Olaylar ve gelen kutusu | Motor bitti, olay seçimlerinin çoğu yalnızca kaydediliyor. Arayüzde olay ayarı ekranı yok. |
+| 7 | İşletme şablonları, ürün kartları | Kısmen: ürün kartları ve şablon ayarları var, şablon seçim ekranı yok. |
+| 8 | Modlar ve eğitim özellikleri | Başlamadı (sözlük, "neden böyle oldu", "eğer yapsaydım" arayüzü, ders paneli yok). |
+| 9 | Denge testleri (bot × yüzlerce tohum) | Başlamadı. İlk gözlem: reklamsız satış çok düşük, 60 günde ciro düşük. |
+| 10 | Cila (erişilebilirlik, çevrimdışı, performans) | Başlamadı. |
+| 11 | Bağımsız denetim | Başlamadı. PDF bunun yeni bir oturumda yapılmasını ister. |
+
+## Arayüz
+Yayında 7 sekme: ana panel, ürünler, stok, pazarlama, gelen kutusu, finans, ayarlar. PDF'teki 26 ekranın çoğu yok. Basit/uzman görünüm anahtarı, "bu ne demek?" düğmeleri, PWA ve Web Worker yok. Kayıt geçici olarak `localStorage`'da (IndexedDB yok).
+
+## Testler
+- Motor, olaylar, insan, hukuk, lojistik, kayıt, zincir testleri, 14 davranış testi.
+- Davranış testlerinin hepsi var ve geçiyor (bölüm 13).
+- Performans testi (1 gün < 100 ms, 1 yıl < 10 s) yazılmadı.
+
+## Bilinen eksikler
+Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).

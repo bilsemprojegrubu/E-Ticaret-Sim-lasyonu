@@ -1,0 +1,22 @@
+# Sorular ve kararlar
+
+## Açık sorular (sahibine)
+1. **Lisans seçilecek.** Karar verilmedi, LICENSE dosyası açılmadı.
+2. Hedef kitle düzeyi: iki seviye (basit/uzman) istendi. Dil ayrımı henüz yazılmadı.
+3. TÜBİTAK 2204-A kategorisi seçildi. README henüz başvuru diline göre yazılmadı.
+4. `config/model.json` içindeki tüm sayılar motorun kendi tahminidir (`kontrol_et: true`, güven düşük). Gerçek verilerle değiştirilmeli.
+5. PDF'te 12 çarpan sayılıyor ama 13 çarpan listeleniyor. Hangisi esas?
+6. Ürün çarpanı sınırı [0.2, 5] hangi çarpanlara uygulanacak (şu an yalnızca ürüne özgü olanlara).
+
+## Alınan tasarım kararları
+- Sabit ücretler KDV hariç. Tüm alacaklar 120 hesabında. Vergi gideri yıl kapanışında 691 ile.
+- Rakipler tüm kanallarda görünür. Reklam görünürlüğü tıklamadan türetilir. Fiyat ve puan yalnızca logit payında.
+- Cayma istisnaları azaltılmış iade çarpanıyla. Ön sipariş birim sayacı. Zarar devri yok.
+- Yol/lojistik: gecikme, kayıp, hasar siparişte çekilir (belirlenimci). Yabancı tedarikçi ×0.7 fiyat, navlun ve gümrük ekler. Sigorta ödemeyebilir.
+- Dava: kanıt yalnızca `ilgili` alanı dava numarasına eşit belgelerden gelir. Eksik belge kanıtı düşürür.
+- Kalıcı kurallar insan zaman bütçesini ve yazım hatası modelini atlar (kendi ücret ve hata payları var).
+- Olay seçimlerinin çoğu yalnızca kaydedilir. Yalnızca yatırımcı teklifi, satın alma teklifi ve vergi denetiminin mekanik sonucu var.
+- PDF raporu tarayıcı yazdırma ile. Belirlenimcilik yalnızca Chromium'da doğrulandı; başka tarayıcılarda doğrulanmadı.
+
+## Bilinen boşluklar (dürüst liste)
+Varyant (beden/renk), tekrar alım ve sadakat, sepet büyütme, e-posta pazarlama, fenomen komutu, yoruma cevap komutu, etik olmayan seçenekler, A/B testi, toptan satış, çok ülkeli satış, kendi üretim, haciz/iflas, sözleşme yazma, beceri kazanma, hedef/bütçe, `config/yasak.json`, performans ölçümü, Web Worker, IndexedDB, PWA.
