@@ -50,3 +50,22 @@ export function gider(d: Dunya, hesap: string, net: Kurus, aciklama: string, kdv
 }
 
 export function enflasyonluKurus(d: Dunya, kurus: Kurus): Kurus { return Math.round(kurus * d.pazar.enflasyonIndeks); }
+
+function olayAktifMi(d: Dunya, o: { baslangic: number; bitis: number; urun?: string; kanal?: string }, urun?: string, kanal?: string): boolean {
+  if (o.baslangic > d.gun || o.bitis < d.gun) return false;
+  if (o.urun && urun && o.urun !== urun) return false;
+  if (o.kanal && kanal && o.kanal !== kanal) return false;
+  return true;
+}
+/** Etkin olayların bir etki anahtarındaki çarpanlarının çarpımı (olay yoksa 1). */
+export function olayCarpan(d: Dunya, anahtar: string, urun?: string, kanal?: string): number {
+  let c = 1;
+  for (const o of d.pazar.aktifOlaylar) if (olayAktifMi(d, o, urun, kanal) && o.etki[anahtar] !== undefined) c *= o.etki[anahtar];
+  return c;
+}
+/** Etkin olayların bir etki anahtarındaki değerlerinin toplamı (olay yoksa 0). */
+export function olayToplam(d: Dunya, anahtar: string, urun?: string, kanal?: string): number {
+  let t = 0;
+  for (const o of d.pazar.aktifOlaylar) if (olayAktifMi(d, o, urun, kanal) && o.etki[anahtar] !== undefined) t += o.etki[anahtar];
+  return t;
+}

@@ -2,6 +2,7 @@
 import { disDunya, pazarlamaAdim, rakiplerAdim, tedarikVaris } from './dis';
 import { finansAdim, raporDoldur } from './finans';
 import { kurallariCalistir } from './kural';
+import { olaylarBasla, olaylarSonra } from './olaylar';
 import { iadeAdim, itibarAdim, satisAdim, sevkiyatAdim, teslimatAdim } from './satis';
 import { tarihD } from './tarih';
 import { gunRaporuBos, type Dunya, type GunRapor } from './tipler';
@@ -13,6 +14,7 @@ export function gunIlerle(d: Dunya): GunRapor {
   const rap = gunRaporuBos(d.gun, tarihYaz(tarihD(d)));
   kurallariCalistir(d);
   disDunya(d);
+  olaylarBasla(d, rap);
   rakiplerAdim(d);
   tedarikVaris(d);
   pazarlamaAdim(d, rap);
@@ -21,6 +23,7 @@ export function gunIlerle(d: Dunya): GunRapor {
   teslimatAdim(d, rap);
   iadeAdim(d, rap);
   itibarAdim(d, rap);
+  olaylarSonra(d, rap);
   finansAdim(d, rap);
   raporDoldur(d, rap);
   d.gunluk.push(rap);

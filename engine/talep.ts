@@ -1,5 +1,6 @@
 // Etmen A (talep/pazar) + B (müşteri davranışı) + C (fiyat) + J (rakip payı). Bölüm 10.1.
 import { a } from './ayar';
+import { olayCarpan } from './yardim';
 import { exp, ln, us } from './rng';
 import { tarihD } from './tarih';
 import { oyunGunuIcin } from './tarih';
@@ -118,7 +119,7 @@ export function cekicilik(d: Dunya, s: SatıcıGirdisi, urunKartId: string, grup
   const g = a<Record<string, { fiyat_duyarlilik_katsayi: number; marka_sadakati: number; hiz_beklentisi_gun: number; yorum_agirligi: number; tavan_carpan: number }>>('musteri.gruplar', y)[grupId];
   const gelirOrt = 1; // gelir dağılımının ortalama tavan etkisi ayrı işlenir
   if (!s.stok) return 0;
-  const tavan = fiyatRef * g.tavan_carpan * gelirOrt;
+  const tavan = fiyatRef * g.tavan_carpan * gelirOrt * olayCarpan(d, 'fiyat_tavan_carpan', urunKartId);
   const kapi = tavanKapisi(d, s.fiyat, tavan);
   if (kapi <= 0) return 0;
   const eps = k.fiyat_duyarlilik * g.fiyat_duyarlilik_katsayi;

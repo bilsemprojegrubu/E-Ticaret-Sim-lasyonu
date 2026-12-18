@@ -170,7 +170,7 @@ export interface Pazar {
   platformCarpan: Record<string, number>; // kanal -> görünürlük çarpanı (ceza, algoritma)
   kargoZam: { bitis: number; maliyet: number; sure: number } | null;
   navlun: { bitis: number; carpan: number } | null;
-  guvenZaman: number;
+  guvenZaman: number; tedarikZam: number;
   enflasyonGecmis: number[];
 }
 

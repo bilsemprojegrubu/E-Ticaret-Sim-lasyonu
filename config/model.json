@@ -584,5 +584,86 @@
     "tarih": "2026-12-18",
     "guven": "düşük",
     "kontrol_et": true
+  },
+  "buyuk_magaza_esik_kurus": {
+    "deger": 50000000,
+    "birim": "kuruş",
+    "aciklama": "Yatırımcı ve satın alma teklifleri için \"büyük mağaza\" eşiği (toplam ciro).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "yazi_gec_cevap_ceza_kurus": {
+    "deger": 500000,
+    "birim": "kuruş",
+    "aciklama": "Vergi dairesi yazısına zamanında cevap verilmezse idari ceza.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "pazarlik_basari": {
+    "deger": 0.4,
+    "birim": "",
+    "aciklama": "Teklifte pazarlığın başarılı olma olasılığı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "pazarlik_ek": {
+    "deger": 0.15,
+    "birim": "",
+    "aciklama": "Başarılı pazarlıkta teklifin artış oranı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "denetim_ceza_oran": {
+    "deger": 0.02,
+    "birim": "",
+    "aciklama": "Vergi denetiminde yıllık gelire oranla ceza (belgeler eksikse).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "denetim_belge_carpan": {
+    "deger": 0.5,
+    "birim": "çarpan",
+    "aciklama": "Belgeleri sunmak seçilirse cezanın çarpanı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "sahte_yorum_olcek": {
+    "deger": 10,
+    "birim": "adet",
+    "aciklama": "Sahte yorum saldırısında puan düşüşü başına eklenen olumsuz yorum sayısı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "olay_mesaj_sure_gun": {
+    "deger": 30,
+    "birim": "gün",
+    "aciklama": "Cevap bekleyen olay mesajının varsayılan süresi.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "ortak_kilit_komutlari": {
+    "deger": 0,
+    "birim": "adet",
+    "aciklama": "Ortak anlaşmazlığında kilitlenen komut grubu sayısı (kodda sabit liste).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
   }
 }

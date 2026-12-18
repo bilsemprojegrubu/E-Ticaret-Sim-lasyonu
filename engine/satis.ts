@@ -4,7 +4,7 @@ import { exp, ln, us } from './rng';
 import { cekicilik, kart, pazarCarpani, rakipGirdisi, sinirla, type SatıcıGirdisi, type UrunKarti } from './talep';
 import { fifoTuket, stokAdet } from './stok';
 import { fis, B, AL } from './muhasebe';
-import { ac, ay, ayBolum, bankaDegis, enflasyonluKurus, gider, kdvOran, m, mesajEkle, netKdv, rg } from './yardim';
+import { ac, ay, ayBolum, bankaDegis, enflasyonluKurus, gider, kdvOran, m, mesajEkle, netKdv, olayCarpan, olayToplam, rg } from './yardim';
 import { bol } from './para';
 import type { Alacak, Dunya, GunRapor, Rakip, Siparis, Urun } from './tipler';
 
@@ -68,7 +68,7 @@ function reklamGorunurlugu(d: Dunya, u: Urun, c: string, havuz: number, pazarCar
   const r = ay<Record<string, number>>(d, 'pazarlama.reklam');
   const yg = ay<Record<string, number>>(d, 'pazarlama.reklam_yorgunluk');
   const rakipReklam = d.pazar.rakipler.filter((x) => x.aktif && x.urun === u.kartId).reduce((s, x) => s + x.reklam, 0);
-  const tbm = r.tbm_taban_kurus * d.pazar.enflasyonIndeks * (1 + r.tbm_sezon_duyarlilik * (pazarCarpim - 1)) * (1 + r.tbm_rekabet_duyarlilik * (rakipReklam / m(d, 'rekabet_referans_toplam')));
+  const tbm = r.tbm_taban_kurus * d.pazar.enflasyonIndeks * (1 + r.tbm_sezon_duyarlilik * (pazarCarpim - 1)) * (1 + r.tbm_rekabet_duyarlilik * (rakipReklam / m(d, 'rekabet_referans_toplam'))) * olayCarpan(d, 'tbm_carpan', u.kartId, c);
   const eff = r.referans_butce_kurus * us(b0 / r.referans_butce_kurus, r.getiri_azalma_ussu);
   const kalite = r.kalite_dusuk + (r.kalite_yuksek - r.kalite_dusuk) * u.icerikKalitesi;
   const yorgun = 1 - u.reklamYorgunluk * (1 - yg.taban_etki);
@@ -400,7 +400,7 @@ function komisyonHesapla(d: Dunya, s: Siparis, k: UrunKarti, brutMal: number, br
   let net = 0;
   if (kc.tip === 'pazaryeri') {
     const oran = ay<Record<string, Record<string, number>>>(d, 'kanallar.pazaryeri_komisyon')[s.kanal]?.[k.kategori] ?? 0;
-    net = Math.round(brutMal * oran) + kc.hizmet_bedeli_kurus * s.siparisAdedi;
+    net = Math.round(brutMal * (oran + olayToplam(d, 'komisyon_ek', undefined, s.kanal))) + kc.hizmet_bedeli_kurus * s.siparisAdedi;
   } else {
     const y = yontemler(d)[s.odeme];
     net = Math.round(brutToplam * y.komisyon) + y.sabit_kurus * s.siparisAdedi;
@@ -534,6 +534,7 @@ export function teslimatAdim(d: Dunya, rap: GunRapor): void {
     s.cayma = !istisna;
     let iadeOran = r.aralik(k.iade_orani[0], k.iade_orani[1]);
     if (istisna) iadeOran *= m(d, 'cayma_istisna_iade_carpani');
+    iadeOran *= olayCarpan(d, 'iade_carpan', d.magaza.urunler[s.urun]?.kartId);
     if (s.hataliParti) iadeOran = Math.max(iadeOran, ay<number>(d, 'tedarik.hatali_parti_iade_orani'));
     if (k.tip === 'hizmet' && k.hizmet) iadeOran = k.hizmet.iptal_orani;
     let iadeSiparis = r.binom(n, sinirla(iadeOran, 0, 1));

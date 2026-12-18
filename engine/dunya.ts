@@ -5,6 +5,7 @@ import { tarihD, tarihYaz } from './tarih';
 import { KAYIT_SURUMU, type Ayarlar, type Dunya, type Komut, type Rakip, type Urun } from './tipler';
 import { ac, bankaDegis, ay, enflasyonluKurus, gider, m, mesajEkle, netKdv, rg, sinirla } from './yardim';
 import { kart, kartlar } from './talep';
+import { olayCevap } from './olaylar';
 import { TL, type Kurus } from './para';
 
 export interface YeniDunyaSecenek { ad?: string; sermaye?: Kurus; yama?: Record<string, unknown> }
@@ -37,7 +38,7 @@ export function yeniDunya(tohum: number, sec: YeniDunyaSecenek = {}): Dunya {
     pazar: {
       trend: {}, viral: {}, rakipler: [], enflasyonIndeks: 1, kur: a<number>('ekonomi.kur_baslangic_usd_try', yama), kurSoku: null,
       faiz: a<number>('ekonomi.mevduat_faizi_yillik', yama), aktifOlaylar: [], seo: 0, marka: 0, sosyal: 0, eposta: 0, fenomen: null, seoAcik: false,
-      markaButce: 0, platformCarpan: {}, kargoZam: null, navlun: null, guvenZaman: 0, enflasyonGecmis: [1],
+      markaButce: 0, platformCarpan: {}, kargoZam: null, navlun: null, guvenZaman: 0, tedarikZam: 1, enflasyonGecmis: [1],
     },
     para: { banka: 0, alacaklar: [], borclar: [], krediler: [], bloke: null, eksiFaiziBiriken: 0 },
     muhasebe: { bakiye: {}, yevmiye: [], yilBasiKar: 0, fisSayisi: 0 },
@@ -162,6 +163,7 @@ function uygula(d: Dunya, k: Komut): KomutSonuc {
       if (k.olay && k.ayar) { d.ayar.olayOnayar = 'ozel'; d.ayar.olaylar[k.olay] = { ...(d.ayar.olaylar[k.olay] ?? { acik: true, siklikCarpan: 1, siddetCarpan: 1 }), ...k.ayar }; }
       return tamam('Olay ayarı değişti.');
     }
+    case 'mesajCevap': { const ms = d.gelenKutusu.find((x) => x.no === k.no); if (!ms) return hata('Mesaj yok.'); return olayCevap(d, ms, k.secim); }
     case 'ayarDegistir': d.ayar.yama = { ...d.ayar.yama, [k.yol]: k.deger }; return tamam('Ayar değişti.');
     case 'moda': d.ayar.mod = k.mod; if (k.gorunum) d.ayar.gorunum = k.gorunum; return tamam('Mod değişti.');
     case 'ogrenme': Object.assign(d.ayar, k.ayar); return tamam('Öğrenme ayarı değişti.');
@@ -196,11 +198,12 @@ export function tedarikSiparisVer(d: Dunya, k: Extract<Komut, { t: 'tedarikSipar
   const tid = k.tedarikci ?? u.tedarikci; const p = profiller[tid]; if (!p) return hata('Tedarikçi yok.');
   const kd = kart(d, u.kartId);
   if (u.dropship) return hata('Dropshipping ürününde stok alınmaz.');
+  if ((d.kesinti['tedarik:' + tid] ?? -1) >= d.gun) return hata('Bu tedarikçi şu an sipariş alamıyor.');
   const minAdet = Math.ceil(kd.min_adet_tedarik * p.min_carpan);
   if (!Number.isInteger(k.adet) || k.adet < minAdet) return hata(`Bu tedarikçide en az ${minAdet} adet alınır.`);
   let iskonto = 0; for (const [esik, oran] of p.iskonto) if (k.adet >= esik) iskonto = oran;
   const vadeFark = p.odeme === 'vade30' ? ay<number>(d, 'tedarik.vade_fiyat_farki') : 0;
-  const birim = Math.round(enflasyonluKurus(d, kd.maliyet_kurus) * p.fiyat_carpan * (1 + vadeFark) * (1 - iskonto));
+  const birim = Math.round(enflasyonluKurus(d, kd.maliyet_kurus) * d.pazar.tedarikZam * p.fiyat_carpan * (1 + vadeFark) * (1 - iskonto));
   const r = rg(d, 'tedarik_gecikme', String(d.sayac.tedarik + 1));
   const sure = Math.max(1, Math.round(kd.tedarik_sure_gun * p.sure_carpan));
   const gecikmeli = !r.olasilik(p.guvenilirlik);
