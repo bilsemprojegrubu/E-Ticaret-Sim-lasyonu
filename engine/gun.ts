@@ -1,6 +1,7 @@
 // Günlük işlem hattı (bölüm 5). Sıra sabittir; her adım kendi rastgele akışını kullanır.
 import { disDunya, pazarlamaAdim, rakiplerAdim, tedarikVaris } from './dis';
 import { finansAdim, raporDoldur } from './finans';
+import { davaAdim } from './hukuk';
 import { insanAdim } from './insan';
 import { kurallariCalistir } from './kural';
 import { olaylarBasla, olaylarSonra } from './olaylar';
@@ -26,6 +27,7 @@ export function gunIlerle(d: Dunya): GunRapor {
   iadeAdim(d, rap);
   itibarAdim(d, rap);
   olaylarSonra(d, rap);
+  davaAdim(d, rap);
   finansAdim(d, rap);
   raporDoldur(d, rap);
   d.gunluk.push(rap);

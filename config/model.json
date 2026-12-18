@@ -791,5 +791,41 @@
     "tarih": "2026-12-18",
     "guven": "düşük",
     "kontrol_et": true
+  },
+  "dava_acma_haklilik": {
+    "deger": 0.6,
+    "birim": "",
+    "aciklama": "Kullanıcının açtığı davada başlangıç haklılık düzeyi (ortalama).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "dava_vekalet_dava_basi_oran": {
+    "deger": 0.05,
+    "birim": "oran",
+    "aciklama": "Deneyimli avukatın dava tutarından aldığı ek pay (başarı primi).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "dava_kanit_azami": {
+    "deger": 1,
+    "birim": "",
+    "aciklama": "Kanıt düzeyi üst sınırı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "dava_gecikme_faiz_oran": {
+    "deger": 0,
+    "birim": "oran",
+    "aciklama": "Kaybedilen davada ek gecikme faizi oranı (modelde kapalı).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
   }
 }

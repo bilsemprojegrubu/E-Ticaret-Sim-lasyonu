@@ -1,4 +1,5 @@
 // Dünya durumu oluşturma ve kullanıcı komutlarının uygulanması.
+import { davaAc, avukatTut, savunmaVer, uzlas } from './hukuk';
 import { insanKapasiteDakika, insanKomutOn, saatDagilimiAyarla, personelAl, personelCikar, mesaiAyarla } from './insan';
 import { a } from './ayar';
 import { AL, B, fis } from './muhasebe';
@@ -191,6 +192,10 @@ function uygula(d: Dunya, k: Komut): KomutSonuc {
     case 'kuralSil': d.kurallar = d.kurallar.filter((x) => x.id !== k.id); return tamam('Kural silindi.');
     case 'belgeEkle': d.belgeler.push({ id: ++d.sayac.belge, gun: d.gun, tur: k.tur, ad: k.ad, ilgili: k.ilgili }); return tamam('Belge arşive eklendi.');
     case 'saatDagilimi': return saatDagilimiAyarla(d, k.dagilim);
+    case 'davaAc': return davaAc(d, k.tur, k.konu, k.tutar, k.avukat);
+    case 'avukatTut': return avukatTut(d, k.dava, k.avukat);
+    case 'savunma': return savunmaVer(d, k.dava);
+    case 'uzlas': return uzlas(d, k.dava);
     case 'personelAl': return personelAl(d, k.tip);
     case 'personelCikar': return personelCikar(d, k.id);
     case 'mesai': return mesaiAyarla(d, k.id, k.saat);

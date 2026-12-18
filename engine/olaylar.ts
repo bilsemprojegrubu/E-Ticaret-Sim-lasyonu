@@ -223,7 +223,7 @@ export function olaylarSonra(d: Dunya, rap: GunRapor): void {
         mesajEkle(d, 'olay', t.ad, `${k} işlemde ${t.ad.toLowerCase()} oldu. Zarar: ${(tutar / 100).toLocaleString('tr-TR')} sanal TL.`, { eylem: t.id, sonGun: d.gun + m(d, 'olay_mesaj_sure_gun'), veri: { secenekler: t.secenekler, cevaplandi: false } });
         break;
       }
-      case 'tuketici_sikayet': d.kesinti['dava_tetik'] = d.gun; mesajEkle(d, 'olay', t.ad, `${k} müşteri tüketici hakem heyetine başvurdu.`, { eylem: t.id, sonGun: d.gun + m(d, 'olay_mesaj_sure_gun'), veri: { secenekler: t.secenekler, cevaplandi: false } }); break;
+      case 'tuketici_sikayet': d.kesinti['dava_tetik'] = d.gun; d.kesinti['dava_hakem'] = d.gun; mesajEkle(d, 'olay', t.ad, `${k} müşteri tüketici hakem heyetine başvurdu.`, { eylem: t.id, sonGun: d.gun + m(d, 'olay_mesaj_sure_gun'), veri: { secenekler: t.secenekler, cevaplandi: false } }); break;
       default: break;
     }
     ac(d, 'olay', `${t.ad}: ${k} adet.`, k);
