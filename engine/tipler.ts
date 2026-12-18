@@ -56,9 +56,11 @@ export interface Siparis {
   hazirGun: number; teslimGun: number; maliyet: Kurus; // toplam parti maliyeti
   kdv: 'g1' | 'g10' | 'g20'; gerceklesen: boolean; // gelir yazıldı mı
   cayma: boolean; hataliParti: boolean; sozGun: number; teslimSuresi: number;
+  iadeAdet: number; iadeGun: number; // beklenen iade (adet) ve günü; iadeGun -1 = yok
+  kargoMaliyet: Kurus; kargoFirma: string; dropship: boolean;
 }
 
-export interface Alacak { gun: number; kurus: Kurus; kanal: string; aciklama: string; komisyonNet: Kurus; komisyonKdv: Kurus; stopaj: Kurus; hesap: '121' | '120' }
+export interface Alacak { gun: number; kurus: Kurus; kanal: string; aciklama: string; komisyonNet: Kurus; komisyonKdv: Kurus; stopaj: Kurus; hesap: '121' | '120'; siparisNo: number }
 export interface Borc { gun: number; kurus: Kurus; kime: string; aciklama: string; tur: 'tedarik' | 'vergi' | 'diger' }
 export interface Kredi { id: string; tip: string; anapara: Kurus; kalan: Kurus; faizYillik: number; taksitGun: number; sonrakiGun: number; taksitSayisi: number; kalanTaksit: number }
 
@@ -169,6 +171,7 @@ export interface Pazar {
   kargoZam: { bitis: number; maliyet: number; sure: number } | null;
   navlun: { bitis: number; carpan: number } | null;
   guvenZaman: number;
+  enflasyonGecmis: number[];
 }
 
 export interface AktifOlay { id: string; ad: string; baslangic: number; bitis: number; etki: Record<string, number>; urun?: string; kanal?: string; gizli?: boolean }
@@ -179,13 +182,13 @@ export interface Magaza {
   ad: string; yapi: Yapi; acilisGun: number; sermaye: Kurus;
   urunler: Record<string, Urun>; kanallar: Record<string, Kanal>;
   puan: number; guven: number; yorumlar: { gun: number; puan: number; agirlik: number; urun: string; cevap: boolean }[];
-  depoKiralik: boolean; ortakVar: boolean; tedarikGecmisi: Record<string, TedarikGecmisi>;
+  kuruldu: boolean; depoKiralik: boolean; ortakVar: boolean; tedarikGecmisi: Record<string, TedarikGecmisi>;
   kargoNot: { sevkiyat: number; hasar: number; gecikme: number; kayip: number };
   performans: Record<string, { gecikme: number; toplam: number }>;
   musteriTekrar: Record<string, number>;
   eposta: number; sosyalIcerikAcik: boolean;
   abonelikler: { urun: string; adet: number; ay0: number }[];
-  vergiHazirlik: { yilGelir: Kurus; yilGider: Kurus; geciciOdenen: Kurus; stopajPesin: Kurus; kdvDevreden: Kurus };
+  vergiHazirlik: { yilGelir: Kurus; yilGider: Kurus; geciciOdenen: Kurus; stopajPesin: Kurus; kdvDevreden: Kurus; kdvSnap: { k391: Kurus; b191: Kurus }; yilKapanisGun: number };
   yasakKullanimi: Record<string, number>; yakalandi: string[];
 }
 
