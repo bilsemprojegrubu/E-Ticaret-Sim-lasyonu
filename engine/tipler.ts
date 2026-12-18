@@ -101,6 +101,7 @@ export type Komut =
   | { t: 'urunKapat'; urun: string; aktif: boolean }
   | { t: 'kanalSec'; urun: string; kanallar: string[] }
   | { t: 'tedarikSiparis'; urun: string; varyant?: string; adet: number; tedarikci?: string }
+  | { t: 'ithalat'; urun: string; adet: number; yol: string; ulke: string; sigorta: boolean; belgeTamam: boolean }
   | { t: 'reklam'; urun: string; kanal: string; butce: Kurus }
   | { t: 'reklamYenile'; urun: string }
   | { t: 'seoIcerik'; acik: boolean }
@@ -176,7 +177,7 @@ export interface Pazar {
 
 export interface AktifOlay { id: string; ad: string; baslangic: number; bitis: number; etki: Record<string, number>; urun?: string; kanal?: string; gizli?: boolean }
 
-export interface Sevkiyat { id: number; urun: string; adet: number; yol: string; ulke: string; baslangic: number; varis: number; maliyet: Kurus; sigorta: boolean; durum: 'yolda' | 'gumruk' | 'teslim' | 'kayip' | 'alikonuldu'; gecikme: number; belgeEksik: boolean; tutar: Kurus }
+export interface Sevkiyat { id: number; urun: string; adet: number; yol: string; ulke: string; baslangic: number; varis: number; maliyet: Kurus; sigorta: boolean; durum: 'yolda' | 'gumruk' | 'teslim' | 'kayip' | 'alikonuldu'; gecikme: number; belgeEksik: boolean; tutar: Kurus; hasar: number; kayipAdet: number; gumrukBitis: number; kayitliDeger: Kurus }
 
 export interface Magaza {
   ad: string; yapi: Yapi; acilisGun: number; sermaye: Kurus;

@@ -827,5 +827,41 @@
     "tarih": "2026-12-18",
     "guven": "düşük",
     "kontrol_et": true
+  },
+  "ithalat_fiyat_carpan": {
+    "deger": 0.7,
+    "birim": "çarpan",
+    "aciklama": "Yurt dışından alınan malın yurt içi tedarikçiye göre fiyat çarpanı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "ithalat_hasar_orani": {
+    "deger": 0.2,
+    "birim": "oran",
+    "aciklama": "Hasarlı sevkiyatta zarar gören adet oranı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "ithalat_ariza_kayip_orani": {
+    "deger": 0.5,
+    "birim": "oran",
+    "aciklama": "Ağır arızada kaybolan adet oranı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "ithalat_belge_eksik_ek_gun_carpan": {
+    "deger": 1,
+    "birim": "çarpan",
+    "aciklama": "Eksik belgenin tamamlanması için ek gün çarpanı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
   }
 }

@@ -2,6 +2,7 @@
 import { disDunya, pazarlamaAdim, rakiplerAdim, tedarikVaris } from './dis';
 import { finansAdim, raporDoldur } from './finans';
 import { davaAdim } from './hukuk';
+import { lojistikAdim } from './lojistik';
 import { insanAdim } from './insan';
 import { kurallariCalistir } from './kural';
 import { olaylarBasla, olaylarSonra } from './olaylar';
@@ -20,6 +21,7 @@ export function gunIlerle(d: Dunya): GunRapor {
   olaylarBasla(d, rap);
   rakiplerAdim(d);
   tedarikVaris(d);
+  lojistikAdim(d, rap);
   pazarlamaAdim(d, rap);
   satisAdim(d, rap);
   sevkiyatAdim(d, rap);

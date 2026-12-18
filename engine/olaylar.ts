@@ -32,6 +32,8 @@ export function olayAyari(d: Dunya, id: string): OlayAyarDegeri {
 const BIRIMLER_DIGER = new Set(['sevkiyat', 'siparis', 'siparis_tedarik', 'iade', 'takvim', 'kosullu']);
 /** Bu olayları başka bir etmen kendi modelinde üretir (kaynak: ilgili modül). Burada çift sayılmaz. */
 export const BASKA_ETMENDE: Record<string, string> = {
+  gemi_gecikme: 'lojistik.ts: ithalatVer (lojistik.json yol oranları)',
+  gumruk_elkoyma: 'lojistik.ts: lojistikAdim (ülke el koyma oranı)',
   kargo_hasar_kayip: 'satis.ts: kargoHesabi (kargo.json oranları)',
   tedarikci_gecikme: 'dunya.ts: tedarikSiparisVer (tedarikçi güvenilirliği)',
   tedarikci_hatali_parti: 'dunya.ts: tedarikSiparisVer (tedarikçi hatalı parti oranı)',
