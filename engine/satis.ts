@@ -4,7 +4,7 @@ import { exp, ln, us } from './rng';
 import { cekicilik, kart, pazarCarpani, rakipGirdisi, sinirla, type SatıcıGirdisi, type UrunKarti } from './talep';
 import { fifoTuket, stokAdet } from './stok';
 import { fis, B, AL } from './muhasebe';
-import { ac, ay, bankaDegis, enflasyonluKurus, gider, kdvOran, m, mesajEkle, netKdv, rg } from './yardim';
+import { ac, ay, ayBolum, bankaDegis, enflasyonluKurus, gider, kdvOran, m, mesajEkle, netKdv, rg } from './yardim';
 import { bol } from './para';
 import type { Alacak, Dunya, GunRapor, Rakip, Siparis, Urun } from './tipler';
 
@@ -83,7 +83,7 @@ interface Lot { grup: string; odeme: string; siparis: number; birim: number }
 interface KanalPlani { kanal: string; lotlar: Lot[]; istenenBirim: number }
 
 function huniCarpanlari(d: Dunya, u: Urun, c: string, kc: KanalCfg, k: UrunKarti, kargoUcretli: boolean, odemeKapsam: number) {
-  const h = ay<Record<string, number>>(d, 'huni');
+  const h = ayBolum(d, 'huni');
   const alt = h.adim_carpan_alt, ust = h.adim_carpan_ust;
   const tikAlt = h.tik_carpan_alt, tikUst = h.tik_carpan_ust;
   const icerik = (u.icerikKalitesi - 0.5) * 2;
@@ -127,7 +127,7 @@ function talepUret(d: Dunya, u: Urun, rap: GunRapor): KanalPlani[] {
   const digerGorunurluk = ay<number>(d, 'rakip.gorunurluk_diger');
   const digerGirdi = (g: string): SatıcıGirdisi => ({ fiyat: fiyatRef, gorunurluk: digerGorunurluk, puan: m(d, 'diger_puan'), sozGun: m(d, 'diger_soz_gun'), guven: 1, marka: m(d, 'diger_marka'), stok: true });
   const plan: KanalPlani[] = [];
-  const huniAdim = ay<Record<string, number>>(d, 'huni');
+  const huniAdim = ayBolum(d, 'huni');
   const taban = huniAdim.gorunme_tiklama * huniAdim.sayfa_sepet * huniAdim.sepet_odeme * huniAdim.odeme_siparis;
   const nSag: Record<string, number> = {};
 
@@ -184,7 +184,7 @@ function talepUret(d: Dunya, u: Urun, rap: GunRapor): KanalPlani[] {
       if (terk > 0) {
         const nedenler = ay<Record<string, number>>(d, 'huni.sepet_terk_nedenleri');
         const var_: Record<string, boolean> = {
-          ek_maliyet: kargoUcretli, zorunlu_uyelik: Boolean(kc.zorunlu_uyelik), guvensizlik: !kc.guvenlik_sertifikasi || d.magaza.guven < 0.7, yavas_teslimat: u.teslimSozuGun > g.hiz_beklentisi_gun,
+          ek_maliyet: kargoUcretli, zorunlu_uyelik: Boolean(kc.zorunlu_uyelik), guvensizlik: !kc.guvenlik_sertifikasi || d.magaza.guven < m(d, 'guvensizlik_guven_esik'), yavas_teslimat: u.teslimSozuGun > g.hiz_beklentisi_gun,
         };
         const adlar = Object.keys(nedenler).sort();
         const paylar = adlar.map((n) => nedenler[n] * (var_[n] ? 1 : m(d, 'terk_neden_taban')));
@@ -237,7 +237,7 @@ function yeniSiparis(d: Dunya, u: Urun, k: UrunKarti, c: string, lot: Lot, sipar
 
 /** Kargo ücreti: desi tablosu x firma x bölge x anlaşma indirimi x kargo zammı. Toplam (sipariş adedi için). */
 export function kargoHesabi(d: Dunya, u: Urun, k: UrunKarti, c: string, siparis: number, birim: number): { maliyet: number; musteri: number } {
-  const kg = ay<Record<string, number>>(d, 'kargo');
+  const kg = ayBolum(d, 'kargo');
   const firma = ay<Record<string, KargoFirma>>(d, 'kargo.firmalar')[u.kargoFirma];
   const adetSiparis = birim / Math.max(1, siparis);
   const [bo, en, yu] = k.boyut_cm;
@@ -378,7 +378,7 @@ function abonelikAdim(d: Dunya, rap: GunRapor): void {
     if (fark <= 0 || fark % a.donem_gun !== 0 || ab.adet <= 0) continue;
     const r = rg(d, 'abonelik', u.id + ':' + ab.ay0);
     const aylikAyrilma = r.aralik(a.aylik_ayrilma[0], a.aylik_ayrilma[1]) + (fark < m(d, 'ay_gun') ? a.ilk_ay_ayrilma_ek : 0);
-    const donemAyrilma = 1 - us(1 - sinirla(aylikAyrilma, 0, 0.99), a.donem_gun / m(d, 'ay_gun'));
+    const donemAyrilma = 1 - us(1 - sinirla(aylikAyrilma, 0, m(d, 'aylik_ayrilma_tavan')), a.donem_gun / m(d, 'ay_gun'));
     ab.adet -= r.binom(ab.adet, sinirla(donemAyrilma, 0, 1));
     const basarisiz = r.binom(ab.adet, a.tekrar_tahsilat_basarisizlik);
     const tahsil = ab.adet - basarisiz;
@@ -480,7 +480,7 @@ export function sevkiyatAdim(d: Dunya, rap: GunRapor): void {
 // ---------------------------------------------------------------- teslimat, yorum
 
 function yorumOrtalamasi(d: Dunya, s: Siparis, u: Urun, k: UrunKarti): number {
-  const it = ay<Record<string, number>>(d, 'itibar');
+  const it = ayBolum(d, 'itibar');
   let ort = it.baslangic_memnuniyet;
   const gec = Math.max(0, s.teslimSuresi - s.sozGun);
   ort -= it.gecikme_puan_dusus_gun * gec;
@@ -495,7 +495,7 @@ function yorumOrtalamasi(d: Dunya, s: Siparis, u: Urun, k: UrunKarti): number {
 function sorunluMu(s: Siparis): boolean { return s.sorun !== 'yok' && s.sorun !== 'kapida_red'; }
 
 export function teslimatAdim(d: Dunya, rap: GunRapor): void {
-  const it = ay<Record<string, number>>(d, 'itibar');
+  const it = ayBolum(d, 'itibar');
   const iadeGunAraligi: [number, number] = [m(d, 'iade_gun_alt'), m(d, 'iade_gun_ust')];
   const istisnalar = ay<string[]>(d, 'vergi.cayma_istisnalari');
   for (const s of d.siparisler) {
@@ -613,7 +613,7 @@ function iadeIsle(d: Dunya, s: Siparis, u: Urun, rap: GunRapor): void {
 // ---------------------------------------------------------------- itibar günlük adımı
 
 export function itibarAdim(d: Dunya, rap: GunRapor): void {
-  const it = ay<Record<string, number>>(d, 'itibar');
+  const it = ayBolum(d, 'itibar');
   // puan: pencere + yarı ömür ağırlığı
   const pencere = it.puan_penceresi_gun, yo = it.yeni_yorum_agirlik_yari_omur_gun;
   d.magaza.yorumlar = d.magaza.yorumlar.filter((y) => d.gun - y.gun <= pencere);

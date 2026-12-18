@@ -60,6 +60,19 @@ export function a<T = number>(yol: string, yama?: Yama): T {
   return v as T;
 }
 
+/** Bir ayar dosyasının tüm yapraklarını {anahtar: değer} olarak verir (yamalar uygulanır). */
+export function bolum<T = Record<string, number>>(dosya: string, yama?: Yama): T {
+  const d = DOSYALAR[dosya];
+  if (!d) throw new Error(`Bilinmeyen ayar dosyası: ${dosya}`);
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(d)) {
+    if (k.startsWith('_') || !yaprakMi(v)) continue;
+    const yol = `${dosya}.${k}`;
+    out[k] = yama && yol in yama ? yama[yol] : v.deger;
+  }
+  return out as T;
+}
+
 export interface YaprakKaydi { yol: string; yaprak: AyarYaprak }
 export function tumYapraklar(): YaprakKaydi[] {
   const out: YaprakKaydi[] = [];

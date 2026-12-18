@@ -65,7 +65,7 @@ export function kampanyaCarpani(d: Dunya, kartId: string, gun = d.gun): { carpan
     const ramp = fark <= 0 ? 1 - Math.abs(fark) / (z.once + 1) : 1 - fark / (z.sonra + 1);
     const ilgi = k.kampanya_ilgisi[z.id] ?? varsayilan;
     const c = 1 + (z.zirve - 1) * ilgi * sinirla(ramp, 0, 1);
-    if (c > 1.0001) { carpan *= c; adlar.push(z.ad); }
+    if (c > 1) { carpan *= c; adlar.push(z.ad); }
   }
   return { carpan: sinirla(carpan, a<number>('talep.kampanya_alt', yama), a<number>('talep.kampanya_ust', yama)), adlar };
 }
@@ -127,7 +127,7 @@ export function cekicilik(d: Dunya, s: SatıcıGirdisi, urunKartId: string, grup
   const teslimTerimi = ln(teslimCarpani(d, s.sozGun, g.hiz_beklentisi_gun));
   const guvenTerimi = ln(sinirla(s.guven, a<number>('talep.guven_alt', y), a<number>('talep.guven_ust', y)));
   const markaTerimi = a<number>('talep.marka_logit_katsayi', y) * g.marka_sadakati * ln(1 + s.marka * 4);
-  const vis = us(s.gorunurluk > 0 ? s.gorunurluk : 0.000001, a<number>('talep.gorunurluk_logit_ussu', y));
+  const vis = us(s.gorunurluk > 0 ? s.gorunurluk : Number.EPSILON, a<number>('talep.gorunurluk_logit_ussu', y));
   return vis * exp(fiyatTerimi + puanTerimi + teslimTerimi + guvenTerimi + markaTerimi) * kapi;
 }
 

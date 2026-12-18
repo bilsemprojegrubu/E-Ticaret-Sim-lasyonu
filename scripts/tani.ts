@@ -1,0 +1,15 @@
+import { yeniDunya, komutUygula } from '../engine/dunya';
+import { gunleriIlerle } from '../engine/gun';
+const d = yeniDunya(42);
+komutUygula(d, { t: 'yapiSec', yapi: 'sahis' });
+komutUygula(d, { t: 'urunEkle', kartId: 'su', fiyat: 9500, kanallar: ['kendi_site'], tedarikci: 'dengeli' });
+komutUygula(d, { t: 'kanalAc', kanal: 'kendi_site', acik: true });
+const id = Object.keys(d.magaza.urunler)[0];
+komutUygula(d, { t: 'tedarikSiparis', urun: id, adet: 500 });
+console.log(komutUygula(d, { t: 'reklam', urun: id, kanal: 'kendi_site', butce: 20000 }));
+const r = gunleriIlerle(d, 40);
+const h = { gosterim: 0, tiklama: 0, sepet: 0, odeme: 0, siparis: 0, bakiyordum: 0 };
+for (const x of r) for (const k of Object.keys(h)) (h as any)[k] += (x.huni as any)[k];
+console.log(h, 'kayip', r.reduce((s, x) => s + x.kayipSatis, 0));
+console.log(JSON.stringify(r[35].talep, null, 1));
+console.log(d.magaza.urunler[id].fiyat, d.pazar.rakipler.filter(x=>x.urun==='su').map(x=>x.fiyat));

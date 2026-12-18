@@ -1,0 +1,14 @@
+import { yeniDunya, komutUygula } from '../engine/dunya';
+import { gunleriIlerle } from '../engine/gun';
+import { mizanDengeli, bakiye } from '../engine/muhasebe';
+const d = yeniDunya(42);
+console.log(komutUygula(d, { t: 'yapiSec', yapi: 'sahis' }));
+console.log(komutUygula(d, { t: 'urunEkle', kartId: 'su', fiyat: 2500, kanallar: ['kendi_site'], tedarikci: 'dengeli' }));
+console.log(komutUygula(d, { t: 'kanalAc', kanal: 'kendi_site', acik: true }));
+const id = Object.keys(d.magaza.urunler)[0];
+console.log(komutUygula(d, { t: 'tedarikSiparis', urun: id, adet: 500 }));
+const t0 = Date.now();
+const raps = gunleriIlerle(d, 60);
+console.log('ms', Date.now() - t0);
+for (const r of raps.filter((_, i) => i % 6 === 0)) console.log(r.gun, r.siparis, r.adet, r.ciro, 'banka', r.banka, 'stok', r.stokDegeri);
+console.log('dengeli', mizanDengeli(d), 'banka==102', d.para.banka === bakiye(d, '102'));

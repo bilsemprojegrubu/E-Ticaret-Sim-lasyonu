@@ -1,5 +1,5 @@
 // Ortak küçük yardımcılar: ayar okuma, rastgele akış, açıklama günlüğü, KDV, banka hareketi, gider fişi.
-import { a } from './ayar';
+import { a, bolum } from './ayar';
 import { rngUret, type Rng } from './rng';
 import { AL, B, fis } from './muhasebe';
 import type { Dunya, Mesaj } from './tipler';
@@ -7,6 +7,7 @@ import type { Kurus } from './para';
 
 export const m = (d: Dunya, k: string): number => a<number>('model.' + k, d.ayar.yama);
 export const ay = <T = number>(d: Dunya, yol: string): T => a<T>(yol, d.ayar.yama);
+export const ayBolum = (d: Dunya, dosya: string): Record<string, number> => bolum(dosya, d.ayar.yama);
 export const rg = (d: Dunya, modul: string, anahtar = ''): Rng => rngUret(String(d.tohum), modul, d.gun, anahtar);
 
 export const sinirla = (x: number, alt: number, ust: number): number => (x < alt ? alt : x > ust ? ust : x);

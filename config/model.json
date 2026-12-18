@@ -1,3 +1,588 @@
 {
-  "_aciklama": "Model sabitleri: motor yazılırken ortaya çıkan, metinde sayısı verilmeyen tüm ayarlanabilir değerler. Hepsi tahmindir, kontrol et."
+  "_aciklama": "Model sabitleri: motor yazılırken ortaya çıkan, metinde sayısı verilmeyen tüm ayarlanabilir değerler. Hepsi tahmindir, kontrol et.",
+  "aciklama_gun_sayisi": {
+    "deger": 30,
+    "birim": "gün",
+    "aciklama": "Kaç günün \"neden böyle oldu\" günlüğü tutulur.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "aciklama_gunluk_satir_siniri": {
+    "deger": 80,
+    "birim": "satır",
+    "aciklama": "Günlük açıklama satırı sınırı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "ay_gun": {
+    "deger": 30,
+    "birim": "gün",
+    "aciklama": "Faiz ve gider hesabında bir ayın gün sayısı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "yil_gun": {
+    "deger": 365,
+    "birim": "gün",
+    "aciklama": "Bir yılın gün sayısı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kurus_tl": {
+    "deger": 100,
+    "birim": "kuruş",
+    "aciklama": "1 TL kaç kuruş.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "yari": {
+    "deger": 0.5,
+    "birim": "",
+    "aciklama": "Yazı-tura olasılığı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "cayma_istisna_iade_carpani": {
+    "deger": 0.3,
+    "birim": "çarpan",
+    "aciklama": "Cayma istisnası olan ürünlerde iade oranı çarpanı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "diger_marka": {
+    "deger": 0.3,
+    "birim": "",
+    "aciklama": "Diğer (adı geçmeyen) satıcıların marka düzeyi.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "diger_puan": {
+    "deger": 4,
+    "birim": "puan",
+    "aciklama": "Diğer satıcıların ortalama puanı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "diger_soz_gun": {
+    "deger": 3,
+    "birim": "gün",
+    "aciklama": "Diğer satıcıların teslim sözü.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gecici_vergi_gun": {
+    "deger": 17,
+    "birim": "gün",
+    "aciklama": "Geçici vergi beyan günü (ayın günü).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gecici_vergi_ilk_ay": {
+    "deger": 5,
+    "birim": "ay",
+    "aciklama": "İlk geçici vergi ayı (Mayıs); sonra her 3 ayda bir.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kapanis_vergi_gun": {
+    "deger": 83,
+    "birim": "gün",
+    "aciklama": "Yıllık verginin ödeneceği gün (1 Ocaktan sonra, yaklaşık 25 Mart).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kdv_beyan_gun": {
+    "deger": 26,
+    "birim": "gün",
+    "aciklama": "KDV beyan günü (ayın günü).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "vergi_odeme_gun": {
+    "deger": 0,
+    "birim": "gün",
+    "aciklama": "Beyandan sonra verginin ödenmesi için tanınan gün.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "gunluk_rapor_siniri": {
+    "deger": 1500,
+    "birim": "gün",
+    "aciklama": "Bellekte tutulan günlük rapor sayısı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "guven_siparis_tavan": {
+    "deger": 50,
+    "birim": "sipariş",
+    "aciklama": "Güven artışında günlük sipariş sayısı tavanı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "guven_yorum_tavan": {
+    "deger": 10,
+    "birim": "yorum",
+    "aciklama": "Güven artışında günlük yorum sayısı tavanı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "hasar_iade_orani": {
+    "deger": 0.7,
+    "birim": "",
+    "aciklama": "Hasarlı ya da yanlış ürün gelen siparişlerin iade oranı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "iade_gun_alt": {
+    "deger": 3,
+    "birim": "gün",
+    "aciklama": "Teslimattan iade talebine en az gün.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "iade_gun_ust": {
+    "deger": 14,
+    "birim": "gün",
+    "aciklama": "Teslimattan iade talebine en çok gün (cayma süresi).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "guvensizlik_guven_esik": {
+    "deger": 0.7,
+    "birim": "",
+    "aciklama": "Bu güven düzeyinin altında müşteri güvensizlik nedeniyle sepeti terk edebilir.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "aylik_ayrilma_tavan": {
+    "deger": 0.99,
+    "birim": "",
+    "aciklama": "Aylık müşteri ayrılma oranı üst sınırı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "teslim_sozu_varsayilan": {
+    "deger": 3,
+    "birim": "gün",
+    "aciklama": "Yeni ürünün varsayılan teslim sözü.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "icerik_artis": {
+    "deger": 0.1,
+    "birim": "",
+    "aciklama": "Bir içerik iyileştirmesinin kalite artışı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "icerik_baslangic": {
+    "deger": 0.4,
+    "birim": "",
+    "aciklama": "Yeni ürünün içerik kalitesi (0-1).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kargo_gecikme_gun_alt": {
+    "deger": 1,
+    "birim": "gün",
+    "aciklama": "Kargo gecikmesi en az gün.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kargo_gecikme_gun_ust": {
+    "deger": 5,
+    "birim": "gün",
+    "aciklama": "Kargo gecikmesi en çok gün.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kayip_iade_gun": {
+    "deger": 7,
+    "birim": "gün",
+    "aciklama": "Kaybolan kargoda müşterinin parayı geri istediği gün.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kayip_sikayet_ek": {
+    "deger": 0.2,
+    "birim": "",
+    "aciklama": "Kayıp kargoda yorum yazma olasılığına eklenen pay.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kayip_urun_puani": {
+    "deger": 1,
+    "birim": "puan",
+    "aciklama": "Kayıp kargo yorumunun puanı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "yanlis_urun_puani": {
+    "deger": 2,
+    "birim": "puan",
+    "aciklama": "Yanlış ürün yorumunun en yüksek puanı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kredi_taksit_gun": {
+    "deger": 30,
+    "birim": "gün",
+    "aciklama": "İki kredi taksiti arası.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kur_soku_gunluk_yaklasma": {
+    "deger": 0.1,
+    "birim": "",
+    "aciklama": "Kur şokunda günlük hedefe yaklaşma oranı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kural_bekleme_gun": {
+    "deger": 1,
+    "birim": "gün",
+    "aciklama": "Bir kalıcı kuralın tekrar çalışması için beklenecek gün.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "kural_hata_carpan": {
+    "deger": 10,
+    "birim": "çarpan",
+    "aciklama": "Kural hatasında değerin kaç kat saptığı (ondalık hata: yanlış sıfır).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "maas_odeme_gun": {
+    "deger": 5,
+    "birim": "gün",
+    "aciklama": "Maaş tahakkukundan ödemeye gün.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "marka_gorunurluk_katsayi": {
+    "deger": 0.5,
+    "birim": "",
+    "aciklama": "Marka düzeyinin görünürlüğe katkısı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "olumsuz_olay_olcek": {
+    "deger": 10,
+    "birim": "sipariş",
+    "aciklama": "Güven düşüşü için ölçek: bu kadar olumsuz sipariş tam etki yapar.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "olumsuz_yorum_esik": {
+    "deger": 3,
+    "birim": "puan",
+    "aciklama": "Bu puanın altı olumsuz yorum sayılır.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "performans_min_siparis": {
+    "deger": 20,
+    "birim": "sipariş",
+    "aciklama": "Pazaryeri performans cezası için en az sipariş sayısı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "performans_unutma": {
+    "deger": 0.9667,
+    "birim": "",
+    "aciklama": "Performans sayaçlarının günlük unutma çarpanı (yaklaşık 30 gün).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "puansiz_puan": {
+    "deger": 4,
+    "birim": "puan",
+    "aciklama": "Yorumu olmayan mağazanın önsel puanı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "yorum_onsel_agirlik": {
+    "deger": 5,
+    "birim": "",
+    "aciklama": "Ortalama puanda önsel puanın ağırlığı (sanal yorum sayısı).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "rakip_baslangic_fiyat_sapma": {
+    "deger": 0.12,
+    "birim": "",
+    "aciklama": "Rakiplerin başlangıç fiyatının pazar fiyatından sapması.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "rakip_baslangic_marka_ust": {
+    "deger": 0.15,
+    "birim": "",
+    "aciklama": "Rakiplerin başlangıç marka düzeyi üst sınırı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "rakip_gorunurluk_taban": {
+    "deger": 0.5,
+    "birim": "",
+    "aciklama": "Rakip görünürlük ağırlığının tabanı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "rakip_hedefe_yaklasma": {
+    "deger": 0.3,
+    "birim": "",
+    "aciklama": "Rakip fiyatının kendi hedefine yaklaşma oranı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "rakip_sayisi_alt": {
+    "deger": 3,
+    "birim": "adet",
+    "aciklama": "Her ürün kartında en az rakip.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "rakip_sayisi_ust": {
+    "deger": 6,
+    "birim": "adet",
+    "aciklama": "Her ürün kartında en çok rakip.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "rakip_tepki_fiyat_carpani": {
+    "deger": 0.97,
+    "birim": "çarpan",
+    "aciklama": "Rakibin tepki olarak fiyatı kaça indirdiği.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "rakip_zararina_taban": {
+    "deger": 0.9,
+    "birim": "çarpan",
+    "aciklama": "Zararına satış: maliyetin bu çarpanına kadar iner.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "rekabet_referans_toplam": {
+    "deger": 2,
+    "birim": "",
+    "aciklama": "Rakip reklam gücünün tıklama maliyetine etkisi için referans toplam.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "seo_azalma_gunluk": {
+    "deger": 0.01,
+    "birim": "",
+    "aciklama": "SEO değerinin günlük azalması (içerik üretilmezse).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "yorgunluk_azalma_gunluk": {
+    "deger": 0.03,
+    "birim": "",
+    "aciklama": "Reklam yorgunluğunun günlük azalması (reklam yoksa).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "siparis_kapanis_gun": {
+    "deger": 30,
+    "birim": "gün",
+    "aciklama": "Teslim edilen siparişin kapanma günü.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "siparis_saklama_gun": {
+    "deger": 120,
+    "birim": "gün",
+    "aciklama": "Kapanmış siparişlerin bellekte saklanma süresi.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "temizlik_periyot_gun": {
+    "deger": 30,
+    "birim": "gün",
+    "aciklama": "Eski siparişlerin temizlenme sıklığı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "siralama_taban": {
+    "deger": 0.5,
+    "birim": "",
+    "aciklama": "Pazaryeri sıralama çarpanının tabanı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "siralama_katsayi": {
+    "deger": 1,
+    "birim": "",
+    "aciklama": "Pazaryeri sıralama skorunun çarpan katkısı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "siralama_teslim_olcek_gun": {
+    "deger": 14,
+    "birim": "gün",
+    "aciklama": "Teslim sözü sıralama skoruna bu kadar günde sıfırlanır.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "site_hizi_ussu": {
+    "deger": 0.5,
+    "birim": "",
+    "aciklama": "Site hızının dönüşüme etkisi için üs.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "terk_neden_taban": {
+    "deger": 0.1,
+    "birim": "",
+    "aciklama": "Olmayan nedenin sepet terkindeki göreli ağırlığı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "trend_geri_cekim": {
+    "deger": 0.05,
+    "birim": "",
+    "aciklama": "Trendin günlük ortalamaya geri çekilme oranı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "trend_gunluk_sapma": {
+    "deger": 0.03,
+    "birim": "",
+    "aciklama": "Trendin günlük rastgele sapması (logaritmik).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  }
 }
