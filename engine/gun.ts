@@ -1,6 +1,7 @@
 // Günlük işlem hattı (bölüm 5). Sıra sabittir; her adım kendi rastgele akışını kullanır.
 import { disDunya, pazarlamaAdim, rakiplerAdim, tedarikVaris } from './dis';
 import { finansAdim, raporDoldur } from './finans';
+import { insanAdim } from './insan';
 import { kurallariCalistir } from './kural';
 import { olaylarBasla, olaylarSonra } from './olaylar';
 import { iadeAdim, itibarAdim, satisAdim, sevkiyatAdim, teslimatAdim } from './satis';
@@ -12,6 +13,7 @@ import { m } from './yardim';
 /** Bir oyun gününü ilerletir ve günün raporunu döndürür. Oyun kendi kendine bitmez. */
 export function gunIlerle(d: Dunya): GunRapor {
   const rap = gunRaporuBos(d.gun, tarihYaz(tarihD(d)));
+  insanAdim(d);
   kurallariCalistir(d);
   disDunya(d);
   olaylarBasla(d, rap);

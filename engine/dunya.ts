@@ -1,4 +1,5 @@
 // Dünya durumu oluşturma ve kullanıcı komutlarının uygulanması.
+import { insanKapasiteDakika, insanKomutOn, saatDagilimiAyarla, personelAl, personelCikar, mesaiAyarla } from './insan';
 import { a } from './ayar';
 import { AL, B, fis } from './muhasebe';
 import { tarihD, tarihYaz } from './tarih';
@@ -53,6 +54,7 @@ export function yeniDunya(tohum: number, sec: YeniDunyaSecenek = {}): Dunya {
   };
   d.para.banka = sermaye;
   fis(d, 'Başlangıç sermayesi', [B('102', sermaye), AL('500', sermaye)]);
+  d.insan.bugunKalanIslem = d.ayar.insanEtmeni ? insanKapasiteDakika(d) : Number.MAX_SAFE_INTEGER;
   return d;
 }
 
@@ -78,7 +80,12 @@ export function rakipUret(d: Dunya, kartId: string, adet?: number): void {
 export function urunBul(d: Dunya, id: string): Urun | undefined { return d.magaza.urunler[id]; }
 
 /** Komut uygular. Her komut kayda yazılır (aynı tohum + aynı kayıt = aynı sonuç). */
-export function komutUygula(d: Dunya, k: Komut, kaydet = true): KomutSonuc {
+export function komutUygula(d: Dunya, k: Komut, kaydet = true, insanEtkisi = true): KomutSonuc {
+  if (insanEtkisi) {
+    const on = insanKomutOn(d, k);
+    if (on.hata) return hata(on.hata);
+    k = on.komut;
+  }
   const s = uygula(d, k);
   if (kaydet && s.ok) d.kayit.push({ gun: d.gun, komut: k });
   return s;
@@ -183,7 +190,10 @@ function uygula(d: Dunya, k: Komut): KomutSonuc {
     }
     case 'kuralSil': d.kurallar = d.kurallar.filter((x) => x.id !== k.id); return tamam('Kural silindi.');
     case 'belgeEkle': d.belgeler.push({ id: ++d.sayac.belge, gun: d.gun, tur: k.tur, ad: k.ad, ilgili: k.ilgili }); return tamam('Belge arşive eklendi.');
-    case 'saatDagilimi': d.insan.dagilim = { ...k.dagilim }; return tamam('Saat dağılımı değişti.');
+    case 'saatDagilimi': return saatDagilimiAyarla(d, k.dagilim);
+    case 'personelAl': return personelAl(d, k.tip);
+    case 'personelCikar': return personelCikar(d, k.id);
+    case 'mesai': return mesaiAyarla(d, k.id, k.saat);
     case 'kredi': return krediAl(d, k.tip, k.tutar);
     case 'krediOde': return krediOde(d, k.id, k.tutar);
     case 'bilinmeyen': mesajEkle(d, 'sistem', 'Anlaşılamayan komut', k.metin); return hata('Komut anlaşılamadı.');

@@ -665,5 +665,131 @@
     "tarih": "2026-12-18",
     "guven": "düşük",
     "kontrol_et": true
+  },
+  "sahip_kapasite_siparis_gun": {
+    "deger": 40,
+    "birim": "sipariş",
+    "aciklama": "Çalışan yokken günde tek başına hazırlanabilen sipariş adedi.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "insan_hata_carpan": {
+    "deger": 10,
+    "birim": "çarpan",
+    "aciklama": "Yazım hatasında girilen sayının çarpıldığı veya bölündüğü çarpan.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "dusuk_enerji_hata_carpan": {
+    "deger": 2,
+    "birim": "çarpan",
+    "aciklama": "Enerji tükenmişlik eşiğinin altındayken hata olasılığı çarpanı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "istifa_gunluk_olasilik": {
+    "deger": 0.01,
+    "birim": "",
+    "aciklama": "Morali eşiğin altındaki çalışanın günlük istifa olasılığı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "uyku_borcu_geri_oran": {
+    "deger": 1,
+    "birim": "saat",
+    "aciklama": "İdeal uykunun üstündeki her saatin geri ödediği uyku borcu saati.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "moral_ust": {
+    "deger": 100,
+    "birim": "",
+    "aciklama": "Moral üst sınırı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "tazminat_kidem_yil_asgari": {
+    "deger": 1,
+    "birim": "yıl",
+    "aciklama": "Tazminat hesabında en az sayılan kıdem yılı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "islem_varsayilan_dakika": {
+    "deger": 3,
+    "birim": "dakika",
+    "aciklama": "Tablosunda olmayan bir işlemin süresi.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "dava_haklilik_alt": {
+    "deger": 0,
+    "birim": "",
+    "aciklama": "Davanın haklılık düzeyi alt sınırı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "dava_haklilik_ust": {
+    "deger": 1,
+    "birim": "",
+    "aciklama": "Davanın haklılık düzeyi üst sınırı.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "dava_kanit_baslangic": {
+    "deger": 0,
+    "birim": "",
+    "aciklama": "Belgesiz davada başlangıç kanıt düzeyi.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "dava_otomatik_avukat_yok_haklilik": {
+    "deger": 0.5,
+    "birim": "",
+    "aciklama": "Haklılık düzeyinin ortalaması (gelen davalarda).",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "dava_haklilik_sapma": {
+    "deger": 0.2,
+    "birim": "",
+    "aciklama": "Haklılık düzeyinin standart sapması.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "sevkiyat_ek_gun_sure_orani": {
+    "deger": 1,
+    "birim": "çarpan",
+    "aciklama": "Sevkiyat gecikmesinin gün ölçeği.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-18",
+    "guven": "düşük",
+    "kontrol_et": true
   }
 }

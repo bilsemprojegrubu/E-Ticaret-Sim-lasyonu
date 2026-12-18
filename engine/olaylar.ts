@@ -305,3 +305,10 @@ export function olayCevap(d: Dunya, ms: Mesaj, secim: string): { ok: boolean; me
   mesajEkle(d, 'olay', `${ms.baslik}: cevap`, sonuc, {});
   return { ok: true, mesaj: sonuc };
 }
+
+/** Koşula bağlı olayı başka bir etmen tetikler (örnek: uyku borcu → kullanıcı hastalığı). Ön ayardan etkilenmez: sonuçtur, rastgele olay değildir. */
+export function olayTetikle(d: Dunya, id: string, rap?: GunRapor): void {
+  const t = olayKatalogu(d).find((x) => x.id === id); if (!t) return;
+  const e = etkiCek(rg(d, 'olay_etki', t.id + ':tetik'), t, 1);
+  if (olayUygula(d, t, e, rg(d, 'olay_hedef', t.id + ':tetik')) && rap) rap.olaylar.push(t.ad);
+}

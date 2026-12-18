@@ -57,7 +57,7 @@ export function kurallariCalistir(d: Dunya): void {
     gider(d, '770', ucret, `Kalıcı kural ücreti: ${kr.ad}`, null);
     const kmt = eylemKomutu(d, kr, hata, yon);
     if (!kmt) continue;
-    const s = komutUygula(d, kmt, false);
+    const s = komutUygula(d, kmt, false, false);
     ac(d, 'kural', `Kural çalıştı: ${kr.ad}${hata ? ' (hata payı devreye girdi)' : ''}`, hata ? 1 : 0);
     if (!s.ok) mesajEkle(d, 'kural', `Kural başarısız: ${kr.ad}`, s.mesaj);
   }

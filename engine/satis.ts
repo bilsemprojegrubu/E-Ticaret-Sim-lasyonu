@@ -1,5 +1,6 @@
 // Satış hattı: talep -> huni -> sipariş partileri -> sevkiyat -> teslimat -> iade -> yorum/puan/güven.
 // Etmenler: A, B, C, D (görünürlük), E (kanal), H (teslimat/iade), I (itibar), S (ödeme, fazla satış, ön sipariş).
+import { kargoKapasitesi } from './insan';
 import { exp, ln, us } from './rng';
 import { cekicilik, kart, pazarCarpani, rakipGirdisi, sinirla, type SatıcıGirdisi, type UrunKarti } from './talep';
 import { fifoTuket, stokAdet } from './stok';
@@ -439,10 +440,12 @@ function gelirYaz(d: Dunya, s: Siparis, k: UrunKarti, rap: GunRapor): void {
 
 export function sevkiyatAdim(d: Dunya, rap: GunRapor): void {
   const firmalar = ay<Record<string, KargoFirma>>(d, 'kargo.firmalar');
+  let kapasite = kargoKapasitesi(d);
   for (const s of [...d.siparisler]) {
     if (s.durum !== 'hazirlaniyor' || s.hazirGun > d.gun) continue;
     const u = d.magaza.urunler[s.urun]; if (!u) continue;
     const k = kart(d, u.kartId);
+    if (kargoluMu(k)) { if (kapasite <= 0) continue; kapasite--; }
     if (!kargoluMu(k)) { // dijital, hizmet, abonelik: kargo yok
       s.durum = 'kargoda'; s.teslimGun = d.gun; gelirYaz(d, s, k, rap); continue;
     }
