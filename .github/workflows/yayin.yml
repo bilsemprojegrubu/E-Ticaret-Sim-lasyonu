@@ -1,7 +1,7 @@
 name: Yayın (GitHub Pages)
 on:
   push:
-    branches: [main]
+    branches: [main, claude/gallant-archimedes-nd4xd2]
   workflow_dispatch:
 permissions:
   contents: read
