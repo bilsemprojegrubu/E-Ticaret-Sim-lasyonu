@@ -4,6 +4,7 @@ import { gunleriIlerle } from '../engine/gun';
 import { kartlar } from '../engine/talep';
 import { kayitYaz, kayitOku } from '../engine/kayitdosya';
 import { tlYaz } from '../engine/para';
+import { gelirTablosuSatirlari, mizan } from '../engine/muhasebe';
 import { a } from '../engine/ayar';
 import { SOZLUK } from '../content/sozluk';
 import type { Dunya, Komut, GunRapor, Mesaj } from '../engine/tipler';
@@ -221,13 +222,23 @@ function Gelen({ d, kmt }: { d: Dunya; kmt: (k: Komut) => void }) {
 }
 
 function Finans({ d }: { d: Dunya }) {
-  const b = d.muhasebe.bakiye;
-  const satir: [string, string][] = [['100 Kasa', '100'], ['102 Bankalar', '102'], ['120 Alıcılar', '120'], ['153 Ticari mallar', '153'], ['191 İndirilecek KDV', '191'], ['320 Satıcılar', '320'], ['391 Hesaplanan KDV', '391'], ['600 Satışlar', '600'], ['621 Satılan mal maliyeti', '632'], ['770 Genel yönetim gideri', '770']];
+  const satirlar = gelirTablosuSatirlari(d);
+  const net = satirlar.reduce((t, x) => t + x.tutar, 0);
+  const mz = mizan(d);
   return (
-    <div className="kart"><h2>Hesap bakiyeleri (Tekdüzen Hesap Planı)</h2>
-      <table><tbody>{satir.map(([ad, h]) => <tr key={h}><td>{ad}</td><td>{TL(b[h] ?? 0)}</td></tr>)}</tbody></table>
-      <div className="soluk">Yevmiye fişi sayısı: {d.muhasebe.fisSayisi}. Bu sürümde gelir tablosu ve bilanço ayrı ekran değil.</div>
-    </div>
+    <>
+      <div className="kart"><h2>Gelir tablosu (başından beri)</h2>
+        <table><tbody>
+          {satirlar.map((x) => <tr key={x.hesap}><td>{x.hesap} {x.ad}</td><td className={x.tutar < 0 ? 'kotu' : ''}>{TL(x.tutar)}</td></tr>)}
+          <tr><td><b>Net kâr / zarar</b></td><td className={net < 0 ? 'kotu' : ''}><b>{TL(net)}</b></td></tr>
+        </tbody></table>
+        <div className="soluk">Gelirler artı, giderler eksi gösterilir. Satılan malın maliyeti ve reklam giderleri de dahildir. Banka bakiyesi kâr değildir: stok ve borçlar ayrıca hesaplanır.</div>
+      </div>
+      <div className="kart"><h2>Tüm hesap bakiyeleri (mizan)</h2>
+        <table><tbody>{mz.map((x) => <tr key={x.hesap}><td>{x.hesap} {x.ad}</td><td>{TL(x.borcBakiye - x.alacakBakiye)}</td></tr>)}</tbody></table>
+        <div className="soluk">Artı: borç bakiyesi, eksi: alacak bakiyesi. Yevmiye fişi sayısı: {d.muhasebe.fisSayisi}.</div>
+      </div>
+    </>
   );
 }
 

@@ -75,7 +75,7 @@ function etkiMetni(e: Record<string, number>): string {
   for (const [k, x] of Object.entries(e)) {
     if (k === 'sure_gun') continue;
     if (k.endsWith('_carpan')) p.push(`${k.replace(/_/g, ' ')}: ×${x.toFixed(2)}`);
-    else if (k.endsWith('_kurus')) p.push(`${k.replace(/_/g, ' ')}: ${(x / 100).toLocaleString('tr-TR')} sanal TL`);
+    else if (k.endsWith('_kurus')) p.push(`${k.replace(/_kurus$/, '').replace(/_/g, ' ')}: ${(Math.round(x) / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} sanal TL`);
     else p.push(`${k.replace(/_/g, ' ')}: ${Number.isInteger(x) ? x : x.toFixed(2)}`);
   }
   if (e.sure_gun) p.push(`süre: ${e.sure_gun} gün`);

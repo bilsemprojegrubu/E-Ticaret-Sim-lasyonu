@@ -52,3 +52,10 @@ export function gelirTablosu(d: Dunya): { gelir: Kurus; gider: Kurus; net: Kurus
   }
   return { gelir, gider, net: gelir - gider };
 }
+
+/** Gelir tablosu satırları: her 6xx/7xx hesabı ayrı satır. Gelir artı, gider eksi işaretli; toplam net kâr/zarardır. */
+export function gelirTablosuSatirlari(d: Dunya): { hesap: string; ad: string; tutar: Kurus }[] {
+  return Object.keys(d.muhasebe.bakiye).sort()
+    .filter((k) => (k[0] === '6' || k[0] === '7') && d.muhasebe.bakiye[k] !== 0)
+    .map((k) => ({ hesap: k, ad: hesapAdi(k, d.ayar.yama), tutar: -d.muhasebe.bakiye[k] }));
+}
