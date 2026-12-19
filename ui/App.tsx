@@ -5,12 +5,14 @@ import { kartlar } from '../engine/talep';
 import { kayitYaz, kayitOku } from '../engine/kayitdosya';
 import { tlYaz } from '../engine/para';
 import { a } from '../engine/ayar';
-import type { Dunya, Komut } from '../engine/tipler';
+import type { Dunya, Komut, GunRapor, Mesaj } from '../engine/tipler';
+
+interface Atlama { rapor: GunRapor[]; mesaj: Mesaj[]; bankaOnce: number }
 
 const UYARI = a<string>('onayarlar.uyari_metni');
 const ANAHTAR = 'eticaret-sim-kayit';
-type Sekme = 'panel' | 'urunler' | 'stok' | 'pazarlama' | 'gelen' | 'finans' | 'ayar';
-const SEKMELER: [Sekme, string][] = [['panel', 'Ana panel'], ['urunler', 'Ürünler'], ['stok', 'Stok'], ['pazarlama', 'Pazarlama'], ['gelen', 'Gelen kutusu'], ['finans', 'Finans'], ['ayar', 'Ayarlar']];
+type Sekme = 'panel' | 'urunler' | 'stok' | 'pazarlama' | 'gelen' | 'atlama' | 'finans' | 'ayar';
+const SEKMELER: [Sekme, string][] = [['panel', 'Ana panel'], ['urunler', 'Ürünler'], ['stok', 'Stok'], ['pazarlama', 'Pazarlama'], ['gelen', 'Gelen kutusu'], ['atlama', 'Atlama özeti'], ['finans', 'Finans'], ['ayar', 'Ayarlar']];
 const TL = (k: number) => tlYaz(k);
 
 export function App() {
@@ -19,11 +21,19 @@ export function App() {
   const [sekme, setSekme] = useState<Sekme>('panel');
   const [ileti, setIleti] = useState('');
   const [tohum, setTohum] = useState('42');
+  const [atlama, setAtlama] = useState<Atlama | null>(null);
   const d = dRef.current;
   const tazele = () => yenile((x) => x + 1);
 
   const kmt = (k: Komut) => { if (!d) return; const s = komutUygula(d, k); setIleti(s.mesaj); tazele(); };
-  const ilerle = (n: number) => { if (!d) return; gunleriIlerle(d, n); setIleti(''); tazele(); };
+  const ilerle = (n: number) => {
+    if (!d) return;
+    const bankaOnce = d.para.banka;
+    const rapor = gunleriIlerle(d, n);
+    const ilk = rapor[0]?.gun ?? 0;
+    setAtlama({ rapor, mesaj: d.gelenKutusu.filter((m) => m.gun >= ilk), bankaOnce });
+    setIleti(''); tazele();
+  };
   const kaydet = () => { if (d) { localStorage.setItem(ANAHTAR, kayitYaz(d)); setIleti('Kaydedildi (bu tarayıcıda).'); } };
   const yukle = () => {
     const m = localStorage.getItem(ANAHTAR); if (!m) { setIleti('Kayıt bulunamadı.'); return; }
@@ -61,7 +71,7 @@ export function App() {
       </header>
       <main>
         <div className="satir">
-          <button className="ana" onClick={() => ilerle(1)}>1 gün</button>
+          <button className="ana" onClick={() => ilerle(1)}>Günü atla</button>
           <button className="ana" onClick={() => ilerle(7)}>1 hafta</button>
           <button className="ana" onClick={() => ilerle(30)}>1 ay</button>
           <button onClick={kaydet}>Kaydet</button>
@@ -73,6 +83,7 @@ export function App() {
         {sekme === 'stok' && <Stok d={d} kmt={kmt} />}
         {sekme === 'pazarlama' && <Pazarlama d={d} kmt={kmt} />}
         {sekme === 'gelen' && <Gelen d={d} kmt={kmt} />}
+        {sekme === 'atlama' && <AtlamaOzeti d={d} at={atlama} />}
         {sekme === 'finans' && <Finans d={d} />}
         {sekme === 'ayar' && <Ayar d={d} kmt={kmt} sifirla={() => { dRef.current = null; tazele(); }} />}
       </main>
@@ -215,5 +226,35 @@ function Ayar({ d, kmt, sifirla }: { d: Dunya; kmt: (k: Komut) => void; sifirla:
       <div className="soluk">Tohum: {d.tohum}. Aynı tohum ve aynı kararlar aynı sonucu verir.</div>
       <div className="satir"><button onClick={sifirla}>Yeni oyun (kaydedilmemiş ilerleme gider)</button></div>
     </div>
+  );
+}
+
+function AtlamaOzeti({ d, at }: { d: Dunya; at: Atlama | null }) {
+  if (!at || at.rapor.length === 0) return <div className="kart">Henüz gün atlamadın. <b>Günü atla</b> (ya da 1 hafta / 1 ay) düğmesine basınca, o aralıkta ne olduğu burada görünür.</div>;
+  const r = at.rapor;
+  const topla = (f: (x: GunRapor) => number) => r.reduce((t, x) => t + f(x), 0);
+  const fark = d.para.banka - at.bankaOnce;
+  return (
+    <>
+      <div className="kart">
+        <h2>Atlanan aralık: gün {r[0].gun}{r.length > 1 ? ` – ${r[r.length - 1].gun}` : ''}</h2>
+        <div className="izgara">
+          <Sayi ad="Sipariş" deger={String(topla((x) => x.siparis))} />
+          <Sayi ad="Ciro" deger={TL(topla((x) => x.ciro))} />
+          <Sayi ad="İade (adet)" deger={String(topla((x) => x.iadeAdet))} />
+          <Sayi ad="Kaçan satış" deger={String(topla((x) => x.kayipSatis))} />
+          <Sayi ad="Reklam" deger={TL(topla((x) => x.reklam))} />
+          <Sayi ad="Bankadaki değişim" deger={TL(fark)} renk={fark < 0 ? 'kotu' : ''} />
+        </div>
+      </div>
+      <div className="kart"><h2>Gün gün</h2>
+        <table><thead><tr><th>Gün</th><th>Sipariş</th><th>Ciro</th><th>İade</th><th>Banka</th></tr></thead>
+          <tbody>{r.map((x) => <tr key={x.gun}><td>{x.gun}</td><td>{x.siparis}</td><td>{TL(x.ciro)}</td><td>{x.iadeAdet}</td><td>{TL(x.banka)}</td></tr>)}</tbody></table>
+      </div>
+      {r.some((x) => x.olaylar.length > 0) && <div className="kart"><h2>Olaylar</h2>
+        <ul>{r.flatMap((x) => x.olaylar.map((o, i) => <li key={x.gun + '-' + i}>Gün {x.gun}: {o}</li>))}</ul></div>}
+      {at.mesaj.length > 0 && <div className="kart"><h2>Gelen kutusuna düşenler</h2>
+        <ul>{at.mesaj.map((m) => <li key={m.no}>Gün {m.gun}: {m.baslik}</li>)}</ul></div>}
+    </>
   );
 }
