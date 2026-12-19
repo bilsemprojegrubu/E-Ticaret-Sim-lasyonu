@@ -5,8 +5,11 @@ import { kartlar } from '../engine/talep';
 import { kayitYaz, kayitOku } from '../engine/kayitdosya';
 import { tlYaz } from '../engine/para';
 import { a } from '../engine/ayar';
+import { SOZLUK } from '../content/sozluk';
 import type { Dunya, Komut, GunRapor, Mesaj } from '../engine/tipler';
 
+type Seviye = 'basit' | 'uzman';
+const SEV_ANAHTAR = 'eticaret-sim-seviye';
 interface Atlama { rapor: GunRapor[]; mesaj: Mesaj[]; bankaOnce: number }
 
 const UYARI = a<string>('onayarlar.uyari_metni');
@@ -21,6 +24,8 @@ export function App() {
   const [sekme, setSekme] = useState<Sekme>('panel');
   const [ileti, setIleti] = useState('');
   const [tohum, setTohum] = useState('42');
+  const [seviye, setSeviyeDurum] = useState<Seviye>(() => (localStorage.getItem(SEV_ANAHTAR) === 'uzman' ? 'uzman' : 'basit'));
+  const setSeviye = (x: Seviye) => { localStorage.setItem(SEV_ANAHTAR, x); setSeviyeDurum(x); };
   const [atlama, setAtlama] = useState<Atlama | null>(null);
   const d = dRef.current;
   const tazele = () => yenile((x) => x + 1);
@@ -67,7 +72,7 @@ export function App() {
     <>
       <header>
         <h1>E-Ticaret Simülatörü</h1>
-        <span>Gün {d.gun} · Banka {TL(d.para.banka)}</span>
+        <span>Gün {d.gun} · Banka {TL(d.para.banka)} · <button className={'secili-' + seviye} onClick={() => setSeviye(seviye === 'basit' ? 'uzman' : 'basit')} aria-label="Basit ve uzman görünüm arasında geç">{seviye === 'basit' ? 'Basit görünüm' : 'Uzman görünüm'}</button></span>
       </header>
       <main>
         <div className="satir">
@@ -78,7 +83,7 @@ export function App() {
         </div>
         {ileti && <div className="ileti">{ileti}</div>}
         <nav>{SEKMELER.map(([k, ad]) => <button key={k} className={k === sekme ? 'secili' : ''} onClick={() => setSekme(k)}>{ad}{k === 'gelen' && d.gelenKutusu.some((x) => !x.okundu) ? ' •' : ''}</button>)}</nav>
-        {sekme === 'panel' && <Panel d={d} />}
+        {sekme === 'panel' && <Panel d={d} sev={seviye} />}
         {sekme === 'urunler' && <Urunler d={d} kmt={kmt} />}
         {sekme === 'stok' && <Stok d={d} kmt={kmt} />}
         {sekme === 'pazarlama' && <Pazarlama d={d} kmt={kmt} />}
@@ -92,8 +97,17 @@ export function App() {
   );
 }
 
-function Sayi({ ad, deger, renk }: { ad: string; deger: string; renk?: string }) {
-  return <div className="kart"><div className="soluk">{ad}</div><div className={'sayi ' + (renk ?? '')}>{deger}</div></div>;
+function Sayi({ ad, t, sev, deger, renk }: { ad?: string; t?: string; sev?: Seviye; deger: string; renk?: string }) {
+  const [ac, setAc] = useState(false);
+  const terim = t ? SOZLUK[t] : undefined;
+  const baslik = terim && sev ? terim.ad[sev] : ad ?? '';
+  return (
+    <div className="kart">
+      <div className="soluk">{baslik}{terim && sev && <button className="soru" aria-expanded={ac} aria-label={`${baslik} ne demek?`} onClick={() => setAc(!ac)}>?</button>}</div>
+      <div className={'sayi ' + (renk ?? '')}>{deger}</div>
+      {ac && terim && sev && <div className="soluk aciklama">{terim[sev]}</div>}
+    </div>
+  );
 }
 
 function Cizgi({ veri }: { veri: number[] }) {
@@ -103,7 +117,7 @@ function Cizgi({ veri }: { veri: number[] }) {
   return <svg viewBox="0 0 300 60" width="100%" height="80" role="img" aria-label="Banka bakiyesi grafiği"><polyline points={p} fill="none" stroke="var(--vurgu)" strokeWidth="2" /></svg>;
 }
 
-function Panel({ d }: { d: Dunya }) {
+function Panel({ d, sev }: { d: Dunya; sev: Seviye }) {
   const son = d.gunluk[d.gunluk.length - 1];
   const son30 = d.gunluk.slice(-30);
   const ciro = son30.reduce((s, r) => s + r.ciro, 0);
@@ -111,12 +125,12 @@ function Panel({ d }: { d: Dunya }) {
   return (
     <>
       <div className="izgara">
-        <Sayi ad="Banka" deger={TL(d.para.banka)} renk={d.para.banka < 0 ? 'kotu' : ''} />
-        <Sayi ad="Son 30 gün ciro" deger={TL(ciro)} />
-        <Sayi ad="Son 30 gün sipariş" deger={String(sip)} />
-        <Sayi ad="Mağaza puanı" deger={d.magaza.puan ? d.magaza.puan.toFixed(2) : '—'} />
-        <Sayi ad="Güven" deger={d.magaza.guven ? d.magaza.guven.toFixed(2) : '—'} />
-        <Sayi ad="Enerji" deger={son ? String(Math.round(son.enerji)) : '—'} />
+        <Sayi t="banka" sev={sev} deger={TL(d.para.banka)} renk={d.para.banka < 0 ? 'kotu' : ''} />
+        <Sayi t="ciro" sev={sev} deger={TL(ciro)} />
+        <Sayi t="siparis" sev={sev} deger={String(sip)} />
+        <Sayi t="puan" sev={sev} deger={d.magaza.puan ? d.magaza.puan.toFixed(2) : '—'} />
+        <Sayi t="guven" sev={sev} deger={d.magaza.guven ? d.magaza.guven.toFixed(2) : '—'} />
+        <Sayi t="enerji" sev={sev} deger={son ? String(Math.round(son.enerji)) : '—'} />
       </div>
       <div className="kart"><h2>Banka bakiyesi</h2><Cizgi veri={d.gunluk.map((r) => r.banka)} /></div>
       {son && <div className="kart"><h2>Dün ne oldu? (gün {son.gun})</h2>

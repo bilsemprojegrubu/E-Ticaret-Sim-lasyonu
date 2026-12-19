@@ -27,3 +27,8 @@ Yayında 7 sekme: ana panel, ürünler, stok, pazarlama, gelen kutusu, finans, a
 
 ## Bilinen eksikler
 Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).
+
+## Güncelleme: basit/uzman görünüm (kısmi)
+- Başlıkta basit/uzman anahtarı var, seçim tarayıcıda saklanıyor.
+- Ana paneldeki 6 sayı kartında "?" ile "Bu ne demek?" açıklaması var (`content/sozluk.ts`).
+- Eksik: diğer sekmeler henüz bu sözlüğü kullanmıyor, tam sözlük sayfası yok.

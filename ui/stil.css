@@ -22,3 +22,7 @@ td,th{padding:6px;border-bottom:1px solid var(--cizgi);text-align:left}
 .satir{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
 .uyari{position:fixed;left:0;right:0;bottom:0;background:#fff3cd;color:#4a3b00;padding:8px 16px;font-size:13px;border-top:1px solid #e6c96b;z-index:10}
 .ileti{padding:8px 12px;border-radius:8px;background:var(--bg);border:1px dashed var(--cizgi);margin:8px 0;font-size:14px}
+
+.soru{margin-left:6px;width:22px;height:22px;padding:0;border-radius:50%;font-size:13px;line-height:1;min-height:0}
+.aciklama{margin-top:6px}
+header button{min-height:0;padding:2px 8px;font-size:13px}
