@@ -40,7 +40,11 @@ export function App() {
     setAtlama({ rapor, mesaj: d.gelenKutusu.filter((m) => m.gun >= ilk), bankaOnce });
     setIleti(''); tazele();
   };
-  const kaydet = () => { if (d) { localStorage.setItem(ANAHTAR, kayitYaz(d)); setIleti('Kaydedildi (bu tarayıcıda).'); } };
+  const kaydet = () => {
+    if (!d) return;
+    try { localStorage.setItem(ANAHTAR, kayitYaz(d)); setIleti('Kaydedildi (bu tarayıcıda).'); }
+    catch { setIleti('Kaydedilemedi: tarayıcının saklama alanı dolu.'); }
+  };
   const yukle = () => {
     const m = localStorage.getItem(ANAHTAR); if (!m) { setIleti('Kayıt bulunamadı.'); return; }
     const s = kayitOku(m); if (!s.ok) { setIleti(s.hata); return; }
@@ -227,7 +231,7 @@ function Finans({ d, kmt }: { d: Dunya; kmt: (k: Komut) => void }) {
   const mz = mizan(d);
   return (
     <>
-      <div className="kart"><h2>Gelir tablosu (başından beri)</h2>
+      <div className="kart"><h2>Gelir tablosu (içinde bulunulan yıl; önceki yıllar 570 hesabında)</h2>
         <table><tbody>
           {satirlar.map((x) => <tr key={x.hesap}><td>{x.hesap} {x.ad}</td><td className={x.tutar < 0 ? 'kotu' : ''}>{TL(x.tutar)}</td></tr>)}
           <tr><td><b>Net kâr / zarar</b></td><td className={net < 0 ? 'kotu' : ''}><b>{TL(net)}</b></td></tr>

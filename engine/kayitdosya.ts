@@ -13,7 +13,17 @@ export type KayitSonuc = { ok: true; d: Dunya; uyari?: string } | { ok: false; h
 /** Eski sürümden yenisine göç adımları. Her adım bir sürümü bir üste çıkarır. */
 const GOCLER: Record<number, (x: Record<string, unknown>) => Record<string, unknown>> = {};
 
-export function kayitYaz(d: Dunya): string {
+/** Günlük raporun ayrıntılı talep dökümü (gün başına ~7 KB) yalnızca son bu kadar gün için saklanır;
+ *  daha eskisi tanı amaçlıdır ve motor onu bir daha okumaz. Böylece uzun oyunlar tarayıcı kotasına sığar. */
+export const TALEP_DOKUMU_GUN = 30;
+
+function kayitIcin(d: Dunya): Dunya {
+  const sinir = d.gun - TALEP_DOKUMU_GUN;
+  return { ...d, gunluk: d.gunluk.map((r) => (r.gun >= sinir ? r : { ...r, talep: {} })) };
+}
+
+export function kayitYaz(d0: Dunya): string {
+  const d = kayitIcin(d0);
   const govde = JSON.stringify(d);
   const z: KayitZarfi = { bicim: BICIM, surum: GUNCEL_SURUM, tohum: d.tohum, gun: d.gun, saglama: parmakIzi(govde), durum: d };
   return JSON.stringify(z);

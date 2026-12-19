@@ -95,7 +95,9 @@ describe('davranış testleri (bölüm 13)', () => {
     const { d } = kurulu(19); gunler(d, 40);
     const r = kayitOku(kayitYaz(d)); expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect(iz(r.d)).toBe(iz(d)); gunler(d, 20); gunler(r.d, 20); expect(iz(r.d)).toBe(iz(d));
+    // Kayıt, günlük raporun eski günlerdeki tanı amaçlı talep dökümünü atar (kayitdosya.ts); geri kalan her şey birebir aynı olmalı.
+    const talepsiz = (x: typeof d) => iz({ ...x, gunluk: x.gunluk.map((g) => ({ ...g, talep: {} })) });
+    expect(talepsiz(r.d)).toBe(talepsiz(d)); gunler(d, 20); gunler(r.d, 20); expect(talepsiz(r.d)).toBe(talepsiz(d));
   });
   it('13. Bozuk kayıt anlaşılır hata verir, çökmez', () => {
     const { d } = kurulu(20); gunler(d, 5); const m = kayitYaz(d);

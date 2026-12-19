@@ -32,3 +32,8 @@ Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).
 - Başlıkta basit/uzman anahtarı var, seçim tarayıcıda saklanıyor.
 - Ana paneldeki 6 sayı kartında "?" ile "Bu ne demek?" açıklaması var (`content/sozluk.ts`).
 - Eksik: diğer sekmeler henüz bu sözlüğü kullanmıyor, tam sözlük sayfası yok.
+
+## Güncelleme: kayıt boyutu ve 1 milyar denemesi
+- Uzun oyunların kaydı 7 MB'a çıkıp `localStorage` kotasını aşıyordu. Günlük raporun eski günlerdeki talep dökümü artık kayda yazılmıyor (son 30 gün kalıyor); kayıt ~2 MB. Kaydet düğmesi kota hatasında çökmeden mesaj veriyor.
+- Gelir tablosu etiketi düzeltildi: yalnızca içinde bulunulan yılı gösterir, önceki yıllar 570 hesabındadır.
+- `docs/kanit/`: 1 milyar nominal TL denemesi (enflasyondan arındırılmış ≈ 1 milyon TL).

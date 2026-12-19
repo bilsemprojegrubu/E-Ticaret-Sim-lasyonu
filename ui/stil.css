@@ -14,7 +14,7 @@ input,select{font:inherit;padding:8px;border:1px solid var(--cizgi);border-radiu
 .kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:14px;margin-bottom:12px}
 .kart h2{font-size:16px;margin:0 0 8px}
 .izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.sayi{font-size:22px;font-weight:600}
+.sayi{font-size:22px;font-weight:600;overflow-wrap:anywhere;word-break:break-word}
 .soluk{color:var(--soluk);font-size:14px}
 .kotu{color:var(--kotu)}.iyi{color:var(--iyi)}
 table{width:100%;border-collapse:collapse;font-size:14px}
