@@ -863,5 +863,14 @@
     "tarih": "2026-12-18",
     "guven": "düşük",
     "kontrol_et": true
+  },
+  "kvkk_belge_ceza_carpan": {
+    "deger": 0.2,
+    "birim": "çarpan",
+    "aciklama": "Aydınlatma metni belgesi arşivde varsa kişisel veri cezası bu çarpanla azalır.",
+    "kaynak": "Motor sabiti (kendi tahminim)",
+    "tarih": "2026-12-19",
+    "guven": "düşük",
+    "kontrol_et": true
   }
 }

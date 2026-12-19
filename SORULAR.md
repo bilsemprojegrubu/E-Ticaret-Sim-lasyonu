@@ -33,3 +33,9 @@ Varyant (beden/renk), tekrar alım ve sadakat, sepet büyütme, e-posta pazarlam
 - `kurs.temel_talep` 18.
 - Kriz sonrası güven toparlanması (`kriz_toparlanma_gun`) PDF'te var, motorda yok.
 - Tedarikçi borcu gecikme faizi hangi oranı kullanmalı?
+
+## Kişisel veri kurulu şikâyeti (2026-12-19)
+- PDF yalnızca "yılda 0,1, ceza, düzeltmek/savunma" der; tetikleyici koşul yazmaz. Oyuncu kimsenin verisini toplamadığı hâlde ceza yiyordu.
+- Karar (kendi tasarımım, kontrol_et): olay yalnızca açık bir kendi site kanalında ürün satılıyorsa gelir (müşteri verisi o zaman tutulur). Pazaryerinde veriyi pazaryeri tutar.
+- Finans sekmesinden "KVKK aydınlatma metni" belgesi eklenirse ceza `kvkk_belge_ceza_carpan` (0,2) ile çarpılır. Çarpan tahmindir.
+- Sorulacak: PDF'in amaçladığı koşul bu mu, yoksa tüm mağazalara mı uygulanmalı?

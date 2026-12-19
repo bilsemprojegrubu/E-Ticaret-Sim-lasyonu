@@ -27,3 +27,16 @@ describe('gelir tablosu', () => {
     expect(net).toBe(-Object.entries(d.muhasebe.bakiye).filter(([k]) => k[0] === '6' || k[0] === '7').reduce((t, [, v]) => t + v, 0));
   });
 });
+
+describe('kişisel veri şikâyeti oyuncu kararına bağlı', () => {
+  const katalog = () => 'kvkk_sikayeti';
+  it('kendi sitede ürün yoksa şikâyet gelmez', () => {
+    for (const tohum of [1, 2, 3, 4, 5, 6]) {
+      const { d } = kurulu(tohum, 9500, 20000);
+      d.magaza.urunler = Object.fromEntries(Object.entries(d.magaza.urunler).map(([k, u]) => [k, { ...u, kanallar: u.kanallar.filter((x) => x !== 'kendi_site') }]));
+      const rap = gunleriIlerle(d, 1500);
+      expect(rap.flatMap((r) => r.olaylar)).not.toContain('Kişisel veri kurulu şikâyeti');
+    }
+    expect(katalog()).toBe('kvkk_sikayeti');
+  });
+});

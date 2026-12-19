@@ -90,7 +90,7 @@ export function App() {
         {sekme === 'pazarlama' && <Pazarlama d={d} kmt={kmt} />}
         {sekme === 'gelen' && <Gelen d={d} kmt={kmt} />}
         {sekme === 'atlama' && <AtlamaOzeti d={d} at={atlama} />}
-        {sekme === 'finans' && <Finans d={d} />}
+        {sekme === 'finans' && <Finans d={d} kmt={kmt} />}
         {sekme === 'ayar' && <Ayar d={d} kmt={kmt} sifirla={() => { dRef.current = null; tazele(); }} />}
       </main>
       <div className="uyari">{UYARI}</div>
@@ -221,7 +221,7 @@ function Gelen({ d, kmt }: { d: Dunya; kmt: (k: Komut) => void }) {
   );
 }
 
-function Finans({ d }: { d: Dunya }) {
+function Finans({ d, kmt }: { d: Dunya; kmt: (k: Komut) => void }) {
   const satirlar = gelirTablosuSatirlari(d);
   const net = satirlar.reduce((t, x) => t + x.tutar, 0);
   const mz = mizan(d);
@@ -233,6 +233,12 @@ function Finans({ d }: { d: Dunya }) {
           <tr><td><b>Net kâr / zarar</b></td><td className={net < 0 ? 'kotu' : ''}><b>{TL(net)}</b></td></tr>
         </tbody></table>
         <div className="soluk">Gelirler artı, giderler eksi gösterilir. Satılan malın maliyeti ve reklam giderleri de dahildir. Banka bakiyesi kâr değildir: stok ve borçlar ayrıca hesaplanır.</div>
+      </div>
+      <div className="kart"><h2>Belge arşivi</h2>
+        <table><tbody>{d.belgeler.map((b) => <tr key={b.id}><td>Gün {b.gun}</td><td>{b.ad}</td></tr>)}</tbody></table>
+        {!d.belgeler.some((b) => b.tur === 'kvkk_aydinlatma') && (
+          <button onClick={() => kmt({ t: 'belgeEkle', tur: 'kvkk_aydinlatma', ad: 'KVKK aydınlatma metni' })}>KVKK aydınlatma metni ekle</button>
+        )}
       </div>
       <div className="kart"><h2>Tüm hesap bakiyeleri (mizan)</h2>
         <table><tbody>{mz.map((x) => <tr key={x.hesap}><td>{x.hesap} {x.ad}</td><td>{TL(x.borcBakiye - x.alacakBakiye)}</td></tr>)}</tbody></table>

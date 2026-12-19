@@ -699,6 +699,7 @@
         "id": "kvkk_sikayeti",
         "ad": "Kişisel veri kurulu şikâyeti",
         "grup": "K",
+        "kosul": "musteri_verisi",
         "birim": "yillik",
         "siklik": 0.1,
         "etki": {
