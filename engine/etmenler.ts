@@ -96,7 +96,7 @@ export const ETMENLER: Etmen[] = [
   E('P1', 'P', 'Davacı ve davalı, dava türleri', 'engine/hukuk.ts', ['hukuk'], 'hukuk', 'kismi', 'tests/hukuk.test.ts', 'İhtar ve icra takibi ayrı aşama değil.'),
   E('P2', 'P', 'Avukat ve kanıt', 'engine/hukuk.ts', ['hukuk'], 'hukuk', 'tam', 'tests/hukuk.test.ts'),
   E('P3', 'P', 'Uzlaşma, gıyabında karar', 'engine/hukuk.ts', ['hukuk'], 'hukuk', 'tam', 'tests/hukuk.test.ts'),
-  E('P4', 'P', 'Haciz, bloke, iflas', 'engine/finans.ts', ['ekonomi'], 'hukuk', 'kismi', '-'),
+  E('P4', 'P', 'Haciz, bloke, iflas', 'engine/finans.ts', ['ekonomi'], 'hukuk', 'kismi', 'tests/atlama.test.ts'),
   E('P5', 'P', 'Sözleşme yazma', 'engine/hukuk.ts', ['hukuk'], 'hukuk', 'yok', '-'),
   E('Q1', 'Q', 'Zaman bölüşümü, uyku, enerji', 'engine/insan.ts', ['insan'], 'takvim', 'tam', 'tests/insan.test.ts'),
   E('Q2', 'Q', 'Çalışanlar, mesai, moral, istifa', 'engine/insan.ts', ['insan'], 'personel', 'tam', 'tests/insan.test.ts'),
