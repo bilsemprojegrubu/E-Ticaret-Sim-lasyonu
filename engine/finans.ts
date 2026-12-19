@@ -126,7 +126,8 @@ function krediler(d: Dunya, rap: GunRapor): void {
 function bankaFaizi(d: Dunya, rap: GunRapor): void {
   const yil = m(d, 'yil_gun');
   if (d.para.banka < 0) {
-    const f = Math.round((-d.para.banka * ay<number>(d, 'ekonomi.eksi_hesap_faizi_yillik')) / yil);
+    const faizliBorc = Math.min(-d.para.banka, ay<number>(d, 'ekonomi.eksi_hesap_faiz_tavani_kurus'));
+    const f = Math.round((faizliBorc * ay<number>(d, 'ekonomi.eksi_hesap_faizi_yillik')) / yil);
     if (f > 0) { fis(d, 'Eksi hesap faizi', [B('780', f), AL('102', f)]); bankaDegis(d, -f); rap.faiz += f; }
   } else if (d.para.banka > 0) {
     const f = Math.round((d.para.banka * ay<number>(d, 'ekonomi.mevduat_faizi_yillik')) / yil);

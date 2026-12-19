@@ -40,3 +40,14 @@ describe('kişisel veri şikâyeti oyuncu kararına bağlı', () => {
     expect(katalog()).toBe('kvkk_sikayeti');
   });
 });
+
+describe('eksi hesap faizi tavanı', () => {
+  it('batık mağazanın borcu üstel büyümez', () => {
+    const { d } = kurulu(5, 100000, 50); // çok az sermaye, ürün zarar yazar
+    for (let g = 0; g < 8000; g++) { gunIlerle(d); if (d.gunluk.length > 200) d.gunluk.splice(0, 100); }
+    // Bileşik faizle borç onlarca kat büyürdü; tavanla günlük faiz sabit kalır, borç büyümesi doğrusaldır.
+    const kayip = -d.para.banka;
+    expect(Number.isFinite(kayip)).toBe(true);
+    expect(kayip).toBeLessThan(1e12) // 10 milyar TL; tavansız 8000. günde yüzlerce trilyon TL olur;
+  });
+});

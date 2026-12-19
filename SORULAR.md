@@ -39,3 +39,8 @@ Varyant (beden/renk), tekrar alım ve sadakat, sepet büyütme, e-posta pazarlam
 - Karar (kendi tasarımım, kontrol_et): olay yalnızca açık bir kendi site kanalında ürün satılıyorsa gelir (müşteri verisi o zaman tutulur). Pazaryerinde veriyi pazaryeri tutar.
 - Finans sekmesinden "KVKK aydınlatma metni" belgesi eklenirse ceza `kvkk_belge_ceza_carpan` (0,2) ile çarpılır. Çarpan tahmindir.
 - Sorulacak: PDF'in amaçladığı koşul bu mu, yoksa tüm mağazalara mı uygulanmalı?
+
+## Eksi hesap borcu tavanı (2026-12-19)
+- Sorun: batık mağazada eksi hesap faizi (yıllık %75) bileşik işleyip borcu 10.000 günde yüz trilyonlarca TL'ye çıkarıyordu.
+- Çözüm: faiz yalnızca `ekonomi.eksi_hesap_faiz_tavani_kurus` (50 milyon TL, **benim tahminim**, `kontrol_et`) kadar borca işler; üstü faizsizdir.
+- Açık: PDF "haciz, bloke, konkordato, iflas ve tasfiye" der ama kural/sayı vermez. Gerçek iflas/tasfiye akışı (etmen P4) yapılmadı, "kısmi" işaretli. Oyun kendiliğinden bitmemeli (test 2) kuralıyla nasıl uzlaşacağı sorusu açık.

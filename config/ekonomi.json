@@ -19,7 +19,7 @@
     "kontrol_et": true
   },
   "enflasyon_gunluk_oynaklik": {
-    "deger": 0.00005,
+    "deger": 5e-05,
     "birim": "oran/gün",
     "aciklama": "Enflasyonun günlük rastgele sapması.",
     "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
@@ -98,5 +98,14 @@
     "tarih": "2026-12-18",
     "guven": "yüksek",
     "kontrol_et": false
+  },
+  "eksi_hesap_faiz_tavani_kurus": {
+    "deger": 500000000,
+    "birim": "kuruş",
+    "aciklama": "Eksi hesap faizi yalnızca bu tutara kadarki borç için işler (bankanın tanıdığı limit). Üstü bankaca bloke/haciz sürecindedir ve faiz üstüne faiz bindirmez; borç yalnızca yeni giderlerle büyür.",
+    "kaynak": "PDF haciz/bloke/iflas der ama sayı vermez; limit benim tahminim",
+    "tarih": "2026-12-19",
+    "guven": "düşük",
+    "kontrol_et": true
   }
 }
