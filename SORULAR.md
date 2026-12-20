@@ -49,5 +49,5 @@ Varyant (beden/renk), tekrar alım ve sadakat, sepet büyütme, e-posta pazarlam
 - Sahte yorum: `puan_artis` 0.4 değerinin anlamı PDF'te belli değil. Şimdilik 1 adet 5 puanlık yorum ekliyorum (kontrol_et). Doğru yorumlama sorulmalı.
 - Sahte takipçi: `gorunurluk_artis` 0.1 değerini `d.pazar.sosyal` göstergesine ekliyorum (kontrol_et).
 - Faturasız satış, yanıltıcı indirim, müşteri verisi satışı henüz yok.
-- `config/yasak.json` anahtar sözcük listesi PDF örneklerinden genişletildi (kontrol_et). Özel ürün yazma komutu henüz yok; kontrol `yasakIcerikMi()` hazır, o komut eklenince bağlanacak.
+- `config/yasak.json` anahtar sözcük listesi PDF örneklerinden genişletildi (kontrol_et). Özel ürün komutu (`ozelUrun`) eklendi ve `yasakIcerikMi()` ona bağlı. Yalnız ürün adı denetleniyor; serbest açıklama alanı yok.
 - Fenomen paketinin takipçilerinin sahte çıkma olasılığı `1 - guvenilirlik` olarak çekiliyor (yorum benim).

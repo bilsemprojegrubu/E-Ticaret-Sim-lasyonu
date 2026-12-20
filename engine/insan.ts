@@ -12,7 +12,7 @@ const c = (d: Dunya, k: string): number => ay<number>(d, 'insan.' + k);
 
 /** Kullanıcıya zaman ayırma ve cevap hakkı kuralı: bu komutlar işlem süresi yemez. */
 const MUAF = new Set(['mesajOku', 'moda', 'ogrenme', 'olayAyar', 'ayarDegistir', 'saatDagilimi', 'kuralSil', 'bilinmeyen', 'kredi', 'krediOde', 'yapiSec']);
-const ISLEM: Record<string, string> = { fiyat: 'fiyat_degistir', urunEkle: 'urun_ekle', tedarikSiparis: 'stok_siparis', reklam: 'reklam_ayar', reklamYenile: 'reklam_ayar', yorumaCevap: 'yoruma_cevap', mesajCevap: 'mesaj_cevap', belgeEkle: 'belge_islem', kuralEkle: 'kural_yaz' };
+const ISLEM: Record<string, string> = { fiyat: 'fiyat_degistir', urunEkle: 'urun_ekle', ozelUrun: 'urun_ekle', tedarikSiparis: 'stok_siparis', reklam: 'reklam_ayar', reklamYenile: 'reklam_ayar', yorumaCevap: 'yoruma_cevap', mesajCevap: 'mesaj_cevap', belgeEkle: 'belge_islem', kuralEkle: 'kural_yaz' };
 
 export function insanKapasiteDakika(d: Dunya): number {
   const dg = d.insan.dagilim; const sick = d.insan.hasta >= d.gun;

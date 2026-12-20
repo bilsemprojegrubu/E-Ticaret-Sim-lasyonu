@@ -106,6 +106,7 @@ export type Komut =
   | { t: 'reklamYenile'; urun: string }
   | { t: 'seoIcerik'; acik: boolean }
   | { t: 'markaButce'; gunluk: Kurus }
+  | { t: 'ozelUrun'; ad: string; benzer: string; birimMaliyet: Kurus; fiyat: Kurus; kanallar: string[]; tedarikci: string; dropship?: boolean }
   | { t: 'fenomen'; paket: string }
   | { t: 'icerikIyilestir'; urun: string }
   | { t: 'teslimAyar'; urun: string; sozGun?: number; ucretsizKargoEsik?: Kurus; kargoFirma?: string }

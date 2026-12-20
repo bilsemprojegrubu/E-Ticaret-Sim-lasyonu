@@ -41,3 +41,7 @@ Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).
 ## Güncelleme: fenomen, yoruma cevap, yasak seçenekler
 - `fenomen`, `yorumaCevap`, `yasakSecenek` komutları çalışıyor (`engine/yasak.ts`), günlük yakalanma kontrolü `gunIlerle` içinde. `config/yasak.json` eklendi. Testler: `tests/yasak.test.ts` (55/55).
 - Hâlâ eksik: özel ürün komutu (yasak içerik denetimi buna bağlanacak), 3 yasak seçenek, varyant, tekrar alım.
+
+## Güncelleme: özel ürün
+- `ozelUrun` komutu: ad, birim maliyet, fiyat ve "benzer ürün" kartı verilir; diğer alanlar kartından kopyalanır. Ad yasak listesine takılırsa "Bu içeriği oyuna alamam." denir. Ürünler sekmesinde form var. Kayıt/yükle turu testli (58/58).
+- Sınır: özel ürün yalnız fiziksel kartlardan türetilen alanlarla çalışır; serbest satış türü/izin alanları yok.

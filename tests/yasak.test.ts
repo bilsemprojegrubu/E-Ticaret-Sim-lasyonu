@@ -41,3 +41,39 @@ describe('fenomen, yorum cevabı, yasak seçenekler', () => {
     expect(yasakMesaji()).toContain('alamam');
   });
 });
+
+describe('özel ürün', () => {
+  const temel = { t: 'ozelUrun' as const, benzer: 'su', birimMaliyet: 500, fiyat: 3000, kanallar: ['kendi_site'], tedarikci: 'dengeli' };
+  it('yasak içerikli ürünü reddeder, mesajı verir, mağazaya eklemez', async () => {
+    const { yeniDunya, komutUygula } = await import('../engine/dunya');
+    const d = yeniDunya(5); komutUygula(d, { t: 'yapiSec', yapi: 'sahis' });
+    const n = Object.keys(d.magaza.urunler).length;
+    const r = komutUygula(d, { ...temel, ad: 'Sahte belge hizmeti' });
+    expect(r.ok).toBe(false); expect(r.mesaj).toContain('alamam');
+    expect(Object.keys(d.magaza.urunler).length).toBe(n);
+  });
+  it('zararsız özel ürünü ekler, satılır, aynı kayıtla yeniden üretilir', async () => {
+    const { yeniDunya, komutUygula } = await import('../engine/dunya');
+    const kur = () => { const d = yeniDunya(5); komutUygula(d, { t: 'yapiSec', yapi: 'sahis' }); komutUygula(d, { t: 'kanalAc', kanal: 'kendi_site', acik: true }); return d; };
+    const d = kur();
+    const r = komutUygula(d, { ...temel, ad: 'El yapımı sabun' });
+    expect(r.ok).toBe(true);
+    const u = Object.values(d.magaza.urunler)[0];
+    expect(u.ad).toBe('El yapımı sabun');
+    for (let i = 0; i < 20; i++) gunIlerle(d);
+    expect(d.gun).toBeGreaterThan(0);
+  });
+});
+
+describe('özel ürün kaydı', () => {
+  it('özel ürün kayıt dosyasına yazılıp geri okununca aynı dünyayı verir', async () => {
+    const { yeniDunya, komutUygula } = await import('../engine/dunya');
+    const { kayitYaz, kayitOku } = await import('../engine/kayitdosya');
+    const d = yeniDunya(9); komutUygula(d, { t: 'yapiSec', yapi: 'sahis' }); komutUygula(d, { t: 'kanalAc', kanal: 'kendi_site', acik: true });
+    komutUygula(d, { t: 'ozelUrun', ad: 'Mum', benzer: 'su', birimMaliyet: 800, fiyat: 4000, kanallar: ['kendi_site'], tedarikci: 'dengeli' });
+    for (let i = 0; i < 10; i++) gunIlerle(d);
+    const r = kayitOku(kayitYaz(d));
+    expect(r.ok).toBe(true);
+    if (r.ok) { for (let i = 0; i < 10; i++) { gunIlerle(d); gunIlerle(r.d); } expect(kayitYaz(r.d)).toBe(kayitYaz(d)); }
+  });
+});

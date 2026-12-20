@@ -9,7 +9,7 @@ import { KAYIT_SURUMU, type Ayarlar, type Dunya, type Komut, type Rakip, type Ur
 import { ac, bankaDegis, ay, enflasyonluKurus, gider, m, mesajEkle, netKdv, rg, sinirla } from './yardim';
 import { kart, kartlar } from './talep';
 import { olayCevap } from './olaylar';
-import { fenomenAnlasma, yorumaCevap, yasakSecenek } from './yasak';
+import { fenomenAnlasma, yorumaCevap, yasakSecenek, yasakIcerikMi, yasakMesaji } from './yasak';
 import { TL, type Kurus } from './para';
 
 export interface YeniDunyaSecenek { ad?: string; sermaye?: Kurus; yama?: Record<string, unknown> }
@@ -202,6 +202,19 @@ function uygula(d: Dunya, k: Komut): KomutSonuc {
     case 'personelAl': return personelAl(d, k.tip);
     case 'personelCikar': return personelCikar(d, k.id);
     case 'mesai': return mesaiAyarla(d, k.id, k.saat);
+    case 'ozelUrun': {
+      const ad = k.ad.trim();
+      if (!ad) return hata('Ürün adı boş olamaz.');
+      if (yasakIcerikMi(ad)) return hata(yasakMesaji());
+      const taban = kartlar(d)[k.benzer];
+      if (!taban) return hata('Benzer ürün kartı bulunamadı.');
+      if (k.birimMaliyet <= 0) return hata('Birim maliyet sıfırdan büyük olmalı.');
+      const n = Object.keys(kartlar(d)).filter((x) => x.startsWith('ozel_')).length;
+      const kid = `ozel_${n + 1}`;
+      // "Benzer ürüne göre doldur": taban kartın tüm alanları kopyalanır, ad ve maliyet kullanıcınınki olur.
+      d.ayar.yama['urunler.urunler'] = { ...kartlar(d), [kid]: { ...taban, ad, maliyet_kurus: k.birimMaliyet } };
+      return uygula(d, { t: 'urunEkle', kartId: kid, fiyat: k.fiyat, kanallar: k.kanallar, tedarikci: k.tedarikci, dropship: k.dropship });
+    }
     case 'fenomen': return fenomenAnlasma(d, k.paket);
     case 'yorumaCevap': return yorumaCevap(d, k.urun, k.adet);
     case 'yasakSecenek': return yasakSecenek(d, k.id, k.urun);

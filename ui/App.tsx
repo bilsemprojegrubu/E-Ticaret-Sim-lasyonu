@@ -152,8 +152,21 @@ function Urunler({ d, kmt }: { d: Dunya; kmt: (k: Komut) => void }) {
   const [kartId, setKartId] = useState(Object.keys(kl)[0]);
   const [tedarikci, setTedarikci] = useState('dengeli');
   const [fiyat, setFiyat] = useState<Record<string, string>>({});
+  const [oAd, setOAd] = useState('');
+  const [oMaliyet, setOMaliyet] = useState('');
+  const [oFiyat, setOFiyat] = useState('');
   return (
     <>
+      <div className="kart"><h2>Kendi ürününü yaz</h2>
+        <div className="satir">
+          <input placeholder="Ürün adı" value={oAd} onChange={(e) => setOAd(e.target.value)} />
+          <input type="number" min="0" step="0.5" placeholder="Birim maliyet (TL)" value={oMaliyet} onChange={(e) => setOMaliyet(e.target.value)} />
+          <input type="number" min="0" step="0.5" placeholder="Satış fiyatı (TL)" value={oFiyat} onChange={(e) => setOFiyat(e.target.value)} />
+          <select value={kartId} onChange={(e) => setKartId(e.target.value)}>{Object.entries(kl).filter(([id]) => !id.startsWith('ozel_')).map(([id, k]) => <option key={id} value={id}>Benzeri: {k.ad}</option>)}</select>
+          <button className="ana" onClick={() => { kmt({ t: 'kanalAc', kanal: 'kendi_site', acik: true }); kmt({ t: 'ozelUrun', ad: oAd, benzer: kartId, birimMaliyet: Math.round(Number(oMaliyet) * 100), fiyat: Math.round(Number(oFiyat) * 100), kanallar: ['kendi_site'], tedarikci }); }}>Ekle</button>
+        </div>
+        <div className="soluk">Diğer özellikler (kargo, iade, mevsim) seçtiğin benzer ürüne göre dolar.</div>
+      </div>
       <div className="kart"><h2>Ürün ekle</h2>
         <div className="satir">
           <select value={kartId} onChange={(e) => setKartId(e.target.value)}>{Object.entries(kl).map(([id, k]) => <option key={id} value={id}>{k.ad}</option>)}</select>
