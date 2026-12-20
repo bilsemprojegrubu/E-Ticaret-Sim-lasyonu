@@ -68,3 +68,10 @@ Yapılan değişiklikler (hepsi `kontrol_et`):
 - Aydınlatma metni belgesi varsa ceza `kvkk_belge_ceza_carpan` (0,2) ile azalır; artık KVKK şikâyeti gibi sızıntıya da uygulanır.
 - Ceza son 365 gün net satışın `ceza_tavan_ciro_orani` (0,1) katını geçemez, tabanı `ceza_taban_kurus` (5.000 TL).
 Soru: 0,1 ve 5.000 TL sizce makul mü? Gerçek KVKK ceza aralıkları PDF'te yok.
+
+## Meslek sihirbazı (tasarım kararı + açık soru, 2026-12-20)
+Oyuncu mesleğin ya da sattığı şeyin adını yazıyor, sihirbaz bir tür (mal, hizmet, dijital, abonelik) tahmin edip onaylatıyor, sonra maliyet ve fiyatı soruyor.
+- Yapay zeka modeli kullanmadım: oyun çevrimdışı, belirlenimli ve veri toplamayan bir PWA. Dış servis ya da tarayıcı içi büyük model bu kuralları bozar. Yerine `content/meslekler.ts` içinde yaklaşık 200 anahtar sözcüklük bir sözlük var. Bilmediği mesleği tahmin etmez, oyuncuya sorar.
+- Talep, kargo, iade ve mevsim değerleri seçilen türün en yakın hazır kartından kopyalanır (mal: kılıf/kahve/elbise/elektronik, hizmet: temizlik, dijital: kurs, abonelik: yemek kutusu). Yani "yazılımcı" bir kursun talebini alır. Bunlar mesleğe özel gerçek veri değil: `kontrol_et`.
+- Soru: Her meslek için ayrı talep/marj verisi gerekirse kaynağı (TÜİK, sektör raporu) siz vermelisiniz. Uydurmak istemedim.
+- Soru: Hizmet satan biri çalışan almadan günde en fazla kart değeri kadar (temizlik: 3) iş yapabiliyor. Bu doğru mu?

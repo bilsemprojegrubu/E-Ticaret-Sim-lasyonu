@@ -209,7 +209,7 @@ function uygula(d: Dunya, k: Komut): KomutSonuc {
       if (yasakIcerikMi(ad)) return hata(yasakMesaji());
       const taban = kartlar(d)[k.benzer];
       if (!taban) return hata('Benzer ürün kartı bulunamadı.');
-      if (k.birimMaliyet <= 0) return hata('Birim maliyet sıfırdan büyük olmalı.');
+      if (k.birimMaliyet < 0 || (k.birimMaliyet === 0 && taban.tip === 'fiziksel')) return hata('Birim maliyet fiziksel üründe sıfırdan büyük olmalı, eksi olamaz.');
       const n = Object.keys(kartlar(d)).filter((x) => x.startsWith('ozel_')).length;
       const kid = `ozel_${n + 1}`;
       // "Benzer ürüne göre doldur": taban kartın tüm alanları kopyalanır, ad ve maliyet kullanıcınınki olur.

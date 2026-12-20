@@ -66,3 +66,8 @@ Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).
 ## Güncelleme: hizmet ürünü hatası
 - Hizmet ürünlerinin günlük kapasitesi (`kapasiteHizmet`) hiç ayarlanmıyordu, bu yüzden hiç sipariş almıyordu. Artık (sahip + aktif çalışan) × kişi başı günlük hizmet sayısı.
 - Ev temizliği, 365 gün: 0 sipariş → 595 sipariş. tests/hizmet.test.ts eklendi (69 test).
+
+## Güncelleme: meslek sihirbazı
+- Ürünler sekmesinde "Mesleğini ya da sattığın şeyi yaz": yazılan ada göre tür tahmini, oyuncu onaylar, maliyet ve fiyat girilir.
+- Hizmet ve dijital ürünlerde maliyet 0 olabilir, fiziksel üründe olamaz.
+- tests/meslek.test.ts eklendi (72 test).

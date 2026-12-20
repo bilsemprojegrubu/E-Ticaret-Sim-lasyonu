@@ -8,6 +8,7 @@ import { tlYaz } from '../engine/para';
 import { gelirTablosuSatirlari, mizan } from '../engine/muhasebe';
 import { a } from '../engine/ayar';
 import { SOZLUK } from '../content/sozluk';
+import { meslegiTahminEt, tabanKart, TUR_ADI, MAL_CINSI_ADI, BIRIM_ETIKETI, type Tur, type MalCinsi } from '../content/meslekler';
 import type { Dunya, Komut, GunRapor, Mesaj } from '../engine/tipler';
 
 type Seviye = 'basit' | 'uzman';
@@ -157,17 +158,25 @@ function Urunler({ d, kmt }: { d: Dunya; kmt: (k: Komut) => void }) {
   const [oAd, setOAd] = useState('');
   const [oMaliyet, setOMaliyet] = useState('');
   const [oFiyat, setOFiyat] = useState('');
+  const [tur, setTur] = useState<Tur | null>(null);
+  const [cins, setCins] = useState<MalCinsi>('diger');
   return (
     <>
-      <div className="kart"><h2>Kendi ürününü yaz</h2>
+      <div className="kart"><h2>Mesleğini ya da sattığın şeyi yaz</h2>
         <div className="satir">
-          <input placeholder="Ürün adı" value={oAd} onChange={(e) => setOAd(e.target.value)} />
-          <input type="number" min="0" step="0.5" placeholder="Birim maliyet (TL)" value={oMaliyet} onChange={(e) => setOMaliyet(e.target.value)} />
-          <input type="number" min="0" step="0.5" placeholder="Satış fiyatı (TL)" value={oFiyat} onChange={(e) => setOFiyat(e.target.value)} />
-          <select value={kartId} onChange={(e) => setKartId(e.target.value)}>{Object.entries(kl).filter(([id]) => !id.startsWith('ozel_')).map(([id, k]) => <option key={id} value={id}>Benzeri: {k.ad}</option>)}</select>
-          <button className="ana" onClick={() => { kmt({ t: 'kanalAc', kanal: 'kendi_site', acik: true }); kmt({ t: 'ozelUrun', ad: oAd, benzer: kartId, birimMaliyet: Math.round(Number(oMaliyet) * 100), fiyat: Math.round(Number(oFiyat) * 100), kanallar: ['kendi_site'], tedarikci }); }}>Ekle</button>
+          <input placeholder="Örn: yazılımcı, berber, el yapımı sabun" value={oAd} onChange={(e) => { setOAd(e.target.value); setTur(meslegiTahminEt(e.target.value)); }} />
         </div>
-        <div className="soluk">Diğer özellikler (kargo, iade, mevsim) seçtiğin benzer ürüne göre dolar.</div>
+        {oAd.trim() && <>
+          <div className="soluk">{tur ? 'Tahminim aşağıda işaretli, yanlışsa değiştir.' : 'Bunu tanıyamadım, sen seç.'}</div>
+          <div>{(Object.keys(TUR_ADI) as Tur[]).map((t) => <label key={t} style={{ display: 'block', margin: '4px 0' }}><input type="radio" name="tur" checked={tur === t} onChange={() => setTur(t)} /> {TUR_ADI[t]}</label>)}</div>
+          {tur === 'mal' && <div className="satir"><select value={cins} onChange={(e) => setCins(e.target.value as MalCinsi)}>{(Object.keys(MAL_CINSI_ADI) as MalCinsi[]).map((c) => <option key={c} value={c}>{MAL_CINSI_ADI[c]}</option>)}</select></div>}
+          {tur && <div className="satir">
+            <input type="number" min="0" step="0.5" placeholder={BIRIM_ETIKETI[tur]} value={oMaliyet} onChange={(e) => setOMaliyet(e.target.value)} />
+            <input type="number" min="0" step="0.5" placeholder="Satış fiyatı (TL)" value={oFiyat} onChange={(e) => setOFiyat(e.target.value)} />
+            <button className="ana" onClick={() => { kmt({ t: 'kanalAc', kanal: 'kendi_site', acik: true }); kmt({ t: 'ozelUrun', ad: oAd, benzer: tabanKart(tur, cins), birimMaliyet: Math.round(Number(oMaliyet || 0) * 100), fiyat: Math.round(Number(oFiyat) * 100), kanallar: ['kendi_site'], tedarikci }); }}>Ekle</button>
+          </div>}
+        </>}
+        <div className="soluk">Talep, kargo, iade ve mevsim gibi özellikler, seçtiğin türe en yakın hazır üründen gelir. Gerçek bir veri değildir.</div>
       </div>
       <div className="kart"><h2>Ürün ekle</h2>
         <div className="satir">
