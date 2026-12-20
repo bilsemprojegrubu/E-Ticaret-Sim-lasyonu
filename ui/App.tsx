@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { guncelle } from './pwa';
 import { yeniDunya, komutUygula } from '../engine/dunya';
 import { gunleriIlerle } from '../engine/gun';
 import { kartlar } from '../engine/talep';
@@ -85,6 +86,7 @@ export function App() {
           <button className="ana" onClick={() => ilerle(7)}>1 hafta</button>
           <button className="ana" onClick={() => ilerle(30)}>1 ay</button>
           <button onClick={kaydet}>Kaydet</button>
+          <button onClick={() => { void guncelle().then(setIleti); }}>Güncelle</button>
         </div>
         {ileti && <div className="ileti">{ileti}</div>}
         <nav>{SEKMELER.map(([k, ad]) => <button key={k} className={k === sekme ? 'secili' : ''} onClick={() => setSekme(k)}>{ad}{k === 'gelen' && d.gelenKutusu.some((x) => !x.okundu) ? ' •' : ''}</button>)}</nav>

@@ -52,3 +52,8 @@ Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).
 ## Güncelleme: varyant (S1, kısmi)
 - Beden/renk ayrı stok, ayrı sipariş, iade aynı varyanta geri döner. Testler: `tests/varyant.test.ts`.
 - Eksik: beden bazında farklı iade oranı (PDF sayı vermiyor), arayüzde varyant seçerek sipariş verme.
+
+## Güncelleme: PWA (kısmi)
+- `manifest.webmanifest`, simge, `sw.js` (çevrimdışı çalışma, her yayında yeni önbellek sürümü), "Güncelle" düğmesi (elle, otomatik yenileme yok).
+- Chromium'da denendi: ilk açılıştan sonra çevrimdışı yeniden yükleme çalışıyor.
+- Eksik: IndexedDB kaydı ve `persist()`, JSON dışa/içe aktarma, Web Worker. Kayıt hâlâ `localStorage`.
