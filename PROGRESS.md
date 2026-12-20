@@ -48,3 +48,7 @@ Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).
 
 ## Güncelleme: tekrar alım
 - Memnun teslimat havuz doldurur, havuz `tekrar_pencere_gun` boyunca siparişe döner (`engine/satis.ts`). Test: `tests/tekrar.test.ts` (60/60). Ekonomi dengesi bu değişiklikten sonra yeniden ölçülmedi.
+
+## Güncelleme: varyant (S1, kısmi)
+- Beden/renk ayrı stok, ayrı sipariş, iade aynı varyanta geri döner. Testler: `tests/varyant.test.ts`.
+- Eksik: beden bazında farklı iade oranı (PDF sayı vermiyor), arayüzde varyant seçerek sipariş verme.

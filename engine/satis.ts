@@ -3,7 +3,7 @@
 import { kargoKapasitesi } from './insan';
 import { exp, ln, us } from './rng';
 import { cekicilik, kart, pazarCarpani, rakipGirdisi, sinirla, type SatıcıGirdisi, type UrunKarti } from './talep';
-import { fifoTuket, stokAdet } from './stok';
+import { fifoTuket, stokAdet, varyantlar } from './stok';
 import { fis, B, AL } from './muhasebe';
 import { ac, ay, ayBolum, bankaDegis, enflasyonluKurus, gider, kdvOran, m, mesajEkle, netKdv, olayCarpan, olayToplam, rg } from './yardim';
 import { bol } from './para';
@@ -236,10 +236,10 @@ function talepUret(d: Dunya, u: Urun, rap: GunRapor): KanalPlani[] {
 
 // ---------------------------------------------------------------- sipariş oluşturma
 
-function yeniSiparis(d: Dunya, u: Urun, k: UrunKarti, c: string, lot: Lot, siparis: number, birim: number, maliyet: number, hatali: boolean): Siparis {
+function yeniSiparis(d: Dunya, u: Urun, k: UrunKarti, c: string, lot: Lot, siparis: number, birim: number, maliyet: number, hatali: boolean, varyant = 'tek'): Siparis {
   const hazir = k.tip === 'fiziksel' ? (u.dropship ? ay<number>(d, 'kargo.hazirlama_gun_dropship') : ay<number>(d, 'kargo.hazirlama_gun_varsayilan')) : 0;
   const s: Siparis = {
-    no: ++d.sayac.siparis, gun: d.gun, urun: u.id, varyant: 'tek', kanal: c, segment: lot.grup, odeme: lot.odeme, siparisAdedi: siparis, birim,
+    no: ++d.sayac.siparis, gun: d.gun, urun: u.id, varyant, kanal: c, segment: lot.grup, odeme: lot.odeme, siparisAdedi: siparis, birim,
     birimFiyat: u.fiyat, musteriKargo: 0, durum: 'hazirlaniyor', sorun: 'yok', hazirGun: d.gun + hazir, teslimGun: -1, maliyet, kdv: k.kdv, gerceklesen: false,
     cayma: false, hataliParti: hatali, sozGun: u.teslimSozuGun, teslimSuresi: 0, iadeAdet: 0, iadeGun: -1, kargoMaliyet: 0, kargoFirma: u.kargoFirma, dropship: u.dropship,
   };
@@ -321,7 +321,7 @@ export function satisAdim(d: Dunya, rap: GunRapor): void {
         let gorulen = Infinity; // kanalın gördüğü stok
         if (k.tip === 'fiziksel' && !u.dropship) gorulen = kn.senkron === 'gunluk' ? anlik[p.kanal] : stokAdet(u);
         else if (k.tip === 'hizmet') gorulen = hizmetKalan;
-        const kabul = Math.min(istenen, Math.max(0, gorulen));
+        let kabul = Math.min(istenen, Math.max(0, gorulen));
         if (kn.senkron === 'gunluk' && Number.isFinite(gorulen) && k.tip === 'fiziksel' && !u.dropship) anlik[p.kanal] -= kabul;
         // karşılanamayan
         const karsilanamayan = istenen - kabul;
@@ -330,12 +330,43 @@ export function satisAdim(d: Dunya, rap: GunRapor): void {
           else { u.kayipSatis += karsilanamayan; rap.kayipSatis += karsilanamayan; }
         }
         if (kabul <= 0) continue;
+        // varyant: her beden/renk kendi stokundan satılır; stoku biten varyantın talebi kaybolur
+        const vs = k.tip === 'fiziksel' && !u.dropship ? varyantlar(k) : [];
+        let parcalar: { v: string; n: number }[] | null = null;
+        if (vs.length) {
+          const rv = rg(d, 'varyant', `${u.id}:${p.kanal}:${lot.grup}`);
+          let tekHavuz = u.partiler.filter((x) => x.varyant === 'tek').reduce((a, x) => a + x.adet, 0);
+          let rest = kabul, payKalan = vs.reduce((a, x) => a + x.pay, 0);
+          parcalar = [];
+          vs.forEach((x, i) => {
+            const n = i === vs.length - 1 ? rest : rv.binom(rest, Math.min(1, x.pay / payKalan));
+            rest -= n; payKalan -= x.pay;
+            const kendi = u.partiler.filter((y) => y.varyant === x.anahtar).reduce((a, y) => a + y.adet, 0);
+            const al = Math.min(n, kendi + tekHavuz);
+            tekHavuz -= Math.max(0, al - kendi);
+            if (al > 0) parcalar!.push({ v: x.anahtar, n: al });
+          });
+          const yeni = parcalar.reduce((a, x) => a + x.n, 0);
+          const kayip = kabul - yeni;
+          if (kayip > 0) {
+            u.kayipSatis += kayip; rap.kayipSatis += kayip;
+            if (Number.isFinite(anlik[p.kanal]) && anlik[p.kanal] >= 0) anlik[p.kanal] += kayip;
+            kabul = yeni;
+          }
+          if (kabul <= 0) continue;
+        }
         const oran = kabul / istenen;
         let siparis = Math.max(1, Math.round(lot.siparis * oran));
         siparis = Math.min(siparis, kabul);
         // gerçek stok
         let gercek = kabul, maliyet = 0, hatali = 0;
-        if (k.tip === 'fiziksel' && !u.dropship) { const f = fifoTuket(u, kabul); gercek = f.alinan; maliyet = f.maliyet; hatali = f.hatali; }
+        const bolumler: { v: string; gercek: number; maliyet: number; hatali: number }[] = [];
+        if (k.tip === 'fiziksel' && !u.dropship) {
+          if (parcalar) {
+            gercek = 0;
+            for (const pc of parcalar) { const f = fifoTuket(u, pc.n, pc.v); if (f.alinan > 0) bolumler.push({ v: pc.v, gercek: f.alinan, maliyet: f.maliyet, hatali: f.hatali }); gercek += f.alinan; maliyet += f.maliyet; hatali += f.hatali; }
+          } else { const f = fifoTuket(u, kabul); gercek = f.alinan; maliyet = f.maliyet; hatali = f.hatali; }
+        }
         else if (k.tip === 'hizmet') { hizmetKalan -= kabul; maliyet = kabul * uretimMaliyeti(d, u, k); }
         else maliyet = kabul * uretimMaliyeti(d, u, k);
         const iptalBirim = kabul - gercek;
@@ -348,8 +379,16 @@ export function satisAdim(d: Dunya, rap: GunRapor): void {
           siparis = Math.max(0, siparis - iptalSip);
         }
         if (gercek <= 0 || siparis <= 0) continue;
-        const sp = yeniSiparis(d, u, k, p.kanal, lot, siparis, gercek, maliyet, hatali > 0);
-        if (hatali > 0) sp.hataliParti = true;
+        if (bolumler.length) {
+          for (const b of bolumler) {
+            const sv = Math.max(1, Math.min(b.gercek, Math.round(siparis * b.gercek / gercek)));
+            const sp = yeniSiparis(d, u, k, p.kanal, lot, sv, b.gercek, b.maliyet, b.hatali > 0, b.v);
+            if (b.hatali > 0) sp.hataliParti = true;
+          }
+        } else {
+          const sp = yeniSiparis(d, u, k, p.kanal, lot, siparis, gercek, maliyet, hatali > 0);
+          if (hatali > 0) sp.hataliParti = true;
+        }
         // maliyet kaydı
         if (k.tip === 'fiziksel' && !u.dropship) {
           if (maliyet > 0) fis(d, `Satılan mal maliyeti (${u.ad})`, [B('620', maliyet), AL('153', maliyet)]);
@@ -558,6 +597,7 @@ export function teslimatAdim(d: Dunya, rap: GunRapor): void {
     let iadeOran = r.aralik(k.iade_orani[0], k.iade_orani[1]);
     if (istisna) iadeOran *= m(d, 'cayma_istisna_iade_carpani');
     iadeOran *= olayCarpan(d, 'iade_carpan', d.magaza.urunler[s.urun]?.kartId);
+    if (k.varyantlar && s.varyant !== 'tek') iadeOran *= k.varyantlar.beden_iade_carpani;
     if (s.hataliParti) iadeOran = Math.max(iadeOran, ay<number>(d, 'tedarik.hatali_parti_iade_orani'));
     if (k.tip === 'hizmet' && k.hizmet) iadeOran = k.hizmet.iptal_orani;
     let iadeSiparis = r.binom(n, sinirla(iadeOran, 0, 1));

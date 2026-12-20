@@ -1,4 +1,5 @@
 // Dünya durumu oluşturma ve kullanıcı komutlarının uygulanması.
+import { varyantlar } from './stok';
 import { ithalatVer } from './lojistik';
 import { davaAc, avukatTut, savunmaVer, uzlas } from './hukuk';
 import { insanKapasiteDakika, insanKomutOn, saatDagilimiAyarla, personelAl, personelCikar, mesaiAyarla } from './insan';
@@ -233,6 +234,7 @@ export function tedarikSiparisVer(d: Dunya, k: Extract<Komut, { t: 'tedarikSipar
   const kd = kart(d, u.kartId);
   if (u.dropship) return hata('Dropshipping ürününde stok alınmaz.');
   if ((d.kesinti['tedarik:' + tid] ?? -1) >= d.gun) return hata('Bu tedarikçi şu an sipariş alamıyor.');
+  if (k.varyant && k.varyant !== 'tek' && !varyantlar(kd).some((x) => x.anahtar === k.varyant)) return hata('Bu üründe böyle bir beden/renk yok.');
   const minAdet = Math.ceil(kd.min_adet_tedarik * p.min_carpan);
   if (!Number.isInteger(k.adet) || k.adet < minAdet) return hata(`Bu tedarikçide en az ${minAdet} adet alınır.`);
   let iskonto = 0; for (const [esik, oran] of p.iskonto) if (k.adet >= esik) iskonto = oran;

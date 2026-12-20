@@ -1,6 +1,7 @@
 // Dış dünya (enflasyon, kur, trend), rakipler, tedarik varışı ve pazarlama etmenleri.
 import { exp, ln, us } from './rng';
 import { kart, sinirla } from './talep';
+import { varyantBol } from './stok';
 import { fis, B, AL } from './muhasebe';
 import { ac, ay, enflasyonluKurus, gider, kdvOran, m, mesajEkle, rg } from './yardim';
 import { rakipUret } from './dunya';
@@ -76,7 +77,8 @@ export function tedarikVaris(d: Dunya): void {
     const u = d.magaza.urunler[t.urun]; if (!u) continue;
     const kd = kart(d, u.kartId);
     const net = t.birim * t.adet; const kdv = Math.round(net * kdvOran(d, kd.kdv));
-    u.partiler.push({ adet: t.adet, maliyet: t.birim, geldiGun: d.gun, sonKullanma: kd.fire.raf_omru_gun ? d.gun + kd.fire.raf_omru_gun : null, hatali: t.hatali, varyant: t.varyant });
+    for (const b of varyantBol(kd, t.adet, t.varyant)) u.partiler.push({ adet: b.adet, maliyet: t.birim, geldiGun: d.gun, sonKullanma: kd.fire.raf_omru_gun ? d.gun + kd.fire.raf_omru_gun : null, hatali: t.hatali, varyant: b.varyant });
+    const yeniParti = u.partiler.slice(-Math.max(1, varyantBol(kd, t.adet, t.varyant).length));
     if (t.odeme === 'pesin') fis(d, `Tedarik geldi (#${t.id})`, [B('153', net), B('191', kdv), AL('190', net + kdv)]);
     else {
       fis(d, `Tedarik geldi, vadeli (#${t.id})`, [B('153', net), B('191', kdv), AL('320', net + kdv)]);
@@ -84,7 +86,7 @@ export function tedarikVaris(d: Dunya): void {
     }
     const fire = rg(d, 'fire', String(t.id)).binom(t.adet, kd.fire.kirilma + kd.fire.calinma);
     if (fire > 0) {
-      const son = u.partiler[u.partiler.length - 1]; son.adet -= fire;
+      let fk = fire; for (const pr of [...yeniParti].sort((x, y) => y.adet - x.adet)) { const al = Math.min(pr.adet, fk); pr.adet -= al; fk -= al; }
       fis(d, `Fire (#${t.id})`, [B('689', fire * t.birim), AL('153', fire * t.birim)]);
       ac(d, 'stok', `${fire} adet kırıldı veya çalındı (fire).`, fire);
     }

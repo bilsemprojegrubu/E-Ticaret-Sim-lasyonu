@@ -55,3 +55,8 @@ Varyant (beden/renk), tekrar alım ve sadakat, sepet büyütme, e-posta pazarlam
 ## Tekrar alım (B7)
 - PDF "tekrar alım sıklığı ürüne göre" der (su sık, mobilya nadir) ama ürün başına sayı vermez. Grup başına `tekrar_alim` oranı config'te var; geri dönüş süresi için tek ortak `model.tekrar_pencere_gun` = 60 (kontrol_et, benim tahminim). Ürün kartına özel süre eklenmesi gerekir.
 - Müşteri yalnızca zamanında, sorunsuz, hatasız teslimden sonra havuza girer; geç ya da hasarlı teslim havuz biriktirmez.
+
+## Varyant (S1)
+- Elbise gibi kartlarda beden × renk kombinasyonu ayrı stok tutar. Gelen genel sipariş, kartın beden ve renk paylarına göre bölünür; istenirse `tedarikSiparis` komutuna `varyant: "M/siyah"` verilir.
+- Stoku biten varyantın talebi kaybolur (satış kaybı); başka varyanta kaymaz. Bu bir tasarım kararı, PDF'te yok.
+- Beden bazında farklı iade oranı için PDF sayı vermiyor. Şimdilik `beden_iade_carpani` (=1, `kontrol_et`) tüm varyantlara aynı uygulanıyor. Gerçek değer sorulacak.

@@ -182,6 +182,7 @@ function Urunler({ d, kmt }: { d: Dunya; kmt: (k: Komut) => void }) {
             <button onClick={() => { const v = Number(fiyat[u.id]); if (v > 0) kmt({ t: 'fiyat', urun: u.id, fiyat: Math.round(v * 100) }); }}>Fiyatı değiştir</button></div>
           {u.bekleyenFiyat && <div className="soluk">Yeni fiyat {u.bekleyenFiyat.gun}. günde yansıyacak.</div>}
           <div className="soluk">Stokta: {u.partiler.reduce((s, p) => s + p.adet, 0)} adet</div>
+          {u.partiler.some((p) => p.varyant !== 'tek') && <div className="soluk">Beden/renk: {Object.entries(u.partiler.reduce<Record<string, number>>((a, p) => { a[p.varyant] = (a[p.varyant] ?? 0) + p.adet; return a; }, {})).sort().map(([v, n]) => `${v} ${n}`).join(' · ')}</div>}
         </div>
       ))}
     </>

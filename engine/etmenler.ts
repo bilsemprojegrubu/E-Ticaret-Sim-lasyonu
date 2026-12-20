@@ -108,7 +108,7 @@ export const ETMENLER: Etmen[] = [
   E('R5', 'R', 'Toptan ve kurumsal satış', 'engine/satis.ts', ['musteri'], 'musteriler', 'yok', '-'),
   E('R6', 'R', 'Çok ülkeli satış', 'engine/satis.ts', ['lojistik'], 'kanallar', 'yok', '-'),
   E('R7', 'R', 'Kupon ve iade suistimali', 'engine/olaylar.ts', ['olaylar'], 'finans', 'kismi', 'tests/olaylar.test.ts'),
-  E('S1', 'S', 'Çeşit / varyant', 'engine/satis.ts', ['urunler'], 'urunler', 'yok', '-', 'Siparişte varyant alanı var, ayrı stok ve iade henüz yok.'),
+  E('S1', 'S', 'Çeşit / varyant', 'engine/satis.ts', ['urunler'], 'urunler', 'kismi', 'tests/varyant.test.ts', 'Beden/renk ayrı stok, satış ve iade var. Beden bazında farklı iade oranı için PDF sayı vermiyor (çarpan 1, kontrol_et).'),
   E('S2', 'S', 'Çok kanallı fazla satış', 'engine/satis.ts', ['kanallar'], 'stok', 'tam', 'tests/motor.test.ts'),
   E('S3', 'S', 'Satış kutusu (buybox)', 'engine/talep.ts', ['talep'], 'rakipler', 'tam', 'tests/motor.test.ts'),
   E('S4', 'S', 'Ödeme yöntemleri', 'engine/satis.ts', ['odeme'], 'finans', 'tam', 'tests/motor.test.ts'),

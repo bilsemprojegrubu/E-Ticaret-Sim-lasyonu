@@ -2,6 +2,7 @@
 import { AL, B, fis } from './muhasebe';
 import { bankaDegis, gider, m, mesajEkle, rg, ay, enflasyonluKurus } from './yardim';
 import { kart } from './talep';
+import { varyantBol } from './stok';
 import type { Dunya, GunRapor, Sevkiyat } from './tipler';
 
 type Sonuc = { ok: boolean; mesaj: string };
@@ -78,7 +79,7 @@ export function lojistikAdim(d: Dunya, rap: GunRapor): void {
       const kalan = adet - zarar; s.durum = 'teslim';
       if (u && kalan > 0) {
         const deger = Math.round(s.kayitliDeger * kalan / s.adet) + vergi;
-        u.partiler.push({ adet: kalan, maliyet: Math.round(deger / kalan), geldiGun: d.gun, sonKullanma: k && k.fire.raf_omru_gun ? d.gun + k.fire.raf_omru_gun : null, hatali: false, varyant: 'tek' });
+        for (const b of k ? varyantBol(k, kalan, 'tek') : [{ varyant: 'tek', adet: kalan }]) u.partiler.push({ adet: b.adet, maliyet: Math.round(deger / kalan), geldiGun: d.gun, sonKullanma: k && k.fire.raf_omru_gun ? d.gun + k.fire.raf_omru_gun : null, hatali: false, varyant: b.varyant });
       }
       mesajEkle(d, 'lojistik', `Sevkiyat #${s.id} teslim edildi`, `${kalan} adet depoya girdi. Gümrük vergisi ve KDV: ${para(vergi + kdv)}.`);
     }
