@@ -48,6 +48,15 @@ export const BASKA_ETMENDE: Record<string, string> = {
 
 function kvkkBelgeVar(d: Dunya): boolean { return d.belgeler.some((b) => b.tur === 'kvkk_aydinlatma'); }
 
+/** Kişisel veri cezası: belge varsa indirim, her durumda son 365 günlük net satışa bağlı tavan. */
+function kisiselVeriCezasi(d: Dunya, id: string, x: number): number {
+  if (id !== 'kvkk_sikayeti' && id !== 'veri_sizintisi') return x;
+  const ind = kvkkBelgeVar(d) ? x * m(d, 'kvkk_belge_ceza_carpan') : x;
+  const yillik = d.gunluk.slice(-365).reduce((s, g) => s + g.netSatis, 0);
+  const tavan = Math.max(m(d, 'ceza_taban_kurus'), yillik * m(d, 'ceza_tavan_ciro_orani'));
+  return Math.round(Math.min(ind, tavan));
+}
+
 function kosulTamam(d: Dunya, t: OlayTanim): boolean {
   switch (t.kosul) {
     case undefined: return true;
@@ -159,7 +168,7 @@ export function olayUygula(d: Dunya, t: OlayTanim, e: Record<string, number>, r:
       case 'kur_degisim': d.pazar.kurSoku = { bitis, hedef: d.pazar.kur * (1 + x) }; break;
       case 'bloke_gun': d.para.bloke = { bitis: d.gun + Math.ceil(x) }; break;
       case 'limit_dusus': break; // kredi limiti sabit tutulur; SORULAR.md
-      case 'ceza_kurus': zararAl(t.id === 'kvkk_sikayeti' && kvkkBelgeVar(d) ? x * m(d, 'kvkk_belge_ceza_carpan') : x, `${t.ad}: idari para cezası`); break;
+      case 'ceza_kurus': zararAl(kisiselVeriCezasi(d, t.id, x), `${t.ad}: idari para cezası`); break;
       case 'dava_olasiligi': if (r.olasilik(x)) d.kesinti['dava_tetik'] = d.gun; break;
       case 'ucret_artis': for (const c of d.calisanlar) if (c.aktif) c.maas = Math.round(c.maas * (1 + x)); break;
       case 'yok_gun': {

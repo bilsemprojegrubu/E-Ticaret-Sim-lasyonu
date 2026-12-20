@@ -881,5 +881,23 @@
     "tarih": "2026-12-20",
     "guven": "düşük",
     "kontrol_et": true
+  },
+  "ceza_tavan_ciro_orani": {
+    "deger": 0.1,
+    "birim": "oran",
+    "aciklama": "Veri sızıntısı ve KVKK cezası, son 365 günlük net satışın bu oranını geçemez (küçük mağazayı tek olayla batırmamak için).",
+    "kaynak": "Motor sabiti (kendi tahminim, PDF sayı vermiyor)",
+    "tarih": "2026-12-20",
+    "guven": "düşük",
+    "kontrol_et": true
+  },
+  "ceza_taban_kurus": {
+    "deger": 500000,
+    "birim": "kuruş",
+    "aciklama": "Ciro çok düşükse bile ceza tavanı en az bu kadardır (5.000 TL).",
+    "kaynak": "Motor sabiti (kendi tahminim, PDF sayı vermiyor)",
+    "tarih": "2026-12-20",
+    "guven": "düşük",
+    "kontrol_et": true
   }
 }

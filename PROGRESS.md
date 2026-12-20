@@ -57,3 +57,8 @@ Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).
 - `manifest.webmanifest`, simge, `sw.js` (çevrimdışı çalışma, her yayında yeni önbellek sürümü), "Güncelle" düğmesi (elle, otomatik yenileme yok).
 - Chromium'da denendi: ilk açılıştan sonra çevrimdışı yeniden yükleme çalışıyor.
 - Eksik: IndexedDB kaydı ve `persist()`, JSON dışa/içe aktarma, Web Worker. Kayıt hâlâ `localStorage`.
+
+## Güncelleme: veri sızıntısı cezası
+- Olay yalnızca müşteri verisi tutan mağazada çıkıyor, belge indirimi var, ceza ciroya bağlı tavanla sınırlı.
+- 6. tohum (kahve, 365 gün): 689 hesabı 247k TL → 57k TL, faiz gideri 45k → 4k TL.
+- tests/ceza.test.ts eklendi (68 test).

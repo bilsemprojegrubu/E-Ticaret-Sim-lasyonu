@@ -591,6 +591,7 @@
         "grup": "K",
         "birim": "yillik",
         "siklik": 0.2,
+        "kosul": "musteri_verisi",
         "etki": {
           "guven_dusus": [
             0.2,

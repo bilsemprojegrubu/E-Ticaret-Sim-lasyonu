@@ -60,3 +60,11 @@ Varyant (beden/renk), tekrar alım ve sadakat, sepet büyütme, e-posta pazarlam
 - Elbise gibi kartlarda beden × renk kombinasyonu ayrı stok tutar. Gelen genel sipariş, kartın beden ve renk paylarına göre bölünür; istenirse `tedarikSiparis` komutuna `varyant: "M/siyah"` verilir.
 - Stoku biten varyantın talebi kaybolur (satış kaybı); başka varyanta kaymaz. Bu bir tasarım kararı, PDF'te yok.
 - Beden bazında farklı iade oranı için PDF sayı vermiyor. Şimdilik `beden_iade_carpani` (=1, `kontrol_et`) tüm varyantlara aynı uygulanıyor. Gerçek değer sorulacak.
+
+## Veri sızıntısı cezası (tahmin, 2026-12-20)
+PDF olay için yalnızca "yılda 0,2 sıklık, ceza, güven kaybı, dava" yazıyor, tutar vermiyor. Önceki 15.000-200.000 TL aralığı benim tahminimdi ve mağaza büyüklüğüne bakmıyordu (6. tohumda 50.000 TL sermayeli mağazaya 165.721 TL).
+Yapılan değişiklikler (hepsi `kontrol_et`):
+- Olay yalnızca müşteri verisi tutan mağazada çıkar (`kosul: musteri_verisi`: kendi site açık ve üründe kanal olarak seçili).
+- Aydınlatma metni belgesi varsa ceza `kvkk_belge_ceza_carpan` (0,2) ile azalır; artık KVKK şikâyeti gibi sızıntıya da uygulanır.
+- Ceza son 365 gün net satışın `ceza_tavan_ciro_orani` (0,1) katını geçemez, tabanı `ceza_taban_kurus` (5.000 TL).
+Soru: 0,1 ve 5.000 TL sizce makul mü? Gerçek KVKK ceza aralıkları PDF'te yok.
