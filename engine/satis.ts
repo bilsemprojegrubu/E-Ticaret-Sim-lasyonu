@@ -131,6 +131,7 @@ function talepUret(d: Dunya, u: Urun, rap: GunRapor): KanalPlani[] {
   const huniAdim = ayBolum(d, 'huni');
   const taban = huniAdim.gorunme_tiklama * huniAdim.sayfa_sepet * huniAdim.sepet_odeme * huniAdim.odeme_siparis;
   const nSag: Record<string, number> = {};
+  let tekrarVerildi = false;
 
   for (const c of [...u.kanallar].sort()) {
     const kc = kcfg[c]; if (!kc || kanalKapali(d, c, u)) continue;
@@ -211,6 +212,21 @@ function talepUret(d: Dunya, u: Urun, rap: GunRapor): KanalPlani[] {
       const kayip = rg(d, 'kayip', u.id + ':' + c).poisson(kayipLambda);
       u.kayipSatis += kayip; rap.kayipSatis += kayip;
       if (kayip > 0) { d.magaza.yorumlar.push({ gun: d.gun, puan: 2, agirlik: kayip * ay<number>(d, 'itibar.stok_bitis_puan_dususu'), urun: u.id, cevap: false }); }
+    }
+    // tekrar alım (B7): memnun kalan müşteriler havuzdan zamanla geri döner
+    if (!tekrarVerildi && stok && odemeler.length) {
+      tekrarVerildi = true;
+      const pencere = m(d, 'tekrar_pencere_gun');
+      for (const [gid] of grplar) {
+        const anahtar = u.id + ':' + gid;
+        const havuzT = d.magaza.musteriTekrar[anahtar] ?? 0;
+        if (havuzT <= 0) continue;
+        const n = Math.min(Math.floor(havuzT), rg(d, 'tekrar', anahtar).poisson(havuzT / pencere));
+        if (n <= 0) continue;
+        d.magaza.musteriTekrar[anahtar] = havuzT - n;
+        rap.huni.siparis += n; nSag[c] = (nSag[c] ?? 0) + n;
+        lotlar.push({ grup: gid, odeme: odemeler[0][0], siparis: n, birim: n + rg(d, 'tekrar_sepet', anahtar).poisson(n * (k.sepet_adedi_ort - 1)) });
+      }
     }
     if (lotlar.length) plan.push({ kanal: c, lotlar, istenenBirim: lotlar.reduce((s, l) => s + l.birim, 0) });
   }
@@ -529,6 +545,10 @@ export function teslimatAdim(d: Dunya, rap: GunRapor): void {
       continue;
     }
     s.durum = 'teslim'; rap.teslim += n; if (geciken) rap.gecikenTeslim += n;
+    if (!geciken && s.sorun === 'yok' && !s.hataliParti) {
+      const g = grupCfg(d)[s.segment];
+      if (g) { const ak = s.urun + ':' + s.segment; d.magaza.musteriTekrar[ak] = (d.magaza.musteriTekrar[ak] ?? 0) + n * g.tekrar_alim; }
+    }
     d.magaza.kargoNot.sevkiyat += n;
     if (s.sorun === 'gecikme') d.magaza.kargoNot.gecikme += n;
     if (s.sorun === 'hasar') d.magaza.kargoNot.hasar += n;

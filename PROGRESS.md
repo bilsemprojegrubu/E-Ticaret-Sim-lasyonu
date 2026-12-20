@@ -45,3 +45,6 @@ Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).
 ## Güncelleme: özel ürün
 - `ozelUrun` komutu: ad, birim maliyet, fiyat ve "benzer ürün" kartı verilir; diğer alanlar kartından kopyalanır. Ad yasak listesine takılırsa "Bu içeriği oyuna alamam." denir. Ürünler sekmesinde form var. Kayıt/yükle turu testli (58/58).
 - Sınır: özel ürün yalnız fiziksel kartlardan türetilen alanlarla çalışır; serbest satış türü/izin alanları yok.
+
+## Güncelleme: tekrar alım
+- Memnun teslimat havuz doldurur, havuz `tekrar_pencere_gun` boyunca siparişe döner (`engine/satis.ts`). Test: `tests/tekrar.test.ts` (60/60). Ekonomi dengesi bu değişiklikten sonra yeniden ölçülmedi.

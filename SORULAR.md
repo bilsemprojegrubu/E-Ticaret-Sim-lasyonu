@@ -51,3 +51,7 @@ Varyant (beden/renk), tekrar alım ve sadakat, sepet büyütme, e-posta pazarlam
 - Faturasız satış, yanıltıcı indirim, müşteri verisi satışı henüz yok.
 - `config/yasak.json` anahtar sözcük listesi PDF örneklerinden genişletildi (kontrol_et). Özel ürün komutu (`ozelUrun`) eklendi ve `yasakIcerikMi()` ona bağlı. Yalnız ürün adı denetleniyor; serbest açıklama alanı yok.
 - Fenomen paketinin takipçilerinin sahte çıkma olasılığı `1 - guvenilirlik` olarak çekiliyor (yorum benim).
+
+## Tekrar alım (B7)
+- PDF "tekrar alım sıklığı ürüne göre" der (su sık, mobilya nadir) ama ürün başına sayı vermez. Grup başına `tekrar_alim` oranı config'te var; geri dönüş süresi için tek ortak `model.tekrar_pencere_gun` = 60 (kontrol_et, benim tahminim). Ürün kartına özel süre eklenmesi gerekir.
+- Müşteri yalnızca zamanında, sorunsuz, hatasız teslimden sonra havuza girer; geç ya da hasarlı teslim havuz biriktirmez.

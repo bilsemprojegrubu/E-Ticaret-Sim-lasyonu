@@ -872,5 +872,14 @@
     "tarih": "2026-12-19",
     "guven": "düşük",
     "kontrol_et": true
+  },
+  "tekrar_pencere_gun": {
+    "deger": 60,
+    "birim": "gün",
+    "aciklama": "Memnun kalıp geri dönecek müşterinin geri dönüşü bu süreye yayılır (günlük dönüş = havuz / pencere).",
+    "kaynak": "PDF tekrar alım sıklığını ürüne göre ister ama sayı vermez; tek ortak pencere benim tahminim",
+    "tarih": "2026-12-20",
+    "guven": "düşük",
+    "kontrol_et": true
   }
 }

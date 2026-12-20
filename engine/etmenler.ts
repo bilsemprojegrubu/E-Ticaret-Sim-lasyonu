@@ -20,7 +20,7 @@ export const ETMENLER: Etmen[] = [
   E('B4', 'B', 'Sepet terk nedenleri', 'engine/satis.ts', ['huni'], 'musteriler', 'tam', 'tests/motor.test.ts'),
   E('B5', 'B', 'Fiyat karşılaştırma ve duyarlılık', 'engine/talep.ts', ['talep', 'urunler'], 'urunler', 'tam', 'tests/motor.test.ts'),
   E('B6', 'B', 'Yorum ve puanın karara etkisi', 'engine/talep.ts', ['itibar', 'talep'], 'musteriler', 'tam', 'tests/motor.test.ts'),
-  E('B7', 'B', 'Tekrar alım ve sadakat', 'engine/satis.ts', ['musteri'], 'musteriler', 'yok', '-', 'Tekrar alım henüz motora yazılmadı.'),
+  E('B7', 'B', 'Tekrar alım ve sadakat', 'engine/satis.ts', ['musteri'], 'musteriler', 'kismi', 'tests/tekrar.test.ts', 'Memnun müşteri havuzu çalışıyor; geri dönüş süresi tek ortak sayı, ürüne göre değil.'),
   E('B8', 'B', 'Ağızdan ağıza yayılma', 'engine/satis.ts', ['itibar'], 'musteriler', 'kismi', 'tests/motor.test.ts', 'Olumsuz yorum etkisi var; tavsiye ile kendiliğinden büyüme yok.'),
   E('B9', 'B', 'Sepet tutarı, çapraz ve ek satış', 'engine/satis.ts', ['huni'], 'musteriler', 'yok', '-'),
   E('C1', 'C', 'Fiyat stratejileri', 'engine/dunya.ts', ['urunler'], 'urunler', 'kismi', 'tests/motor.test.ts', 'Kullanıcı fiyatı kendisi girer; paket ve dinamik fiyat yok.'),
