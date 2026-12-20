@@ -62,3 +62,7 @@ Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).
 - Olay yalnızca müşteri verisi tutan mağazada çıkıyor, belge indirimi var, ceza ciroya bağlı tavanla sınırlı.
 - 6. tohum (kahve, 365 gün): 689 hesabı 247k TL → 57k TL, faiz gideri 45k → 4k TL.
 - tests/ceza.test.ts eklendi (68 test).
+
+## Güncelleme: hizmet ürünü hatası
+- Hizmet ürünlerinin günlük kapasitesi (`kapasiteHizmet`) hiç ayarlanmıyordu, bu yüzden hiç sipariş almıyordu. Artık (sahip + aktif çalışan) × kişi başı günlük hizmet sayısı.
+- Ev temizliği, 365 gün: 0 sipariş → 595 sipariş. tests/hizmet.test.ts eklendi (69 test).

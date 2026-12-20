@@ -33,6 +33,12 @@ function uretimMaliyeti(d: Dunya, u: Urun, k: UrunKarti): number {
   return Math.round(enflasyonluKurus(d, k.maliyet_kurus) * (profil ? profil.fiyat_carpan : 1));
 }
 
+/** Hizmet kapasitesi: sahip + aktif, o gün gelen çalışanlar × kişi başı günlük hizmet sayısı. */
+function hizmetKapasitesi(d: Dunya, k: UrunKarti): number {
+  const kisi = 1 + d.calisanlar.filter((c) => c.aktif && c.yokBitis < d.gun).length;
+  return kisi * (k.hizmet?.kapasite_gun_kisi ?? 0);
+}
+
 function stokVarMi(u: Urun, k: UrunKarti): boolean {
   if (k.tip === 'fiziksel') return u.dropship || stokAdet(u) > 0 || u.onSiparis;
   if (k.tip === 'hizmet') return u.kapasiteHizmet > 0;
@@ -296,6 +302,8 @@ export function satisAdim(d: Dunya, rap: GunRapor): void {
   // fiyat güncelleme gecikmesi
   for (const u of Object.values(d.magaza.urunler)) {
     if (u.bekleyenFiyat && u.bekleyenFiyat.gun <= d.gun) { u.fiyat = u.bekleyenFiyat.fiyat; u.bekleyenFiyat = null; }
+    const kk = kart(d, u.kartId);
+    u.kapasiteHizmet = kk.tip === 'hizmet' ? hizmetKapasitesi(d, kk) : 0;
   }
   for (const [c] of Object.entries(kanalCfg(d))) { void c; }
   onSiparisAdim(d, rap);
