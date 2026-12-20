@@ -582,6 +582,86 @@
           "ilk_ay_ayrilma_ek": 0.12,
           "tekrar_tahsilat_basarisizlik": 0.05
         }
+      },
+      "premium_ev": {
+        "ad": "Premium ev hizmeti (temizlik, yemek, ev yönetimi)",
+        "kategori": "hizmet",
+        "tip": "hizmet",
+        "kdv": "g20",
+        "temel_talep": 6,
+        "fiyat_pazar_kurus": 600000,
+        "maliyet_kurus": 300000,
+        "fiyat_duyarlilik": 0.6,
+        "mevsim": [
+          1,
+          1,
+          1.4,
+          1.5,
+          1.1,
+          1,
+          0.9,
+          0.9,
+          1.1,
+          1.1,
+          1,
+          1.2
+        ],
+        "hafta": [
+          1,
+          1,
+          1,
+          1,
+          1.1,
+          1.3,
+          0.8
+        ],
+        "kampanya_ilgisi": {
+          "sevgililer": 0,
+          "black_friday": 0.2,
+          "on_bir_on_bir": 0.2,
+          "ramazan": 0.9,
+          "kurban_bayrami": 0.5,
+          "ramazan_bayrami": 0.5,
+          "anneler_gunu": 0,
+          "okul_donemi": 0.2,
+          "yeni_yil": 0.5,
+          "yaz_kis_gecisi_bahar": 1,
+          "yaz_kis_gecisi_sonbahar": 0.7
+        },
+        "agirlik_kg": 0,
+        "boyut_cm": [
+          0,
+          0,
+          0
+        ],
+        "iade_orani": [
+          0.03,
+          0.08
+        ],
+        "yeniden_satilabilir": 0,
+        "fire": {
+          "kirilma": 0,
+          "calinma": 0,
+          "raf_omru_gun": null
+        },
+        "min_adet_tedarik": 0,
+        "tedarik_sure_gun": 0,
+        "kalite_beklentisi": 1.4,
+        "sepet_adedi_ort": 1,
+        "cayma_istisnasi": null,
+        "trend_yillik": 0.03,
+        "hizmet": {
+          "kapasite_gun_kisi": 1,
+          "saat_kisi_hizmet": 8,
+          "iptal_orani": 0.05,
+          "gelmeme_orani": 0.03
+        },
+        "gelir_ilgisi": {
+          "dusuk": 0.05,
+          "orta": 0.4,
+          "yuksek": 4
+        },
+        "tekrar_carpani": 1.5
       }
     },
     "birim": "",

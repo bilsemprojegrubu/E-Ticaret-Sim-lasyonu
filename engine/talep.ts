@@ -12,6 +12,8 @@ export type UrunKarti = {
   iade_orani: [number, number]; yeniden_satilabilir: number; fire: { kirilma: number; calinma: number; raf_omru_gun: number | null };
   min_adet_tedarik: number; tedarik_sure_gun: number; kalite_beklentisi: number; sepet_adedi_ort: number; cayma_istisnasi: string | null; trend_yillik: number;
   varyantlar?: { beden: Record<string, number>; renk: Record<string, number>; beden_iade_carpani: number };
+  gelir_ilgisi?: { dusuk: number; orta: number; yuksek: number };
+  tekrar_carpani?: number;
   hizmet?: { kapasite_gun_kisi: number; saat_kisi_hizmet: number; iptal_orani: number; gelmeme_orani: number };
   abonelik?: { donem_gun: number; aylik_ayrilma: [number, number]; ilk_ay_ayrilma_ek: number; tekrar_tahsilat_basarisizlik: number };
   uretim?: { gelistirme_maliyet_kurus: number; gelistirme_gun: number; platform_barindirma_aylik_kurus: number; lisans_gerekir: number };

@@ -75,3 +75,14 @@ Oyuncu mesleğin ya da sattığı şeyin adını yazıyor, sihirbaz bir tür (ma
 - Talep, kargo, iade ve mevsim değerleri seçilen türün en yakın hazır kartından kopyalanır (mal: kılıf/kahve/elbise/elektronik, hizmet: temizlik, dijital: kurs, abonelik: yemek kutusu). Yani "yazılımcı" bir kursun talebini alır. Bunlar mesleğe özel gerçek veri değil: `kontrol_et`.
 - Soru: Her meslek için ayrı talep/marj verisi gerekirse kaynağı (TÜİK, sektör raporu) siz vermelisiniz. Uydurmak istemedim.
 - Soru: Hizmet satan biri çalışan almadan günde en fazla kart değeri kadar (temizlik: 3) iş yapabiliyor. Bu doğru mu?
+
+## Premium ev hizmeti (yüksek gelirli hanelere temizlik, yemek, ev yönetimi)
+Kaynak: `reports/Premium ev hizmetleri yüksek gelirli haneler.md`. Bu başlıktaki bütün sayılar `kontrol_et: true`, güven düşük.
+- Fiyat (6.000 TL/ziyaret): NTV (27.02.2026) ve isinolsa.com (Haziran 2026) villa/dubleks ev temizliği yazıları. Resmi tarife yok.
+- Ziyaret maliyeti (3.000 TL): kaynağı yok, tahmin.
+- Kapasite (kişi başı günde 1 ev, 8 saat): gündelikçi vardiyasından çıkarım, Türkiye'ye özel veri yok.
+- Talep (`temel_talep` 6) ve `gelir_ilgisi` (düşük 0,05 / orta 0,4 / yüksek 4): tahmin. TÜİK SES 2023 oranları var ama hanelerin hizmet satın alma oranı yok.
+- `tekrar_carpani` (1,5): güven ve uzun dönem sözleşme etkisi için tahmin; tekrar/ayrılma oranı kaynağı bulunamadı.
+- Bulunamayanlar: ev yöneticisi, özel aşçı, şoför, bahçıvan ücretleri; ajans komisyonu; zengin hanelerde fiyat esnekliği; hırsızlık/kırma/gelmeme sıklığı; personel devri.
+- Açık tasarım sorusu: haneyle doğrudan çalışan işçi (SGK ek m.9) ile şirket/platform modeli iki ayrı maliyet rejimi mi olsun?
+- Denge: reklamsız bir yıllık denemede premium kart yalnızca yaklaşık 10 ziyaret aldı ve sabit giderleri (770: 56 bin TL) karşılamadı. Ayarlanmadı; hangi oyun stratejisinin kâr getirmesi gerektiğine karar verilmeli.

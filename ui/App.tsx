@@ -173,7 +173,7 @@ function Urunler({ d, kmt }: { d: Dunya; kmt: (k: Komut) => void }) {
           {tur && <div className="satir">
             <input type="number" min="0" step="0.5" placeholder={BIRIM_ETIKETI[tur]} value={oMaliyet} onChange={(e) => setOMaliyet(e.target.value)} />
             <input type="number" min="0" step="0.5" placeholder="Satış fiyatı (TL)" value={oFiyat} onChange={(e) => setOFiyat(e.target.value)} />
-            <button className="ana" onClick={() => { kmt({ t: 'kanalAc', kanal: 'kendi_site', acik: true }); kmt({ t: 'ozelUrun', ad: oAd, benzer: tabanKart(tur, cins), birimMaliyet: Math.round(Number(oMaliyet || 0) * 100), fiyat: Math.round(Number(oFiyat) * 100), kanallar: ['kendi_site'], tedarikci }); }}>Ekle</button>
+            <button className="ana" onClick={() => { kmt({ t: 'kanalAc', kanal: 'kendi_site', acik: true }); kmt({ t: 'ozelUrun', ad: oAd, benzer: tabanKart(tur, cins, oAd), birimMaliyet: Math.round(Number(oMaliyet || 0) * 100), fiyat: Math.round(Number(oFiyat) * 100), kanallar: ['kendi_site'], tedarikci }); }}>Ekle</button>
           </div>}
         </>}
         <div className="soluk">Talep, kargo, iade ve mevsim gibi özellikler, seçtiğin türe en yakın hazır üründen gelir. Gerçek bir veri değildir.</div>

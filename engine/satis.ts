@@ -25,6 +25,15 @@ const sirali = <T>(o: Record<string, T>): [string, T][] => Object.entries(o).sor
 const fizikselMi = (k: UrunKarti): boolean => k.tip === 'fiziksel';
 const kargoluMu = (k: UrunKarti): boolean => k.tip === 'fiziksel';
 
+/** Kartın gelir ilgisi tanımlıysa talep, gelir dağılımına göre ağırlıklanır; tanımsızsa 1 (davranış değişmez). */
+function gelirIlgisiCarpani(d: Dunya, k: UrunKarti): number {
+  if (!k.gelir_ilgisi) return 1;
+  const dag = ay<Record<string, number>>(d, 'musteri.gelir_dagilimi');
+  let t = 0;
+  for (const [kod, pay] of Object.entries(dag)) t += pay * (k.gelir_ilgisi[kod as 'dusuk' | 'orta' | 'yuksek'] ?? 1);
+  return t;
+}
+
 export function fiyatReferansi(d: Dunya, k: UrunKarti): number { return enflasyonluKurus(d, k.fiyat_pazar_kurus); }
 
 /** Dropship ve hizmet/dijital için birim maliyet (kuruş). */
@@ -141,7 +150,7 @@ function talepUret(d: Dunya, u: Urun, rap: GunRapor): KanalPlani[] {
 
   for (const c of [...u.kanallar].sort()) {
     const kc = kcfg[c]; if (!kc || kanalKapali(d, c, u)) continue;
-    const talepKanal = k.temel_talep * pz.carpim * kc.trafik_payi;
+    const talepKanal = k.temel_talep * gelirIlgisiCarpani(d, k) * pz.carpim * kc.trafik_payi;
     const havuz = talepKanal / taban; // gösterim havuzu
     // oyuncunun görünürlüğü
     const platform = d.pazar.platformCarpan[c] ?? 1;
@@ -594,7 +603,7 @@ export function teslimatAdim(d: Dunya, rap: GunRapor): void {
     s.durum = 'teslim'; rap.teslim += n; if (geciken) rap.gecikenTeslim += n;
     if (!geciken && s.sorun === 'yok' && !s.hataliParti) {
       const g = grupCfg(d)[s.segment];
-      if (g) { const ak = s.urun + ':' + s.segment; d.magaza.musteriTekrar[ak] = (d.magaza.musteriTekrar[ak] ?? 0) + n * g.tekrar_alim; }
+      if (g) { const ak = s.urun + ':' + s.segment; d.magaza.musteriTekrar[ak] = (d.magaza.musteriTekrar[ak] ?? 0) + n * g.tekrar_alim * (k.tekrar_carpani ?? 1); }
     }
     d.magaza.kargoNot.sevkiyat += n;
     if (s.sorun === 'gecikme') d.magaza.kargoNot.gecikme += n;

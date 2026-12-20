@@ -71,3 +71,5 @@ Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).
 - Ürünler sekmesinde "Mesleğini ya da sattığın şeyi yaz": yazılan ada göre tür tahmini, oyuncu onaylar, maliyet ve fiyat girilir.
 - Hizmet ve dijital ürünlerde maliyet 0 olabilir, fiziksel üründe olamaz.
 - tests/meslek.test.ts eklendi (72 test).
+
+- [x] Premium ev hizmeti: kart `premium_ev`, `gelir_ilgisi` (gelir dağılımı artık talepte kullanılıyor, alanı olmayan kartlar etkilenmez), `tekrar_carpani`, meslek sihirbazı anahtar sözcükleri, test. Denge ayarlanmadı (SORULAR.md).
