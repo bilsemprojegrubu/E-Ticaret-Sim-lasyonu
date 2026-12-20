@@ -44,3 +44,10 @@ Varyant (beden/renk), tekrar alım ve sadakat, sepet büyütme, e-posta pazarlam
 - Sorun: batık mağazada eksi hesap faizi (yıllık %75) bileşik işleyip borcu 10.000 günde yüz trilyonlarca TL'ye çıkarıyordu.
 - Çözüm: faiz yalnızca `ekonomi.eksi_hesap_faiz_tavani_kurus` (50 milyon TL, **benim tahminim**, `kontrol_et`) kadar borca işler; üstü faizsizdir.
 - Açık: PDF "haciz, bloke, konkordato, iflas ve tasfiye" der ama kural/sayı vermez. Gerçek iflas/tasfiye akışı (etmen P4) yapılmadı, "kısmi" işaretli. Oyun kendiliğinden bitmemeli (test 2) kuralıyla nasıl uzlaşacağı sorusu açık.
+
+## Etik olmayan seçenekler ve yasak içerik (engine/yasak.ts)
+- Sahte yorum: `puan_artis` 0.4 değerinin anlamı PDF'te belli değil. Şimdilik 1 adet 5 puanlık yorum ekliyorum (kontrol_et). Doğru yorumlama sorulmalı.
+- Sahte takipçi: `gorunurluk_artis` 0.1 değerini `d.pazar.sosyal` göstergesine ekliyorum (kontrol_et).
+- Faturasız satış, yanıltıcı indirim, müşteri verisi satışı henüz yok.
+- `config/yasak.json` anahtar sözcük listesi PDF örneklerinden genişletildi (kontrol_et). Özel ürün yazma komutu henüz yok; kontrol `yasakIcerikMi()` hazır, o komut eklenince bağlanacak.
+- Fenomen paketinin takipçilerinin sahte çıkma olasılığı `1 - guvenilirlik` olarak çekiliyor (yorum benim).

@@ -1,0 +1,15 @@
+{
+  "_aciklama": "Özel ürün adında/açıklamasında kabul edilmeyen içerik anahtar sözcükleri (PDF: silah, uyuşturucu, çocuk istismarı, terör, sahte belge gibi). Eşleşirse ürün oyuna alınmaz.",
+  "mesaj": {
+    "deger": "Bu içeriği oyuna alamam.",
+    "birim": "", "aciklama": "Reddedilen özel ürün için gösterilen mesaj.",
+    "kaynak": "PDF: Özel ürün yazılırken ... uygulama 'bu içeriği oyuna alamam' desin",
+    "tarih": "2026-12-20", "guven": "yüksek", "kontrol_et": false
+  },
+  "anahtar_sozcukler": {
+    "deger": ["silah", "tabanca", "tüfek", "bomba", "patlayıcı", "uyuşturucu", "esrar", "kokain", "eroin", "çocuk istismarı", "terör", "sahte belge", "sahte pasaport", "sahte kimlik", "sahte diploma"],
+    "birim": "", "aciklama": "Küçük harfe çevrilmiş metinde aranır (alt dize).",
+    "kaynak": "PDF örnek listesi; sözcük genişletmesi benim (kontrol edilmeli)",
+    "tarih": "2026-12-20", "guven": "orta", "kontrol_et": true
+  }
+}

@@ -29,7 +29,7 @@ export const ETMENLER: Etmen[] = [
   E('C4', 'C', 'Algılanan değer ve marka', 'engine/talep.ts', ['talep'], 'urunler', 'tam', 'tests/motor.test.ts'),
   E('D1', 'D', 'Arama reklamı ve SEO', 'engine/dis.ts', ['pazarlama'], 'pazarlama', 'tam', 'tests/motor.test.ts'),
   E('D2', 'D', 'Sosyal medya', 'engine/dis.ts', ['pazarlama', 'kanallar'], 'pazarlama', 'kismi', 'tests/motor.test.ts', 'Ücretli reklam var; içerik takvimi yok.'),
-  E('D3', 'D', 'Fenomen iş birliği', 'engine/dis.ts', ['pazarlama'], 'pazarlama', 'kismi', 'tests/motor.test.ts', 'Komut henüz çalışmıyor; etkisi yapılandırmada.'),
+  E('D3', 'D', 'Fenomen iş birliği', 'engine/dis.ts', ['pazarlama'], 'pazarlama', 'kismi', 'tests/yasak.test.ts', 'Komut çalışıyor (engine/yasak.ts); sahte takipçi oranı ve ulaşım etkisi dengelenmedi.'),
   E('D4', 'D', 'E-posta ve mesaj pazarlaması', 'engine/dis.ts', ['pazarlama'], 'pazarlama', 'yok', '-'),
   E('D5', 'D', 'Pazaryeri içi reklam ve sıralama', 'engine/satis.ts', ['kanallar'], 'kanallar', 'tam', 'tests/motor.test.ts'),
   E('D6', 'D', 'Marka bilinirliği', 'engine/dis.ts', ['pazarlama'], 'pazarlama', 'tam', 'tests/motor.test.ts'),
@@ -120,7 +120,7 @@ export const ETMENLER: Etmen[] = [
   E('S10', 'S', 'Kur şoku, nominal ve gerçek kâr', 'engine/dis.ts', ['ekonomi'], 'rapor', 'kismi', 'tests/motor.test.ts', 'Gerçek kâr gösterimi arayüzde.'),
   E('S11', 'S', 'Muhasebe (çift kayıt, amortisman)', 'engine/muhasebe.ts', ['muhasebe'], 'rapor', 'kismi', 'tests/motor.test.ts', 'Amortisman ayrıntısı sınırlı.'),
   E('S12', 'S', 'Resmî kayıt adımları', 'engine/dunya.ts', ['onayarlar'], 'kurulum', 'kismi', 'tests/motor.test.ts'),
-  E('S13', 'S', 'Etik olmayan seçenekler', 'engine/olaylar.ts', ['olaylar'], 'modul', 'yok', '-', 'yasakSecenek komutu henüz çalışmıyor.'),
+  E('S13', 'S', 'Etik olmayan seçenekler', 'engine/yasak.ts', ['olaylar'], 'modul', 'kismi', 'tests/yasak.test.ts', 'Yalnız sahte yorum ve sahte takipçi çalışıyor; faturasız satış, yanıltıcı indirim, veri satışı yok.'),
 ];
 
 export const EKRANLAR = ['baslangic', 'kurulum', 'panel', 'urunler', 'stok', 'pazarlama', 'kanallar', 'siparis', 'musteriler', 'rakipler', 'personel', 'finans', 'haberler', 'rapor', 'ayarlar', 'gelen', 'hukuk', 'sevkiyat', 'belge', 'takvim', 'olayayar', 'modul', 'eger', 'sozluk', 'ders', 'neden'];

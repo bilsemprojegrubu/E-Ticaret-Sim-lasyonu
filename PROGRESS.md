@@ -37,3 +37,7 @@ Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).
 - Uzun oyunların kaydı 7 MB'a çıkıp `localStorage` kotasını aşıyordu. Günlük raporun eski günlerdeki talep dökümü artık kayda yazılmıyor (son 30 gün kalıyor); kayıt ~2 MB. Kaydet düğmesi kota hatasında çökmeden mesaj veriyor.
 - Gelir tablosu etiketi düzeltildi: yalnızca içinde bulunulan yılı gösterir, önceki yıllar 570 hesabındadır.
 - `docs/kanit/`: 1 milyar nominal TL denemesi (enflasyondan arındırılmış ≈ 1 milyon TL).
+
+## Güncelleme: fenomen, yoruma cevap, yasak seçenekler
+- `fenomen`, `yorumaCevap`, `yasakSecenek` komutları çalışıyor (`engine/yasak.ts`), günlük yakalanma kontrolü `gunIlerle` içinde. `config/yasak.json` eklendi. Testler: `tests/yasak.test.ts` (55/55).
+- Hâlâ eksik: özel ürün komutu (yasak içerik denetimi buna bağlanacak), 3 yasak seçenek, varyant, tekrar alım.

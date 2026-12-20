@@ -9,6 +9,7 @@ import { KAYIT_SURUMU, type Ayarlar, type Dunya, type Komut, type Rakip, type Ur
 import { ac, bankaDegis, ay, enflasyonluKurus, gider, m, mesajEkle, netKdv, rg, sinirla } from './yardim';
 import { kart, kartlar } from './talep';
 import { olayCevap } from './olaylar';
+import { fenomenAnlasma, yorumaCevap, yasakSecenek } from './yasak';
 import { TL, type Kurus } from './para';
 
 export interface YeniDunyaSecenek { ad?: string; sermaye?: Kurus; yama?: Record<string, unknown> }
@@ -201,10 +202,13 @@ function uygula(d: Dunya, k: Komut): KomutSonuc {
     case 'personelAl': return personelAl(d, k.tip);
     case 'personelCikar': return personelCikar(d, k.id);
     case 'mesai': return mesaiAyarla(d, k.id, k.saat);
+    case 'fenomen': return fenomenAnlasma(d, k.paket);
+    case 'yorumaCevap': return yorumaCevap(d, k.urun, k.adet);
+    case 'yasakSecenek': return yasakSecenek(d, k.id, k.urun);
     case 'kredi': return krediAl(d, k.tip, k.tutar);
     case 'krediOde': return krediOde(d, k.id, k.tutar);
     case 'bilinmeyen': mesajEkle(d, 'sistem', 'Anlaşılamayan komut', k.metin); return hata('Komut anlaşılamadı.');
-    default: return hata(`Bu komut bu sürümde henüz çalışmıyor: ${k.t}`);
+    default: return hata('Bu komut bu sürümde henüz çalışmıyor.');
   }
   void y; void tarihD; void tarihYaz; void ac; void bankaDegis; void netKdv; void TL;
 }
