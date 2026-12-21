@@ -10,6 +10,7 @@ import { a } from '../engine/ayar';
 import { SOZLUK } from '../content/sozluk';
 import { meslegiTahminEt, tabanKart, TUR_ADI, MAL_CINSI_ADI, BIRIM_ETIKETI, type Tur, type MalCinsi } from '../content/meslekler';
 import type { Dunya, Komut, GunRapor, Mesaj } from '../engine/tipler';
+import { Kanallar, Siparisler, Musteriler, Rakipler, Personel, Hukuk, Sevkiyat, Takvim, Rapor, Sozluk, Kredi } from './ekranlar';
 
 type Seviye = 'basit' | 'uzman';
 const SEV_ANAHTAR = 'eticaret-sim-seviye';
@@ -17,8 +18,8 @@ interface Atlama { rapor: GunRapor[]; mesaj: Mesaj[]; bankaOnce: number }
 
 const UYARI = a<string>('onayarlar.uyari_metni');
 const ANAHTAR = 'eticaret-sim-kayit';
-type Sekme = 'panel' | 'urunler' | 'stok' | 'pazarlama' | 'gelen' | 'atlama' | 'finans' | 'ayar';
-const SEKMELER: [Sekme, string][] = [['panel', 'Ana panel'], ['urunler', 'Ürünler'], ['stok', 'Stok'], ['pazarlama', 'Pazarlama'], ['gelen', 'Gelen kutusu'], ['atlama', 'Atlama özeti'], ['finans', 'Finans'], ['ayar', 'Ayarlar']];
+type Sekme = 'panel' | 'urunler' | 'stok' | 'pazarlama' | 'kanallar' | 'siparis' | 'musteri' | 'rakip' | 'personel' | 'hukuk' | 'sevkiyat' | 'takvim' | 'gelen' | 'atlama' | 'rapor' | 'finans' | 'sozluk' | 'ayar';
+const SEKMELER: [Sekme, string][] = [['panel', 'Ana panel'], ['urunler', 'Ürünler'], ['stok', 'Stok'], ['pazarlama', 'Pazarlama'], ['kanallar', 'Kanallar'], ['siparis', 'Siparişler'], ['musteri', 'Müşteriler'], ['rakip', 'Rakipler'], ['personel', 'Personel'], ['hukuk', 'Hukuk'], ['sevkiyat', 'Sevkiyat'], ['takvim', 'Takvim ve enerji'], ['gelen', 'Gelen kutusu'], ['atlama', 'Atlama özeti'], ['rapor', 'Rapor'], ['finans', 'Finans'], ['sozluk', 'Sözlük'], ['ayar', 'Ayarlar']];
 const TL = (k: number) => tlYaz(k);
 
 export function App() {
@@ -30,6 +31,8 @@ export function App() {
   const [seviye, setSeviyeDurum] = useState<Seviye>(() => (localStorage.getItem(SEV_ANAHTAR) === 'uzman' ? 'uzman' : 'basit'));
   const setSeviye = (x: Seviye) => { localStorage.setItem(SEV_ANAHTAR, x); setSeviyeDurum(x); };
   const [atlama, setAtlama] = useState<Atlama | null>(null);
+  const [mod, setMod] = useState<'serbest' | 'ogrenme' | 'ders'>('serbest');
+  const [olay, setOlay] = useState<'gercekci' | 'olaysiz'>('gercekci');
   const d = dRef.current;
   const tazele = () => yenile((x) => x + 1);
 
@@ -55,6 +58,8 @@ export function App() {
   const basla = () => {
     const nd = yeniDunya(Number(tohum) || 42);
     komutUygula(nd, { t: 'yapiSec', yapi: 'sahis' });
+    komutUygula(nd, { t: 'moda', mod });
+    komutUygula(nd, { t: 'olayAyar', onayar: olay });
     dRef.current = nd; tazele();
   };
 
@@ -66,6 +71,8 @@ export function App() {
         <p className="soluk">Sanal TL ile kendi mağazanı kur, gün gün yönet. Oyun sana karışmaz: ipucu, uyarı ve puan yok. Kaybetmek ücretsiz. Hesap ve veri toplama yok.</p>
         <div className="satir">
           <label>Tohum (aynı sayı = aynı dünya): <input value={tohum} onChange={(e) => setTohum(e.target.value)} size={8} /></label>
+          <label>Mod: <select value={mod} onChange={(e) => setMod(e.target.value as typeof mod)}><option value="serbest">Serbest</option><option value="ogrenme">Öğrenme</option><option value="ders">Ders</option></select></label>
+          <label>Olaylar: <select value={olay} onChange={(e) => setOlay(e.target.value as typeof olay)}><option value="gercekci">Gerçekçi</option><option value="olaysiz">Olaysız</option></select></label>
           <button className="ana" onClick={basla}>Mağaza kur</button>
           <button onClick={yukle}>Kaydı yükle</button>
         </div>
@@ -95,10 +102,20 @@ export function App() {
         {sekme === 'urunler' && <Urunler d={d} kmt={kmt} />}
         {sekme === 'stok' && <Stok d={d} kmt={kmt} />}
         {sekme === 'pazarlama' && <Pazarlama d={d} kmt={kmt} />}
+        {sekme === 'kanallar' && <Kanallar d={d} kmt={kmt} />}
+        {sekme === 'siparis' && <Siparisler d={d} kmt={kmt} />}
+        {sekme === 'musteri' && <Musteriler d={d} kmt={kmt} />}
+        {sekme === 'rakip' && <Rakipler d={d} />}
+        {sekme === 'personel' && <Personel d={d} kmt={kmt} />}
+        {sekme === 'hukuk' && <Hukuk d={d} kmt={kmt} />}
+        {sekme === 'sevkiyat' && <Sevkiyat d={d} kmt={kmt} />}
+        {sekme === 'takvim' && <Takvim d={d} kmt={kmt} />}
+        {sekme === 'rapor' && <Rapor d={d} />}
+        {sekme === 'sozluk' && <Sozluk sev={seviye} />}
         {sekme === 'gelen' && <Gelen d={d} kmt={kmt} />}
         {sekme === 'atlama' && <AtlamaOzeti d={d} at={atlama} />}
         {sekme === 'finans' && <Finans d={d} kmt={kmt} />}
-        {sekme === 'ayar' && <Ayar d={d} kmt={kmt} sifirla={() => { dRef.current = null; tazele(); }} />}
+        {sekme === 'ayar' && <Ayar d={d} kmt={kmt} yukleMetin={(m) => { const r = kayitOku(m); if (!r.ok) { setIleti(r.hata); return; } dRef.current = r.d; setIleti('Dosyadan yüklendi.'); tazele(); }} sifirla={() => { dRef.current = null; tazele(); }} />}
       </main>
       <div className="uyari">{UYARI}</div>
     </>
@@ -263,6 +280,7 @@ function Finans({ d, kmt }: { d: Dunya; kmt: (k: Komut) => void }) {
         </tbody></table>
         <div className="soluk">Gelirler artı, giderler eksi gösterilir. Satılan malın maliyeti ve reklam giderleri de dahildir. Banka bakiyesi kâr değildir: stok ve borçlar ayrıca hesaplanır.</div>
       </div>
+      <Kredi d={d} kmt={kmt} />
       <div className="kart"><h2>Belge arşivi</h2>
         <table><tbody>{d.belgeler.map((b) => <tr key={b.id}><td>Gün {b.gun}</td><td>{b.ad}</td></tr>)}</tbody></table>
         {!d.belgeler.some((b) => b.tur === 'kvkk_aydinlatma') && (
@@ -277,15 +295,36 @@ function Finans({ d, kmt }: { d: Dunya; kmt: (k: Komut) => void }) {
   );
 }
 
-function Ayar({ d, kmt, sifirla }: { d: Dunya; kmt: (k: Komut) => void; sifirla: () => void }) {
+function Ayar({ d, kmt, sifirla, yukleMetin }: { d: Dunya; kmt: (k: Komut) => void; sifirla: () => void; yukleMetin: (m: string) => void }) {
+  const [tema, setTema] = useState(() => localStorage.getItem('eticaret-sim-tema') ?? 'sistem');
+  const temaSec = (t: string) => { localStorage.setItem('eticaret-sim-tema', t); setTema(t); if (t === 'sistem') document.documentElement.removeAttribute('data-tema'); else document.documentElement.setAttribute('data-tema', t); };
+  const disaAktar = () => {
+    const blob = new Blob([kayitYaz(d)], { type: 'application/json' });
+    const u = URL.createObjectURL(blob); const el = document.createElement('a');
+    el.href = u; el.download = `eticaret-sim-gun${d.gun}.json`; el.click(); URL.revokeObjectURL(u);
+  };
   return (
-    <div className="kart"><h2>Olay ayarı</h2>
-      <div className="satir">
-        {(['gercekci', 'olaysiz'] as const).map((o) => <button key={o} className={d.ayar.olayOnayar === o ? 'secili' : ''} onClick={() => kmt({ t: 'olayAyar', onayar: o })}>{o === 'gercekci' ? 'Gerçekçi' : 'Olaysız'}</button>)}
+    <>
+      <div className="kart"><h2>Olay ayarı</h2>
+        <div className="satir">
+          {(['gercekci', 'olaysiz'] as const).map((o) => <button key={o} className={d.ayar.olayOnayar === o ? 'secili' : ''} onClick={() => kmt({ t: 'olayAyar', onayar: o })}>{o === 'gercekci' ? 'Gerçekçi' : 'Olaysız'}</button>)}
+        </div>
+        <div className="soluk">Tohum: {d.tohum}. Aynı tohum ve aynı kararlar aynı sonucu verir.</div>
       </div>
-      <div className="soluk">Tohum: {d.tohum}. Aynı tohum ve aynı kararlar aynı sonucu verir.</div>
-      <div className="satir"><button onClick={sifirla}>Yeni oyun (kaydedilmemiş ilerleme gider)</button></div>
-    </div>
+      <div className="kart"><h2>Mod</h2>
+        <div className="satir">{(['serbest', 'ogrenme', 'ders'] as const).map((m) => <button key={m} className={d.ayar.mod === m ? 'secili' : ''} onClick={() => kmt({ t: 'moda', mod: m })}>{m === 'serbest' ? 'Serbest' : m === 'ogrenme' ? 'Öğrenme' : 'Ders'}</button>)}</div>
+        <div className="soluk">Öğrenme modunda sözlük ve açıklama panelleri açılır. Varsayılan Serbest: oyun sana karışmaz.</div>
+      </div>
+      <div className="kart"><h2>Tema</h2>
+        <div className="satir">{['sistem', 'acik', 'koyu'].map((t) => <button key={t} className={tema === t ? 'secili' : ''} onClick={() => temaSec(t)}>{t === 'sistem' ? 'Sistem' : t === 'acik' ? 'Açık' : 'Koyu'}</button>)}</div>
+      </div>
+      <div className="kart"><h2>Kayıt dosyası</h2>
+        <div className="satir"><button onClick={disaAktar}>Kaydı dosyaya aktar (JSON)</button>
+          <label>İçe aktar: <input type="file" accept="application/json,.json" onChange={(e) => { const f = e.target.files?.[0]; if (!f) return; if (f.size > 20_000_000) { alert('Dosya çok büyük.'); return; } void f.text().then(yukleMetin); }} /></label></div>
+        <div className="soluk">Dosya içe aktarılırken doğrulanır. Bozuk ya da sana ait olmayan dosya oyunu bozmaz, reddedilir.</div>
+      </div>
+      <div className="kart"><div className="satir"><button onClick={sifirla}>Yeni oyun (kaydedilmemiş ilerleme gider)</button></div></div>
+    </>
   );
 }
 

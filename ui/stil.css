@@ -26,3 +26,8 @@ td,th{padding:6px;border-bottom:1px solid var(--cizgi);text-align:left}
 .soru{margin-left:6px;width:22px;height:22px;padding:0;border-radius:50%;font-size:13px;line-height:1;min-height:0}
 .aciklama{margin-top:6px}
 header button{min-height:0;padding:2px 8px;font-size:13px}
+
+:root[data-tema=koyu]{--bg:#10161b;--kart:#1a232b;--yazi:#e8eef3;--soluk:#97a7b5;--vurgu:#2dd4bf;--cizgi:#2b3742;--kotu:#f97066;--iyi:#47cd89}
+:root[data-tema=acik]{--bg:#f5f7f8;--kart:#fff;--yazi:#16202a;--soluk:#5b6b79;--vurgu:#0f766e;--cizgi:#dde3e8;--kotu:#b42318;--iyi:#067647}
+nav button.secili,button.secili{background:var(--vurgu);color:#fff;border-color:var(--vurgu)}
+@media (max-width:700px){nav{overflow-x:auto;flex-wrap:nowrap}nav button{flex:0 0 auto}}

@@ -73,3 +73,9 @@ Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).
 - tests/meslek.test.ts eklendi (72 test).
 
 - [x] Premium ev hizmeti: kart `premium_ev`, `gelir_ilgisi` (gelir dağılımı artık talepte kullanılıyor, alanı olmayan kartlar etkilenmez), `tekrar_carpani`, meslek sihirbazı anahtar sözcükleri, test. Denge ayarlanmadı (SORULAR.md).
+
+## Ekranlar (genişletme)
+- Yeni sekmeler: Kanallar, Siparişler, Müşteriler, Rakipler, Personel, Hukuk, Sevkiyat, Takvim ve enerji, Rapor, Sözlük; Finans'ta kredi.
+- Ayarlar: mod, tema (sistem/açık/koyu), kayıt dosyası dışa/içe aktarma (doğrulamalı), olay ayarı. Başlangıç ekranında mod ve olay seçimi.
+- Tarayıcı taraması: 5 tohum × 15 sekme, 279 tıklama, hata ve NaN yok (Chromium, 390 px).
+- Eksik: IndexedDB + persist, Web Worker, Eğer yapsaydım, Ders paneli, olay/sürgü ayarı ekranı, modül seçici, tedarikçi karşılaştırma ekranı, belge arşivinde eksik belge göstergesi.

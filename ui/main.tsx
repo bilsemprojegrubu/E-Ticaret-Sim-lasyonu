@@ -7,3 +7,6 @@ import { kaydol } from './pwa';
 kaydol();
 
 createRoot(document.getElementById('kok')!).render(<StrictMode><App /></StrictMode>);
+
+const _t = localStorage.getItem('eticaret-sim-tema');
+if (_t === 'acik' || _t === 'koyu') document.documentElement.setAttribute('data-tema', _t);
