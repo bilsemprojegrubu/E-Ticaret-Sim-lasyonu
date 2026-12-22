@@ -79,3 +79,8 @@ Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).
 - Ayarlar: mod, tema (sistem/açık/koyu), kayıt dosyası dışa/içe aktarma (doğrulamalı), olay ayarı. Başlangıç ekranında mod ve olay seçimi.
 - Tarayıcı taraması: 5 tohum × 15 sekme, 279 tıklama, hata ve NaN yok (Chromium, 390 px).
 - Eksik: IndexedDB + persist, Web Worker, Eğer yapsaydım, Ders paneli, olay/sürgü ayarı ekranı, modül seçici, tedarikçi karşılaştırma ekranı, belge arşivinde eksik belge göstergesi.
+
+## IndexedDB kaydı (bu tur)
+- `ui/depo.ts`: kayıt IndexedDB'de (`eticaret-sim` / `kayit`), her kayıtta `navigator.storage.persist()` istenir. IndexedDB yoksa `localStorage`'a düşer; eski `localStorage` kaydı yüklemede okunur.
+- Tarayıcıda doğrulandı: Kaydet → IndexedDB'de 2.827 bayt, `localStorage` boş, sayfa yenilenince "Kaydı yükle" çalıştı, konsol hatası yok.
+- Henüz yok: kayıt sürümü için ayrı bir tarayıcı testi (yalnızca Node'da `kayitdosya` testleri var), Web Worker.

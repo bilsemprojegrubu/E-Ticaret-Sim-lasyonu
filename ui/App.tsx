@@ -1,3 +1,4 @@
+import { depoYaz, depoOku } from './depo';
 import { useRef, useState } from 'react';
 import { guncelle } from './pwa';
 import { yeniDunya, komutUygula } from '../engine/dunya';
@@ -17,7 +18,6 @@ const SEV_ANAHTAR = 'eticaret-sim-seviye';
 interface Atlama { rapor: GunRapor[]; mesaj: Mesaj[]; bankaOnce: number }
 
 const UYARI = a<string>('onayarlar.uyari_metni');
-const ANAHTAR = 'eticaret-sim-kayit';
 type Sekme = 'panel' | 'urunler' | 'stok' | 'pazarlama' | 'kanallar' | 'siparis' | 'musteri' | 'rakip' | 'personel' | 'hukuk' | 'sevkiyat' | 'takvim' | 'gelen' | 'atlama' | 'rapor' | 'finans' | 'sozluk' | 'ayar';
 const SEKMELER: [Sekme, string][] = [['panel', 'Ana panel'], ['urunler', 'Ürünler'], ['stok', 'Stok'], ['pazarlama', 'Pazarlama'], ['kanallar', 'Kanallar'], ['siparis', 'Siparişler'], ['musteri', 'Müşteriler'], ['rakip', 'Rakipler'], ['personel', 'Personel'], ['hukuk', 'Hukuk'], ['sevkiyat', 'Sevkiyat'], ['takvim', 'Takvim ve enerji'], ['gelen', 'Gelen kutusu'], ['atlama', 'Atlama özeti'], ['rapor', 'Rapor'], ['finans', 'Finans'], ['sozluk', 'Sözlük'], ['ayar', 'Ayarlar']];
 const TL = (k: number) => tlYaz(k);
@@ -47,13 +47,15 @@ export function App() {
   };
   const kaydet = () => {
     if (!d) return;
-    try { localStorage.setItem(ANAHTAR, kayitYaz(d)); setIleti('Kaydedildi (bu tarayıcıda).'); }
-    catch { setIleti('Kaydedilemedi: tarayıcının saklama alanı dolu.'); }
+    depoYaz(kayitYaz(d)).then((y) => setIleti(y === 'indexeddb' ? 'Kaydedildi (bu tarayıcıda).' : 'Kaydedildi (yedek depo).'))
+      .catch(() => setIleti('Kaydedilemedi: tarayıcının saklama alanı dolu.'));
   };
   const yukle = () => {
-    const m = localStorage.getItem(ANAHTAR); if (!m) { setIleti('Kayıt bulunamadı.'); return; }
-    const s = kayitOku(m); if (!s.ok) { setIleti(s.hata); return; }
-    dRef.current = s.d; setIleti('Kayıt yüklendi.'); tazele();
+    depoOku().then((m) => {
+      if (!m) { setIleti('Kayıt bulunamadı.'); return; }
+      const s = kayitOku(m); if (!s.ok) { setIleti(s.hata); return; }
+      dRef.current = s.d; setIleti('Kayıt yüklendi.'); tazele();
+    });
   };
   const basla = () => {
     const nd = yeniDunya(Number(tohum) || 42);
