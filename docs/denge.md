@@ -45,3 +45,37 @@ Kahve: 0,9× −61k, 1,0× −28k, 1,1× −4k, **1,2× +48k**, 1,3× −30k. Su
 - Güven krizden sonra alt sınırda takılıyor. `kriz_toparlanma_gun` motorda uygulanmadı.
 - Tedarikçi borcunun gecikme faizi vergi gecikme oranını (aylık %4,5) kullanıyor, sert.
 - Reklamla müşteri edinme maliyeti yaklaşık 220 TL. Düşük marjlı ürünlerde reklam yapısal olarak kârsız.
+
+---
+
+# Üçüncü geçiş: ölçüm (ayar değişmedi)
+
+Bu turda hiçbir sayı değiştirilmedi. Amaç, oyunun "kâr edilebilir mi, ve fazla kolay mı" sorusunu ölçmekti. Betikler: `scripts/portfoy.ts` (çoklu ürün, 6 tohum), `scripts/roas.ts` (reklam getirisi). Başlangıç sermayesi 50.000 TL. Bot stok yeniler, isteğe bağlı olarak (`FIYAT=1`) fiyatı enflasyona göre 30 günde bir günceller.
+
+## 1 yıl
+| Portföy | Sonuç (banka + stok, bin TL) | Kârda |
+|---|---|---|
+| 8 ürünün hepsi, reklamsız | 114 – 231 | 6/6 |
+| kılıf + kahve + kurs + temizlik, reklam 30 TL/gün | 2 – 162 | 5/6 |
+| su + kılıf + kahve + elbise (yalnızca fiziksel) | −8 – 22 | 0/6 |
+
+Küçük ve yalnızca fiziksel portföy zararda. Sebep: yıllık sabit gider yaklaşık 52 bin TL (içinde Bağ-Kur tahmini var, `kontrol_et`) ve satışlar 40–140 bin TL.
+
+## 3 yıl, 8 ürün
+- Fiyat güncellenmezse maliyet enflasyonla artar, marj erir, 6 tohumdan 5'i sermayenin altına düşer.
+- Fiyat enflasyonla güncellenirse sonuç 108 – 689 bin TL, 6/6 kârda. Sayılar patlamıyor.
+
+## Reklam
+120 gün, sınırsız stok ve sermaye ile ölçüldü (kılıf, kahve, temizlik):
+- Günde 3 TL kadar küçük bütçe sipariş sayısını yaklaşık %5 artırıyor, kâra küçük pozitif katkı veriyor.
+- 100 TL/gün ve üstü getirisi düşük: 500 TL/gün'de sipariş +%17 ile +%75, kâr ise düşüyor. 2.000 TL/gün'de zarar.
+- Bunun nedeni `tbm_taban_kurus` (3,20 TL) ve doygunluk üssü (0,6). Dönüşüm oranı %2 civarında kalınca bir müşteri 150 TL'nin üstüne mal oluyor, kılıfın marjı bunu karşılamıyor. Ayar değiştirilmedi, bunun gerçekçi olduğuna karar verdik.
+
+## Gözlemler
+- **Bozulan stok:** Bot bozulabilir ürünlerden fazla alınca "Son kullanma tarihi geçti" kaydı 92–114 bin TL'ye çıkıyor (hesap 689). Ceza değil, stok zararı.
+- **Tohum farkı:** Aynı strateji için tohumlar arası fark 3 kata kadar çıkıyor (örnek: kılıf, 520 ile 1.529 sipariş).
+- **Yıl kapanışı:** Yıl sonunda gelir hesapları kapatıldığı için çok yıllı ölçümlerde yalnızca son yılın satışı görünüyor. Betik buna göre okunmalı.
+
+## Açık sorular
+- Bağ-Kur primi (3.500 TL/ay) PDF'te yok. Küçük portföyün zarar etmesi büyük ölçüde buna bağlı. Gerçek değer sorusu `SORULAR.md`'de.
+- Reklam doygunluğu ve tıklama başı maliyet tahmin. Gerçek veri bulunursa ayarlanmalı.
