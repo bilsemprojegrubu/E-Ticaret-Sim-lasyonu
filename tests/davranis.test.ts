@@ -21,7 +21,7 @@ describe('davranış testleri (bölüm 13)', () => {
     expect(Number.isFinite(d.para.banka)).toBe(true);
   });
   it('2. Oyun kendi kendine bitmez: banka eksiye düşse de gün ilerler', () => {
-    const { d } = kurulu(8, 9500, 500000); gunler(d, 120);
+    const { d } = kurulu(8, 17000, 500000); gunler(d, 120);
     expect(d.para.banka).toBeLessThan(0);
     gunler(d, 30); expect(d.gun).toBe(150);
     expect(Object.keys(d)).not.toContain('bitti');
@@ -40,7 +40,7 @@ describe('davranış testleri (bölüm 13)', () => {
   });
   it('5. Fiyat uçları: 1 kuruş ve çok yüksek fiyat sayı bozmaz', () => {
     for (const f of [1, 100, 100000000]) {
-      const { d, id } = kurulu(12, 9500, 20000);
+      const { d, id } = kurulu(12, 17000, 20000);
       komutUygula(d, { t: 'fiyat', urun: id, fiyat: f }); gunler(d, 40);
       expect(Number.isFinite(d.para.banka)).toBe(true);
       expect(d.gunluk.every((r) => Number.isFinite(r.ciro) && r.siparis >= 0)).toBe(true);
@@ -48,7 +48,7 @@ describe('davranış testleri (bölüm 13)', () => {
     }
   });
   it('6. Stok biter: satış durur, kaçan satış sayılır, fazla satış iptal edilir', () => {
-    const { d, id } = kurulu(13, 9500, 80000);
+    const { d, id } = kurulu(13, 17000, 80000);
     for (let i = 0; i < 20 && d.tedarik.some((t) => t.durum === 'yolda'); i++) gunIlerle(d);
     d.magaza.urunler[id].partiler.forEach((p) => { p.adet = Math.min(p.adet, 3); });
     gunler(d, 30);
@@ -66,7 +66,7 @@ describe('davranış testleri (bölüm 13)', () => {
     expect(iade).toBeGreaterThan(0); expect(tutar).toBeGreaterThan(0);
   });
   it('8. Kargo sorunları gerçekleşir (gecikme, hasar, kayıp)', () => {
-    const { d } = kurulu(15, 9500, 200000); gunler(d, 200);
+    const { d } = kurulu(15, 17000, 200000); gunler(d, 200);
     const n = d.magaza.kargoNot;
     expect(n.sevkiyat).toBeGreaterThan(20);
     expect(n.hasar + n.gecikme + n.kayip).toBeGreaterThan(0);

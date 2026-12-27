@@ -28,6 +28,8 @@ export function App() {
   const [sekme, setSekme] = useState<Sekme>('panel');
   const [ileti, setIleti] = useState('');
   const [tohum, setTohum] = useState('42');
+  const [sermayeTL, setSermayeTL] = useState(String(a<number>('onayarlar.baslangic_sermaye_kurus') / 100));
+  const [sigortali, setSigortali] = useState(false);
   const [seviye, setSeviyeDurum] = useState<Seviye>(() => (localStorage.getItem(SEV_ANAHTAR) === 'uzman' ? 'uzman' : 'basit'));
   const setSeviye = (x: Seviye) => { localStorage.setItem(SEV_ANAHTAR, x); setSeviyeDurum(x); };
   const [atlama, setAtlama] = useState<Atlama | null>(null);
@@ -58,7 +60,9 @@ export function App() {
     });
   };
   const basla = () => {
-    const nd = yeniDunya(Number(tohum) || 42);
+    const sermaye = Math.round(Number(sermayeTL) * 100);
+    if (!(sermaye >= 0 && sermaye <= 100_000_000_00)) { setIleti('Sermaye 0 ile 100.000.000 sanal TL arasında olmalı.'); return; }
+    const nd = yeniDunya(Number(tohum) || 42, { sermaye, yama: sigortali ? { 'vergi.sahis_sgk_aylik_kurus': 0 } : {} });
     komutUygula(nd, { t: 'yapiSec', yapi: 'sahis' });
     komutUygula(nd, { t: 'moda', mod });
     komutUygula(nd, { t: 'olayAyar', onayar: olay });
@@ -75,6 +79,8 @@ export function App() {
           <label>Tohum (aynı sayı = aynı dünya): <input value={tohum} onChange={(e) => setTohum(e.target.value)} size={8} /></label>
           <label>Mod: <select value={mod} onChange={(e) => setMod(e.target.value as typeof mod)}><option value="serbest">Serbest</option><option value="ogrenme">Öğrenme</option><option value="ders">Ders</option></select></label>
           <label>Olaylar: <select value={olay} onChange={(e) => setOlay(e.target.value as typeof olay)}><option value="gercekci">Gerçekçi</option><option value="olaysiz">Olaysız</option></select></label>
+          <label>Başlangıç sermayesi (sanal TL): <input type="number" min="0" value={sermayeTL} onChange={(e) => setSermayeTL(e.target.value)} size={10} /></label>
+          <label><input type="checkbox" checked={sigortali} onChange={(e) => setSigortali(e.target.checked)} /> Başka bir işte sigortalı çalışıyorum (Bağ-Kur primi ödenmez)</label>
           <button className="ana" onClick={basla}>Mağaza kur</button>
           <button onClick={yukle}>Kaydı yükle</button>
         </div>

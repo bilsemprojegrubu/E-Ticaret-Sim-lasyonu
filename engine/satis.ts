@@ -13,7 +13,7 @@ type Grup = { ad: string; pay: number; fiyat_duyarlilik_katsayi: number; marka_s
 type KanalCfg = {
   ad: string; tip: string; trafik_payi: number; organik_baslangic: number; komisyon: number | null; hizmet_bedeli_kurus: number; odeme_vade_gun: [number, number];
   odeme_saglayici_gerekli: number; site_hizi_ms: number; mobil_uyum: number | boolean; guvenlik_sertifikasi: number | boolean; zorunlu_uyelik: number | boolean;
-  kargo_anlasma_indirimi: number; puan_esik: number; gecikme_esik: number;
+  kargo_barem?: [number, number][]; kargo_anlasma_indirimi: number; puan_esik: number; gecikme_esik: number;
 };
 type Yontem = { pay: number; komisyon: number; sabit_kurus: number; tahsilat_gun: [number, number]; iade_komisyon_geri: number; teslim_reddi: number };
 type KargoFirma = { fiyat_carpan: number; gun: [number, number]; gecikme: number; hasar: number; kayip: number; hizli_gun: number };
@@ -283,7 +283,15 @@ export function kargoHesabi(d: Dunya, u: Urun, k: UrunKarti, c: string, siparis:
   const kc = kanalCfg(d)[c];
   const indirim = kc && kc.tip === 'pazaryeri' ? 1 - kc.kargo_anlasma_indirimi : 1;
   const zam = d.pazar.kargoZam && d.pazar.kargoZam.bitis >= d.gun ? d.pazar.kargoZam.maliyet : 1;
-  const birimUcret = taban * firma.fiyat_carpan * (1 + kg.yakit_ek_orani) * bolgeOrt * zam * enflasyonCarpani(d);
+  if (k.yerel_teslim_kurus) { // kargoyla değil kendi kuryeyle giden ürün (ör. damacana)
+    const yerel = Math.round(enflasyonluKurus(d, k.yerel_teslim_kurus) * birim);
+    return { maliyet: yerel, musteri: yerel };
+  }
+  // Pazaryeri baremi: düşük tutarlı siparişte desi tarifesi yerine daha ucuz sabit ücret.
+  const tutar = u.fiyat * adetSiparis / enflasyonCarpani(d);
+  const barem = kc?.kargo_barem?.find(([ust]) => tutar <= ust);
+  if (barem) taban = Math.min(taban, barem[1]);
+  const birimUcret = taban * (barem ? 1 : firma.fiyat_carpan) * (1 + kg.yakit_ek_orani) * bolgeOrt * zam * enflasyonCarpani(d);
   const musteri = Math.round(birimUcret * siparis);
   return { maliyet: Math.round(birimUcret * indirim * siparis), musteri };
 }
@@ -473,7 +481,7 @@ function komisyonHesapla(d: Dunya, s: Siparis, k: UrunKarti, brutMal: number, br
   let net = 0;
   if (kc.tip === 'pazaryeri') {
     const oran = ay<Record<string, Record<string, number>>>(d, 'kanallar.pazaryeri_komisyon')[s.kanal]?.[k.kategori] ?? 0;
-    net = Math.round(brutMal * (oran + olayToplam(d, 'komisyon_ek', undefined, s.kanal))) + kc.hizmet_bedeli_kurus * s.siparisAdedi;
+    net = Math.round(brutMal * (oran + olayToplam(d, 'komisyon_ek', undefined, s.kanal))) + enflasyonluKurus(d, kc.hizmet_bedeli_kurus) * s.siparisAdedi;
   } else {
     const y = yontemler(d)[s.odeme];
     net = Math.round(brutToplam * y.komisyon) + y.sabit_kurus * s.siparisAdedi;
@@ -482,7 +490,7 @@ function komisyonHesapla(d: Dunya, s: Siparis, k: UrunKarti, brutMal: number, br
       const u = d.magaza.urunler[s.urun];
       if (u?.taksit) net += Math.round(brutToplam * t.t3);
     }
-    if (s.odeme === 'kapida') net += ay<number>(d, 'odeme.kapida_odeme_bedeli_kurus') * s.siparisAdedi;
+    if (s.odeme === 'kapida') net += enflasyonluKurus(d, ay<number>(d, 'odeme.kapida_odeme_bedeli_kurus')) * s.siparisAdedi;
   }
   const kdv = Math.round(net * kdvOrani);
   const stopajGecerli = ay<string[]>(d, 'vergi.stopaj_gecerli_kanallar').includes(kc.tip);

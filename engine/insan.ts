@@ -3,7 +3,7 @@
 import { a } from './ayar';
 import { us } from './rng';
 import { olayTetikle } from './olaylar';
-import { enflasyonluKurus, gider, m, mesajEkle, rg, ay } from './yardim';
+import { enflasyonluKurus, gider, m, mesajEkle, rg, ay, yillikKurus } from './yardim';
 import type { Dunya, Insan, Komut } from './tipler';
 
 interface CalisanTipi { ad: string; maas_carpan: number; kapasite_siparis_gun?: number; hata: number }
@@ -85,7 +85,7 @@ export function insanKomutOn(d: Dunya, k: Komut): { komut: Komut; hata?: string 
 
 export function personelAl(d: Dunya, tip: string): { ok: boolean; mesaj: string } {
   const t = tipler(d)[tip]; if (!t) return { ok: false, mesaj: 'Böyle bir çalışan türü yok.' };
-  const maas = Math.round(enflasyonluKurus(d, ay<number>(d, 'vergi.asgari_ucret_net_aylik_kurus')) * t.maas_carpan);
+  const maas = Math.round(yillikKurus(d, ay<number>(d, 'vergi.asgari_ucret_net_aylik_kurus')) * t.maas_carpan);
   gider(d, '770', c(d, 'ise_alim_maliyet_kurus'), `İşe alım maliyeti (${t.ad})`, null);
   const id = ++d.sayac.calisan;
   d.calisanlar.push({ id, ad: `${t.ad} ${id}`, tip, maas, moral: c(d, 'calisan_baslangic_moral'), enerji: c(d, 'baslangic_enerji'), yokBitis: -1, mesaiSaat: 0, basGun: d.gun, aktif: true });

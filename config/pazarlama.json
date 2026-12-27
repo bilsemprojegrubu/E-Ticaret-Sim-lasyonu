@@ -2,7 +2,7 @@
   "_aciklama": "Pazarlama (bölüm 10.6). Reklam, SEO, marka, fenomen, kupon, e-posta, sosyal medya.",
   "reklam": {
     "deger": {
-      "tbm_taban_kurus": 320,
+      "tbm_taban_kurus": 420,
       "tbm_sezon_duyarlilik": 0.4,
       "tbm_rekabet_duyarlilik": 0.5,
       "maks_gunluk_butce_kurus": 5000000,
@@ -14,9 +14,9 @@
     },
     "birim": "karışık",
     "aciklama": "Reklam: tıklama maliyeti (TBM), sezon ve rekabete göre oynar; harcama arttıkça getirisi azalır (üs < 1).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "bozbayajans.com: 2026 ilk çeyrek e-ticaret ortalama TBM 4,20 TL",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   },
   "reklam_yorgunluk": {
@@ -66,7 +66,7 @@
   },
   "marka": {
     "deger": {
-      "harcama_basi_artis": 0.00002,
+      "harcama_basi_artis": 2e-05,
       "azalma_gunluk": 0.004,
       "tavan": 0.6
     },

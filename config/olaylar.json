@@ -122,7 +122,7 @@
         "ad": "Konteyner veya navlun fiyat patlaması",
         "grup": "O",
         "birim": "yillik",
-        "siklik": 1.5,
+        "siklik": 0.3,
         "etki": {
           "navlun_carpan": [
             2,
@@ -137,7 +137,8 @@
           "Fiyat artırmak",
           "Sevkiyatı ertelemek",
           "Başka yol"
-        ]
+        ],
+        "siklik_pdf": 1.5
       },
       {
         "id": "kargo_zam_grev",
@@ -184,7 +185,7 @@
         "ad": "Depo yangını, su baskını, hırsızlık",
         "grup": "L",
         "birim": "yillik",
-        "siklik": 0.3,
+        "siklik": 0.01,
         "etki": {
           "stok_kaybi_orani": [
             0.3,
@@ -199,7 +200,8 @@
           "Sigorta",
           "Yeni depo",
           "Hiçbir şey yapmamak"
-        ]
+        ],
+        "siklik_pdf": 0.3
       },
       {
         "id": "tedarikci_gecikme",
@@ -257,7 +259,7 @@
         "ad": "Tedarikçi iflas veya bağlantı kopması",
         "grup": "G",
         "birim": "yillik",
-        "siklik": 0.2,
+        "siklik": 0.05,
         "etki": {
           "tedarik_durur_gun": [
             30,
@@ -266,7 +268,8 @@
         },
         "secenekler": [
           "Yeni tedarikçi aramak"
-        ]
+        ],
+        "siklik_pdf": 0.2
       },
       {
         "id": "rakip_fiyat_kirar",
@@ -329,7 +332,7 @@
         "ad": "Taklit ürün",
         "grup": "J",
         "birim": "yillik",
-        "siklik": 1,
+        "siklik": 0.2,
         "etki": {
           "talep_carpan": [
             0.7,
@@ -345,14 +348,15 @@
           "Dava açmak",
           "Marka tescili",
           "Farklılaşmak"
-        ]
+        ],
+        "siklik_pdf": 1
       },
       {
         "id": "viral",
         "ad": "Viral olma",
         "grup": "I",
         "birim": "yillik",
-        "siklik": 1.5,
+        "siklik": 0.1,
         "etki": {
           "talep_carpan": [
             3,
@@ -367,14 +371,15 @@
           "Stok yetiştirmek",
           "Fiyat artırmak",
           "Fırsatı kaçırmak"
-        ]
+        ],
+        "siklik_pdf": 1.5
       },
       {
         "id": "olumsuz_haber",
         "ad": "Olumsuz haber veya sosyal medya krizi",
         "grup": "I",
         "birim": "yillik",
-        "siklik": 1,
+        "siklik": 0.1,
         "etki": {
           "guven_dusus": [
             0.15,
@@ -394,7 +399,8 @@
           "Özür",
           "Davaya gitmek",
           "Sessiz kalmak"
-        ]
+        ],
+        "siklik_pdf": 1
       },
       {
         "id": "fenomen_skandal",
@@ -419,7 +425,7 @@
         "ad": "Sahte yorum saldırısı",
         "grup": "I",
         "birim": "yillik",
-        "siklik": 1,
+        "siklik": 0.1,
         "etki": {
           "puan_dusus": [
             0.2,
@@ -435,7 +441,8 @@
           "Şikâyet",
           "Hukuki yol",
           "Cevap yazmak"
-        ]
+        ],
+        "siklik_pdf": 1
       },
       {
         "id": "reklam_fiyat_artisi",
@@ -484,7 +491,7 @@
         "ad": "Platform hesabının askıya alınması",
         "grup": "E",
         "birim": "yillik",
-        "siklik": 0.2,
+        "siklik": 0.05,
         "etki": {
           "satis_durur_gun": [
             5,
@@ -494,7 +501,8 @@
         "secenekler": [
           "İtiraz",
           "Başka kanal"
-        ]
+        ],
+        "siklik_pdf": 0.2
       },
       {
         "id": "komisyon_degisikligi",
@@ -571,7 +579,7 @@
         "ad": "Site çökmesi veya siber saldırı",
         "grup": "L",
         "birim": "yillik",
-        "siklik": 0.5,
+        "siklik": 0.3,
         "etki": {
           "satis_durur_gun": [
             1,
@@ -583,14 +591,15 @@
           "Müdahale",
           "Uzman tutmak",
           "Bildirim"
-        ]
+        ],
+        "siklik_pdf": 0.5
       },
       {
         "id": "veri_sizintisi",
         "ad": "Veri sızıntısı",
         "grup": "K",
         "birim": "yillik",
-        "siklik": 0.2,
+        "siklik": 0.0005,
         "kosul": "musteri_verisi",
         "etki": {
           "guven_dusus": [
@@ -598,8 +607,8 @@
             0.4
           ],
           "ceza_kurus": [
-            1500000,
-            20000000
+            32770100,
+            65000000
           ],
           "dava_olasiligi": 0.4
         },
@@ -607,7 +616,8 @@
           "Bildirmek",
           "Açıklama",
           "Savunma"
-        ]
+        ],
+        "siklik_pdf": 0.2
       },
       {
         "id": "dolandiricilik",
@@ -656,7 +666,7 @@
         "ad": "Tüketici şikâyeti ve hakem heyeti",
         "grup": "P",
         "birim": "siparis",
-        "siklik": 0.002,
+        "siklik": 2.4e-05,
         "etki": {
           "dava_turu": "tuketici_hakem"
         },
@@ -664,14 +674,15 @@
           "Savunma",
           "Uzlaşma",
           "Görmezden gelme"
-        ]
+        ],
+        "siklik_pdf": 0.002
       },
       {
         "id": "dava_acilmasi",
         "ad": "Dava açılması",
         "grup": "P",
         "birim": "yillik",
-        "siklik": 0.75,
+        "siklik": 0.05,
         "etki": {
           "dava_turu": "rastgele"
         },
@@ -680,21 +691,23 @@
           "Uzlaşma",
           "Savunma",
           "Hiçbir şey yapmamak"
-        ]
+        ],
+        "siklik_pdf": 0.75
       },
       {
         "id": "vergi_denetimi",
         "ad": "Vergi denetimi",
         "grup": "K",
         "birim": "yillik",
-        "siklik": 0.1,
+        "siklik": 0.0672,
         "etki": {
           "denetim": 1
         },
         "secenekler": [
           "Belgeleri sunmak",
           "İtiraz"
-        ]
+        ],
+        "siklik_pdf": 0.1
       },
       {
         "id": "kvkk_sikayeti",
@@ -702,17 +715,18 @@
         "grup": "K",
         "kosul": "musteri_verisi",
         "birim": "yillik",
-        "siklik": 0.1,
+        "siklik": 0.0014,
         "etki": {
           "ceza_kurus": [
-            500000,
-            6000000
+            10921400,
+            40200000
           ]
         },
         "secenekler": [
           "Düzeltmek",
           "Savunma"
-        ]
+        ],
+        "siklik_pdf": 0.1
       },
       {
         "id": "kanun_degisikligi",
@@ -740,15 +754,16 @@
         "siklik": 1,
         "etki": {
           "ucret_artis": [
-            0.1,
-            0.35
+            0.2,
+            0.31
           ]
         },
         "secenekler": [
           "Fiyat",
           "Personel kararları"
         ],
-        "sabit_ay": 1
+        "sabit_ay": 1,
+        "siklik_pdf": 1
       },
       {
         "id": "makro_degisim",
@@ -768,7 +783,7 @@
         "ad": "Banka hesap bloke veya kredi limiti düşürme",
         "grup": "F",
         "birim": "yillik",
-        "siklik": 0.1,
+        "siklik": 0.02,
         "etki": {
           "bloke_gun": [
             3,
@@ -779,7 +794,8 @@
         "secenekler": [
           "Bankayla görüşmek",
           "Başka banka"
-        ]
+        ],
+        "siklik_pdf": 0.1
       },
       {
         "id": "calisan_hastalik_istifa",
@@ -863,7 +879,7 @@
         "ad": "Ürün geri çağırma veya zarar",
         "grup": "K",
         "birim": "yillik",
-        "siklik": 0.1,
+        "siklik": 0.01,
         "etki": {
           "guven_dusus": [
             0.1,
@@ -875,14 +891,15 @@
           "Geri çağırmak",
           "Tazminat",
           "Savunma"
-        ]
+        ],
+        "siklik_pdf": 0.1
       },
       {
         "id": "yatirimci_teklifi",
         "ad": "Yatırımcı teklifi",
         "grup": "M",
         "birim": "yillik",
-        "siklik": 0.3,
+        "siklik": 0.02,
         "etki": {
           "sermaye_kurus": [
             10000000,
@@ -898,14 +915,15 @@
           "Ret",
           "Pazarlık"
         ],
-        "kosul": "buyuk_magaza"
+        "kosul": "buyuk_magaza",
+        "siklik_pdf": 0.3
       },
       {
         "id": "satin_alma_teklifi",
         "ad": "Satın alma teklifi",
         "grup": "M",
         "birim": "yillik",
-        "siklik": 0.2,
+        "siklik": 0.02,
         "etki": {
           "deger_katsayi_aylik_ciro": [
             8,
@@ -917,14 +935,15 @@
           "Ret",
           "Pazarlık"
         ],
-        "kosul": "buyuk_magaza"
+        "kosul": "buyuk_magaza",
+        "siklik_pdf": 0.2
       },
       {
         "id": "kur_soku",
         "ad": "Kur şoku",
         "grup": "F",
         "birim": "yillik",
-        "siklik": 1,
+        "siklik": 0.3,
         "etki": {
           "kur_degisim": [
             -0.1,
@@ -939,7 +958,8 @@
           "Fiyat",
           "Stok",
           "Tedarikçi"
-        ]
+        ],
+        "siklik_pdf": 1
       },
       {
         "id": "odeme_kesintisi",
@@ -1060,8 +1080,8 @@
     ],
     "birim": "",
     "aciklama": "Olay listesi. siklik: birime göre ortalama olasılık/sayı. Metindeki rakamlar yaklaşık tahmindir.",
-    "kaynak": "Görev metni, bölüm 11 (sıklık ve etki aralıkları; etki ayrıntıları tahmin)",
-    "tarih": "2026-12-18",
+    "kaynak": "Görev metni; sıklıklar gerçek veriye çekildi, ayrıntı docs/gercek-degerler.md",
+    "tarih": "2026-12-27",
     "guven": "orta",
     "kontrol_et": true
   }

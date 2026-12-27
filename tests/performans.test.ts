@@ -5,13 +5,13 @@ import { gunIlerle } from '../engine/gun';
 
 describe('performans', () => {
   it('1 gün < 100 ms (ortalama)', () => {
-    const { d } = kurulu(42, 9500, 20000);
+    const { d } = kurulu(42, 17000, 20000);
     const t0 = performance.now();
     for (let i = 0; i < 60; i++) gunIlerle(d);
     expect((performance.now() - t0) / 60).toBeLessThan(100);
   });
   it('1 yıl < 10 s', () => {
-    const { d } = kurulu(7, 9500, 20000);
+    const { d } = kurulu(7, 17000, 20000);
     const t0 = performance.now();
     for (let i = 0; i < 365; i++) gunIlerle(d);
     expect(performance.now() - t0).toBeLessThan(10000);

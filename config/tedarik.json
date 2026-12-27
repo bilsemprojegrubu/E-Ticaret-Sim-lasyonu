@@ -125,11 +125,11 @@
     "kontrol_et": true
   },
   "depo_kira_aylik_kurus": {
-    "deger": 250000,
+    "deger": 2000000,
     "birim": "kuruş/ay",
     "aciklama": "Ayrı depo kiralanırsa aylık kira.",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
+    "kaynak": "Kaynak bulunamadı; tahmin",
+    "tarih": "2026-12-27",
     "guven": "düşük",
     "kontrol_et": true
   },

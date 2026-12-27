@@ -24,6 +24,8 @@ export function disDunya(d: Dunya): void {
   let kur = d.pazar.kur * (1 + kg + r.normal(0, ay(d, 'ekonomi.kur_gunluk_oynaklik')));
   if (d.pazar.kurSoku && d.pazar.kurSoku.bitis >= d.gun) kur += (d.pazar.kurSoku.hedef - kur) * m(d, 'kur_soku_gunluk_yaklasma');
   d.pazar.kur = kur;
+  // Tedarikçi zammı enflasyonun erken yansımasıdır: pazar zamanla yetişir, kalıcı olarak üst üste binmez.
+  d.pazar.tedarikZam = 1 + (d.pazar.tedarikZam - 1) * (1 - m(d, 'tedarik_zam_yetisme_gunluk'));
   for (const kartId of ilgiliKartlar(d)) {
     const rr = rg(d, 'trend', kartId);
     const cur = d.pazar.trend[kartId] ?? 1;

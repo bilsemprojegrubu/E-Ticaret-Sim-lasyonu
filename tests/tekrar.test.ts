@@ -5,7 +5,7 @@ import { kurulu } from './yardim';
 
 describe('tekrar alım (B7)', () => {
   it('teslim edilen memnun siparişler havuz biriktirir ve havuz zamanla boşalır', () => {
-    const { d } = kurulu(11, 9500, 20000);
+    const { d } = kurulu(11, 17000, 20000);
     let en = 0;
     for (let i = 0; i < 120; i++) { gunIlerle(d); en = Math.max(en, Object.values(d.magaza.musteriTekrar).reduce((s, x) => s + x, 0)); }
     expect(en).toBeGreaterThan(0);

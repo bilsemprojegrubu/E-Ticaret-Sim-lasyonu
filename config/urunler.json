@@ -6,10 +6,10 @@
         "ad": "Damacana su (19 L)",
         "kategori": "gida",
         "tip": "fiziksel",
-        "kdv": "g10",
+        "kdv": "g1",
         "temel_talep": 220,
-        "fiyat_pazar_kurus": 9500,
-        "maliyet_kurus": 4800,
+        "fiyat_pazar_kurus": 17000,
+        "maliyet_kurus": 9000,
         "fiyat_duyarlilik": 0.4,
         "mevsim": [
           0.8,
@@ -69,7 +69,8 @@
         "sepet_adedi_ort": 1.8,
         "cayma_istisnasi": "bozulabilir_gida",
         "trend_yillik": 0.02,
-        "iyilesme_hafif": 1
+        "iyilesme_hafif": 1,
+        "yerel_teslim_kurus": 3000
       },
       "elbise": {
         "ad": "Yazlık elbise",
@@ -77,8 +78,8 @@
         "tip": "fiziksel",
         "kdv": "g10",
         "temel_talep": 90,
-        "fiyat_pazar_kurus": 65000,
-        "maliyet_kurus": 26000,
+        "fiyat_pazar_kurus": 79900,
+        "maliyet_kurus": 32000,
         "fiyat_duyarlilik": 2.2,
         "mevsim": [
           0.5,
@@ -123,8 +124,8 @@
           5
         ],
         "iade_orani": [
-          0.2,
-          0.3
+          0.19,
+          0.24
         ],
         "yeniden_satilabilir": 0.75,
         "fire": {
@@ -160,8 +161,8 @@
         "tip": "fiziksel",
         "kdv": "g20",
         "temel_talep": 260,
-        "fiyat_pazar_kurus": 18000,
-        "maliyet_kurus": 3800,
+        "fiyat_pazar_kurus": 29900,
+        "maliyet_kurus": 7000,
         "fiyat_duyarlilik": 2,
         "mevsim": [
           1,
@@ -206,8 +207,8 @@
           2
         ],
         "iade_orani": [
-          0.03,
-          0.06
+          0.08,
+          0.12
         ],
         "yeniden_satilabilir": 0.9,
         "fire": {
@@ -228,8 +229,8 @@
         "tip": "fiziksel",
         "kdv": "g20",
         "temel_talep": 120,
-        "fiyat_pazar_kurus": 85000,
-        "maliyet_kurus": 52000,
+        "fiyat_pazar_kurus": 95000,
+        "maliyet_kurus": 56000,
         "fiyat_duyarlilik": 2.4,
         "mevsim": [
           1,
@@ -274,8 +275,8 @@
           8
         ],
         "iade_orani": [
-          0.08,
-          0.1
+          0.1,
+          0.14
         ],
         "yeniden_satilabilir": 0.6,
         "fire": {
@@ -294,10 +295,10 @@
         "ad": "Çekirdek kahve (1 kg)",
         "kategori": "gida",
         "tip": "fiziksel",
-        "kdv": "g10",
+        "kdv": "g1",
         "temel_talep": 110,
-        "fiyat_pazar_kurus": 62000,
-        "maliyet_kurus": 34000,
+        "fiyat_pazar_kurus": 79500,
+        "maliyet_kurus": 52000,
         "fiyat_duyarlilik": 1,
         "mevsim": [
           1.2,
@@ -438,8 +439,8 @@
         "tip": "hizmet",
         "kdv": "g20",
         "temel_talep": 35,
-        "fiyat_pazar_kurus": 110000,
-        "maliyet_kurus": 52000,
+        "fiyat_pazar_kurus": 350000,
+        "maliyet_kurus": 40000,
         "fiyat_duyarlilik": 1.2,
         "mevsim": [
           1,
@@ -500,8 +501,8 @@
         "cayma_istisnasi": null,
         "trend_yillik": 0.03,
         "hizmet": {
-          "kapasite_gun_kisi": 3,
-          "saat_kisi_hizmet": 3,
+          "kapasite_gun_kisi": 1,
+          "saat_kisi_hizmet": 8,
           "iptal_orani": 0.06,
           "gelmeme_orani": 0.03
         }
@@ -512,8 +513,8 @@
         "tip": "abonelik",
         "kdv": "g10",
         "temel_talep": 25,
-        "fiyat_pazar_kurus": 75000,
-        "maliyet_kurus": 42000,
+        "fiyat_pazar_kurus": 110000,
+        "maliyet_kurus": 65000,
         "fiyat_duyarlilik": 1.1,
         "mevsim": [
           1.1,
@@ -666,8 +667,8 @@
     },
     "birim": "",
     "aciklama": "Ürün kartlarının tamamı (her kart: temel talep, fiyat, maliyet, mevsim, iade, fire, tedarik).",
-    "kaynak": "Görev metni bölüm 10.1, 10.3, 10.4; sayısal değerler yaklaşık tahmin",
-    "tarih": "2026-12-18",
+    "kaynak": "Karma, alan alan: docs/gercek-degerler.md",
+    "tarih": "2026-12-27",
     "guven": "düşük",
     "kontrol_et": true
   }

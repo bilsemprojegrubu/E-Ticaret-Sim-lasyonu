@@ -16,7 +16,7 @@ function dene(urunler: string[], kanallar: string[], fc: number, rek: number, to
     gunIlerle(d);
     if (g % 5 === 1) for (const [id, u] of ids) {
       const mal = kartlar(d)[u.kartId].maliyet_kurus; const son = d.gunluk.slice(-14);
-      const hiz = son.reduce((x, r) => x + (r.talep[id]?.siparis ?? 0), 0) / Math.max(1, son.length);
+      const hiz = son.reduce((x, r) => x + Object.entries(r.talep).reduce((y, [k, v]) => y + (k.startsWith(id + ':') ? v.siparis : 0), 0), 0) / Math.max(1, son.length);
       const st = d.magaza.urunler[id].partiler.reduce((x, p) => x + p.adet, 0) + d.tedarik.filter((x) => x.urun === id && x.durum === 'yolda').reduce((x, y) => x + y.adet, 0);
       const hedef = Math.ceil(Math.max(15, hiz * 30)); const al = Math.min(hedef - st, Math.floor((Math.max(0, d.para.banka) * 0.3) / Math.max(1, mal) / ids.length));
       if (al >= Math.max(5, hiz * 3) && al > 0) komutUygula(d, { t: 'tedarikSiparis', urun: id, adet: al });

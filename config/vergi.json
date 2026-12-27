@@ -16,19 +16,19 @@
   "gelir_vergisi_dilimleri": {
     "deger": [
       {
-        "ust": 19000000,
+        "ust": 24000000,
         "oran": 0.15
       },
       {
-        "ust": 40000000,
+        "ust": 51000000,
         "oran": 0.2
       },
       {
-        "ust": 150000000,
+        "ust": 127000000,
         "oran": 0.27
       },
       {
-        "ust": 530000000,
+        "ust": 670000000,
         "oran": 0.35
       },
       {
@@ -38,9 +38,9 @@
     ],
     "birim": "kuruş/oran",
     "aciklama": "Yıllık gelir vergisi dilimleri (şahıs). Tahmin.",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "2026 ücret dışı tarife (190 bin/400 bin/1 milyon/5,3 milyon) x yeniden değerleme %27,83; 2027 tebliği bulunamadı",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   },
   "kurumlar_vergisi": {
@@ -91,57 +91,57 @@
     "kontrol_et": false
   },
   "asgari_ucret_net_aylik_kurus": {
-    "deger": 2807550,
+    "deger": 3652110,
     "birim": "kuruş/ay",
     "aciklama": "2026 net asgari ücret (tahmini).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
-    "kontrol_et": true
+    "kaynak": "Asgari Ücret Tespit Komisyonu kararı 2026/1, Resmî Gazete 25.12.2026/33471 (bloomberght.com/2027-asgari-ucret-karari-resmi-gazete-de-3798796)",
+    "tarih": "2026-12-27",
+    "guven": "yüksek",
+    "kontrol_et": false
   },
   "isveren_sgk_orani": {
     "deger": 0.2175,
     "birim": "oran",
     "aciklama": "İşveren SGK payı brüt ücret üzerinden (tahmin).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
-    "kontrol_et": true
+    "kaynak": "ÇSGB asgari ücret 2027 (csgb.gov.tr): işveren primi %19,75 (2 puan indirimli) + işsizlik %2",
+    "tarih": "2026-12-27",
+    "guven": "yüksek",
+    "kontrol_et": false
   },
   "isci_kesinti_orani": {
     "deger": 0.15,
     "birim": "oran",
     "aciklama": "İşçi payı + damga + gelir vergisi kesintileri toplamı brüt üstünden; net→brüt çevirimi için (tahmin).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
-    "kontrol_et": true
+    "kaynak": "ÇSGB asgari ücret 2027: SGK %14 + işsizlik %1",
+    "tarih": "2026-12-27",
+    "guven": "yüksek",
+    "kontrol_et": false
   },
   "sahis_sgk_aylik_kurus": {
-    "deger": 350000,
+    "deger": 1320375,
     "birim": "kuruş/ay",
     "aciklama": "Şahıs işletmesi sahibinin SGK/Bağ-Kur primi aylık (tahmin).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
-    "kontrol_et": true
+    "kaynak": "uzmanpara.milliyet.com.tr, 2027 indirimli Bağ-Kur primi",
+    "tarih": "2026-12-27",
+    "guven": "yüksek",
+    "kontrol_et": false
   },
   "kurulus_sahis_kurus": {
-    "deger": 150000,
+    "deger": 950000,
     "birim": "kuruş",
     "aciklama": "Şahıs işletmesi açılış giderleri (tahmin).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "mukellef.co, faturaport.com: 2026 şahıs kuruluşu yaklaşık 9.500-13.500 TL",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   },
   "kurulus_limited_kurus": {
-    "deger": 1400000,
+    "deger": 2400000,
     "birim": "kuruş",
     "aciklama": "Limited şirket kuruluş giderleri (tahmin).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "faturaport.com: 2026 limited kuruluşu 24.000-32.000 TL",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   },
   "limited_sermaye_kurus": {
@@ -154,30 +154,30 @@
     "kontrol_et": true
   },
   "muhasebeci_aylik_kurus": {
-    "deger": 180000,
+    "deger": 850000,
     "birim": "kuruş/ay",
     "aciklama": "Mali müşavir aylık ücreti.",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "maliajanda.com (TÜRMOB 2026 tarifesi): limited 7.985 TL KDV dahil; %27,83 artış, KDV hariç",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   },
   "gecikme_faizi_aylik": {
-    "deger": 0.045,
+    "deger": 0.032,
     "birim": "oran/ay",
     "aciklama": "Vergi gecikme zammı aylık oranı (tahmin).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
-    "kontrol_et": true
+    "kaynak": "Cumhurbaşkanı Kararı 12028, Resmî Gazete 27.11.2026 (6183 s.K. m.51)",
+    "tarih": "2026-12-27",
+    "guven": "yüksek",
+    "kontrol_et": false
   },
   "vergi_ceza_carpani": {
-    "deger": 0.5,
+    "deger": 1,
     "birim": "çarpan",
     "aciklama": "Eksik/zamansız beyanda vergi ziyaı cezası katı (tahmin).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "VUK m.344: vergi ziyaı cezası kaybın bir katı",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   },
   "fatura_zorunlu_eticaret": {
@@ -233,5 +233,14 @@
     "tarih": "2026-12-18",
     "guven": "yüksek",
     "kontrol_et": false
+  },
+  "muhasebeci_sahis_aylik_kurus": {
+    "deger": 383000,
+    "birim": "kuruş/ay",
+    "aciklama": "Şahıs işletmesi aylık mali müşavir ücreti (KDV hariç).",
+    "kaynak": "maliajanda.com (TÜRMOB 2026 tarifesi): şahıs 3.593 TL KDV dahil; %27,83 artış, KDV hariç",
+    "tarih": "2026-12-27",
+    "guven": "orta",
+    "kontrol_et": true
   }
 }

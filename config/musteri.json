@@ -148,14 +148,14 @@
   "vergi_bolge_kargo_carpani": {
     "deger": {
       "yakin": 1,
-      "orta": 1.25,
-      "uzak": 1.55
+      "orta": 1,
+      "uzak": 1
     },
     "birim": "çarpan",
     "aciklama": "Bölgeye göre kargo ücreti çarpanı.",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "Pazaryeri kargo ve hizmet bedeli tarifeleri, Ekim-Kasım 2026 (ezv.com.tr/kargo-ucretleri)",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   }
 }

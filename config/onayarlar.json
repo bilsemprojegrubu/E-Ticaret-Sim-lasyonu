@@ -123,22 +123,22 @@
   "kredi_tipleri": {
     "deger": {
       "esnaf": {
-        "ad": "Esnaf kredisi",
-        "faiz_yillik": 0.42,
+        "ad": "Banka ticari kredisi",
+        "faiz_yillik": 0.503,
         "vade_ay": 24,
         "maks_kurus": 50000000,
         "gecikme_faiz_carpan": 1.5
       },
       "tuketici_kk": {
         "ad": "Kredi kartı borcu",
-        "faiz_yillik": 0.95,
+        "faiz_yillik": 0.605,
         "vade_ay": 12,
         "maks_kurus": 10000000,
         "gecikme_faiz_carpan": 1.7
       },
       "kgf": {
         "ad": "KGF destekli kredi",
-        "faiz_yillik": 0.35,
+        "faiz_yillik": 0.36,
         "vade_ay": 36,
         "maks_kurus": 150000000,
         "gecikme_faiz_carpan": 1.3
@@ -153,9 +153,9 @@
     },
     "birim": "",
     "aciklama": "Kredi türleri ve koşulları (tahmin; teşvik/kredi karşılaştırması için).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "Karma, alan alan: docs/gercek-degerler.md",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   },
   "yasak_secenekler": {
@@ -165,7 +165,7 @@
         "maliyet_kurus": 150000,
         "puan_artis": 0.4,
         "yakalanma_yillik": 0.5,
-        "ceza_kurus": 2500000
+        "ceza_kurus": 30100000
       },
       "sahte_takipci": {
         "ad": "Sahte takipçi almak",
@@ -184,21 +184,21 @@
         "ad": "Yanıltıcı indirim (önce fiyat şişir)",
         "talep_artis": 0.15,
         "yakalanma_yillik": 0.15,
-        "ceza_kurus": 3000000
+        "ceza_kurus": 29600000
       },
       "kisisel_veri_satisi": {
         "ad": "Müşteri verisini satmak",
         "gelir_kurus": 500000,
         "yakalanma_yillik": 0.2,
-        "ceza_kurus": 15000000,
+        "ceza_kurus": 32770100,
         "guven_dusus": 0.3
       }
     },
     "birim": "",
     "aciklama": "Etik olmayan seçenekler: gerçek sonuçlarla var; oyun kaçma ipucu vermez (bölüm 12).",
-    "kaynak": "Görev metni bölüm 12 (değerler tahmin)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "Karma, alan alan: docs/gercek-degerler.md",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   }
 }

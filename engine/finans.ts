@@ -3,7 +3,7 @@
 import { AL, B, bakiye, fis } from './muhasebe';
 import { tarihD } from './tarih';
 import { stokDegeri } from './stok';
-import { ac, ay, bankaDegis, enflasyonluKurus, gider, m, mesajEkle } from './yardim';
+import { ac, ay, bankaDegis, enflasyonluKurus, gider, m, mesajEkle, yillikKurus } from './yardim';
 import type { Borc, Dunya, GunRapor } from './tipler';
 import type { Kurus } from './para';
 
@@ -75,13 +75,18 @@ function aylikSabit(d: Dunya, rap: GunRapor): void {
   if (d.magaza.kuruldu || Object.values(d.magaza.kanallar).some((k) => k.acik)) {
     net += gider(d, '770', enflasyonluKurus(d, ay<number>(d, 'kanallar.yazilim_abonelik_kurus')), 'Mağaza yazılımı');
   }
-  if (d.magaza.yapi === 'limited' && d.magaza.kuruldu) net += gider(d, '770', enflasyonluKurus(d, ay<number>(d, 'vergi.muhasebeci_aylik_kurus')), 'Muhasebeci ücreti');
-  if (d.magaza.yapi === 'sahis' && d.magaza.kuruldu) net += gider(d, '770', enflasyonluKurus(d, ay<number>(d, 'vergi.sahis_sgk_aylik_kurus')), 'SGK (Bağ-Kur) primi', null);
+  if (d.magaza.kuruldu) {
+    const ucret = d.magaza.yapi === 'limited' ? ay<number>(d, 'vergi.muhasebeci_aylik_kurus') : ay<number>(d, 'vergi.muhasebeci_sahis_aylik_kurus');
+    net += gider(d, '770', yillikKurus(d, ucret), 'Mali müşavir ücreti');
+  }
+  if (d.magaza.kuruldu) net += gider(d, '770', yillikKurus(d, ay<number>(d, 'vergi.sahis_sgk_aylik_kurus')), 'SGK (Bağ-Kur) primi', null);
   rap.sabitGider += net;
   // Maaşlar: tahakkuk bugün, ödeme birkaç gün sonra.
   for (const c of d.calisanlar) {
     if (!c.aktif) continue;
-    const ucret = c.maas + Math.round(c.maas * ay<number>(d, 'vergi.isveren_sgk_orani')) + Math.round((c.maas * c.mesaiSaat * ay<number>(d, 'insan.fazla_mesai_ucret_carpan')) / (m(d, 'ay_gun') * ay<number>(d, 'insan.calisan_is_saati')));
+    // Maaş net yazılır; işverenin maliyeti brüt ücret + işveren payıdır.
+    const brut = Math.round(c.maas / (1 - ay<number>(d, 'vergi.isci_kesinti_orani')));
+    const ucret = brut + Math.round(brut * ay<number>(d, 'vergi.isveren_sgk_orani')) + Math.round((c.maas * c.mesaiSaat * ay<number>(d, 'insan.fazla_mesai_ucret_carpan')) / (m(d, 'ay_gun') * ay<number>(d, 'insan.calisan_is_saati')));
     fis(d, `Maaş tahakkuku: ${c.ad}`, [B('770', ucret), AL('335', ucret)]);
     borcEkle(d, ucret, d.gun + m(d, 'maas_odeme_gun'), c.ad, `Maaş: ${c.ad}`, 'diger');
     rap.personel += ucret;
@@ -151,7 +156,7 @@ function gelirVergisi(d: Dunya, kar: Kurus): Kurus {
   const dilimler = ay<{ ust: number | null; oran: number }[]>(d, 'vergi.gelir_vergisi_dilimleri');
   let alt = 0, vergi = 0;
   for (const dl of dilimler) {
-    const ust = dl.ust ?? Number.POSITIVE_INFINITY;
+    const ust = dl.ust === null ? Number.POSITIVE_INFINITY : yillikKurus(d, dl.ust);
     if (kar > alt) vergi += (Math.min(kar, ust) - alt) * dl.oran;
     alt = ust;
   }
@@ -217,6 +222,7 @@ function yilSonu(d: Dunya): void {
     satirlar.push(net > 0 ? B('570', net) : AL('570', -net));
     fis(d, 'Yıl sonu kapanışı', satirlar);
   }
+  d.pazar.yilIndeks = d.pazar.enflasyonIndeks; // yeni yılın yasal tutarları
   d.muhasebe.yilBasiKar = -net;
   d.magaza.vergiHazirlik = { ...d.magaza.vergiHazirlik, yilGelir: 0, yilGider: 0, geciciOdenen: 0 };
   ac(d, 'vergi', 'Yıl kapandı; vergi tahakkuk etti.', vergi);

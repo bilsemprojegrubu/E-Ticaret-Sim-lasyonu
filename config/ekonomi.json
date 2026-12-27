@@ -1,13 +1,13 @@
 {
   "_aciklama": "Ekonomi ayarları: enflasyon, kur, faiz, asgari ücret. Tüm değerler tahmindir; güncel değeri kontrol et.",
   "enflasyon_yillik": {
-    "deger": 0.3,
+    "deger": 0.2411,
     "birim": "oran/yıl",
     "aciklama": "Yıllık enflasyon. Gün gün yavaşça maliyetlere ve fiyatlara yansır.",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
-    "kontrol_et": true
+    "kaynak": "TCMB Piyasa Katılımcıları Anketi, Aralık 2026 (forbes.com.tr)",
+    "tarih": "2026-12-27",
+    "guven": "yüksek",
+    "kontrol_et": false
   },
   "enflasyon_fiyat_gecikme_gun": {
     "deger": 30,
@@ -28,21 +28,21 @@
     "kontrol_et": true
   },
   "kur_baslangic_usd_try": {
-    "deger": 4500,
+    "deger": 5168,
     "birim": "kuruş",
     "aciklama": "Başlangıç dolar kuru (kuruş cinsinden: 4500 = 45,00 TL).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
-    "kontrol_et": true
+    "kaynak": "TCMB Piyasa Katılımcıları Anketi, Aralık 2026 (forbes.com.tr)",
+    "tarih": "2026-12-27",
+    "guven": "yüksek",
+    "kontrol_et": false
   },
   "kur_yillik_artis": {
-    "deger": 0.32,
+    "deger": 0.1975,
     "birim": "oran/yıl",
     "aciklama": "Dolar kurunun yıllık ortalama artışı.",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "TCMB Piyasa Katılımcıları Anketi, Aralık 2026 (forbes.com.tr)",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   },
   "kur_gunluk_oynaklik": {
@@ -55,21 +55,21 @@
     "kontrol_et": true
   },
   "mevduat_faizi_yillik": {
-    "deger": 0.35,
+    "deger": 0,
     "birim": "oran/yıl",
     "aciklama": "Bankadaki nakit için yıllık faiz getirisi (sadece pozitif bakiyeye).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
+    "kaynak": "Vadesiz ticari hesap faiz getirmez varsayımı",
+    "tarih": "2026-12-27",
     "guven": "düşük",
     "kontrol_et": true
   },
   "eksi_hesap_faizi_yillik": {
-    "deger": 0.75,
+    "deger": 0.514,
     "birim": "oran/yıl",
     "aciklama": "Nakit sıfırın altına inince (eksi hesap) işleyen yıllık faiz.",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "TCMB azami kart/KMH faiz tablosu, 1/1/2027 satırı (tcmb.gov.tr)",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   },
   "baslangic_yili": {

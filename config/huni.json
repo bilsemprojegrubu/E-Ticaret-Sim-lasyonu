@@ -10,29 +10,29 @@
     "kontrol_et": true
   },
   "sayfa_sepet": {
-    "deger": 0.08,
+    "deger": 0.075,
     "birim": "oran",
     "aciklama": "Ürün sayfası → sepete ekleme oranı.",
-    "kaynak": "Görev metni, bölüm 10.2",
-    "tarih": "2026-12-18",
+    "kaynak": "braverytechnology.com 2026: Türkiye dönüşümü %1,8-2,5",
+    "tarih": "2026-12-27",
     "guven": "orta",
     "kontrol_et": true
   },
   "sepet_odeme": {
-    "deger": 0.45,
+    "deger": 0.42,
     "birim": "oran",
     "aciklama": "Sepet → ödemeye geçme oranı.",
-    "kaynak": "Görev metni, bölüm 10.2",
-    "tarih": "2026-12-18",
+    "kaynak": "Türkiye sepet terk oranı yaklaşık %72 (braverytechnology.com)",
+    "tarih": "2026-12-27",
     "guven": "orta",
     "kontrol_et": true
   },
   "odeme_siparis": {
-    "deger": 0.8,
+    "deger": 0.67,
     "birim": "oran",
     "aciklama": "Ödeme → sipariş oranı.",
-    "kaynak": "Görev metni, bölüm 10.2",
-    "tarih": "2026-12-18",
+    "kaynak": "Türkiye sepet terk oranı yaklaşık %72: 0,42 x 0,67 = 0,28",
+    "tarih": "2026-12-27",
     "guven": "orta",
     "kontrol_et": true
   },

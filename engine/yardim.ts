@@ -49,6 +49,9 @@ export function gider(d: Dunya, hesap: string, net: Kurus, aciklama: string, kdv
   return net + kdvT;
 }
 
+/** Yılda bir (1 Ocak) güncellenen tutarlar: asgari ücret, Bağ-Kur, vergi dilimleri, yasal cezalar, müşavir ücreti. */
+export function yillikKurus(d: Dunya, kurus: Kurus): Kurus { return Math.round(kurus * (d.pazar.yilIndeks ?? 1)); }
+
 export function enflasyonluKurus(d: Dunya, kurus: Kurus): Kurus { return Math.round(kurus * d.pazar.enflasyonIndeks); }
 
 function olayAktifMi(d: Dunya, o: { baslangic: number; bitis: number; urun?: string; kanal?: string }, urun?: string, kanal?: string): boolean {

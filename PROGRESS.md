@@ -84,3 +84,7 @@ Bkz. `SORULAR.md` ve `engine/etmenler.ts` (durum: yok / kısmi).
 - `ui/depo.ts`: kayıt IndexedDB'de (`eticaret-sim` / `kayit`), her kayıtta `navigator.storage.persist()` istenir. IndexedDB yoksa `localStorage`'a düşer; eski `localStorage` kaydı yüklemede okunur.
 - Tarayıcıda doğrulandı: Kaydet → IndexedDB'de 2.827 bayt, `localStorage` boş, sayfa yenilenince "Kaydı yükle" çalıştı, konsol hatası yok.
 - Henüz yok: kayıt sürümü için ayrı bir tarayıcı testi (yalnızca Node'da `kayitdosya` testleri var), Web Worker.
+
+## Gerçek değerlerle eşleştirme (2026-12-27)
+- Yaklaşık 100 değer kaynaklandı ya da "tahmin" diye işaretlendi: `docs/gercek-degerler.md`. Başlangıç ekranına sermaye ve "başka işte sigortalıyım" seçeneği eklendi. Test 79/79.
+- Eksik: eksi hesap limiti ve iflas akışı; talep tarafı için gerçek veri.

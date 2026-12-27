@@ -73,25 +73,25 @@
       },
       "genc": {
         "ad": "Genç avukat",
-        "ucret_kurus": 600000,
+        "ucret_kurus": 3000000,
         "tecrube": 0.5
       },
       "deneyimli": {
         "ad": "Deneyimli avukat",
-        "ucret_kurus": 2500000,
+        "ucret_kurus": 6200000,
         "tecrube": 0.85
       }
     },
     "birim": "",
     "aciklama": "Avukat tipleri: dava başına ücret ve tecrübe.",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "Karma, alan alan: docs/gercek-degerler.md",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   },
   "giderler_kurus": {
     "deger": {
-      "harc": 90000,
+      "harc": 93600,
       "bilirkisi": 400000,
       "tebligat": 35000,
       "hakem_basvuru": 0,
@@ -99,9 +99,9 @@
     },
     "birim": "kuruş",
     "aciklama": "Dava giderleri (tahmin).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "2026 başvurma harcı 732 TL x %27,83 (hukukcularevi.com)",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   },
   "kaybedince_karsi_gider_orani": {
@@ -178,29 +178,29 @@
         "mahkeme": "tuketici_hakem",
         "tutar_kurus": [
           20000,
-          1500000
+          2700000
         ]
       }
     },
     "birim": "",
     "aciklama": "Dava türleri ve tutar aralıkları (tahmin).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "Ticaret Bakanlığı 2025: 907.515 başvuru, 12,4 milyar TL (ortalama yaklaşık 13.600 TL)",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   },
   "dava_tur_dagilimi": {
     "deger": {
-      "tuketici": 0.5,
-      "ticari": 0.2,
-      "is": 0.1,
-      "marka": 0.1,
-      "vergi": 0.1
+      "tuketici": 0.02,
+      "ticari": 0.4,
+      "is": 0.18,
+      "marka": 0.2,
+      "vergi": 0.2
     },
     "birim": "oran",
     "aciklama": "Rastgele dava açılınca tür dağılımı.",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
+    "kaynak": "237.000 TL altı tüketici uyuşmazlığı mahkemeye değil hakem heyetine gider (Resmî Gazete 25.12.2026/33471); kalan paylar tahmin",
+    "tarih": "2026-12-27",
     "guven": "düşük",
     "kontrol_et": true
   },

@@ -86,3 +86,9 @@ Kaynak: `reports/Premium ev hizmetleri yüksek gelirli haneler.md`. Bu başlıkt
 - Bulunamayanlar: ev yöneticisi, özel aşçı, şoför, bahçıvan ücretleri; ajans komisyonu; zengin hanelerde fiyat esnekliği; hırsızlık/kırma/gelmeme sıklığı; personel devri.
 - Açık tasarım sorusu: haneyle doğrudan çalışan işçi (SGK ek m.9) ile şirket/platform modeli iki ayrı maliyet rejimi mi olsun?
 - Denge: reklamsız bir yıllık denemede premium kart yalnızca yaklaşık 10 ziyaret aldı ve sabit giderleri (770: 56 bin TL) karşılamadı. Ayarlanmadı; hangi oyun stratejisinin kâr getirmesi gerektiğine karar verilmeli.
+
+## Gerçek değerlerle eşleştirme (2026-12-27)
+Yukarıdaki eski Bağ-Kur (3.500 / 7.200 TL) ve veri cezası (5.000 TL taban) notları geçersizdir; güncel tablo `docs/gercek-degerler.md`.
+- "En az olan eşleştir" isteği şöyle yorumlandı: gerçekle fark en az olsun; yasal aralık varsa alt sınır alınsın.
+- Görev metnindeki olay sıklıkları (`siklik_pdf` alanında saklı) mikro işletme için abartılı bulundu ve düşürüldü. Resmi veri yalnızca denetim, KVKK, veri ihlali, hakem başvurusu ve asgari ücrette var; yangın, dava, hesap askıya alma gibi olayların sıklığı tahmin.
+- Bulunamayanlar: toptan alış fiyatları, yeni mağazanın ilk ay siparişi, küçük depo kirası, kahvenin KDV oranı için açık kaynak, 2027 gelir vergisi tebliği, mali müşavir tarifesinin resmi satırı (ikincil kaynak kullanıldı).

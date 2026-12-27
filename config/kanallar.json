@@ -8,8 +8,8 @@
         "trafik_payi": 0.25,
         "organik_baslangic": 0.08,
         "kurulum_kurus": 350000,
-        "aylik_bakim_kurus": 45000,
-        "alan_adi_yillik_kurus": 40000,
+        "aylik_bakim_kurus": 332900,
+        "alan_adi_yillik_kurus": 89900,
         "komisyon": 0,
         "hizmet_bedeli_kurus": 0,
         "odeme_vade_gun": [
@@ -31,24 +31,34 @@
         "trafik_payi": 0.38,
         "organik_baslangic": 0.3,
         "kurulum_kurus": 0,
-        "aylik_bakim_kurus": 15000,
+        "aylik_bakim_kurus": 0,
         "alan_adi_yillik_kurus": 0,
         "komisyon": null,
-        "hizmet_bedeli_kurus": 850,
+        "hizmet_bedeli_kurus": 1099,
         "odeme_vade_gun": [
           14,
-          30
+          14
         ],
         "odeme_saglayici_gerekli": 0,
         "site_hizi_ms": 1800,
         "mobil_uyum": 1,
         "guvenlik_sertifikasi": 1,
         "zorunlu_uyelik": 0,
-        "kargo_anlasma_indirimi": 0.3,
+        "kargo_anlasma_indirimi": 0,
         "kampanya_zorunlulugu": 1,
         "puan_esik": 3.5,
         "gecikme_esik": 0.12,
-        "yas_ilgi_agirligi": 0
+        "yas_ilgi_agirligi": 0,
+        "kargo_barem": [
+          [
+            19999,
+            3874
+          ],
+          [
+            34999,
+            7041
+          ]
+        ]
       },
       "pazaryeri_b": {
         "ad": "PazarYeri-B",
@@ -59,9 +69,9 @@
         "aylik_bakim_kurus": 0,
         "alan_adi_yillik_kurus": 0,
         "komisyon": null,
-        "hizmet_bedeli_kurus": 500,
+        "hizmet_bedeli_kurus": 1099,
         "odeme_vade_gun": [
-          7,
+          21,
           21
         ],
         "odeme_saglayici_gerekli": 0,
@@ -69,11 +79,21 @@
         "mobil_uyum": 1,
         "guvenlik_sertifikasi": 1,
         "zorunlu_uyelik": 0,
-        "kargo_anlasma_indirimi": 0.15,
+        "kargo_anlasma_indirimi": 0,
         "kampanya_zorunlulugu": 0,
         "puan_esik": 3.2,
         "gecikme_esik": 0.15,
-        "yas_ilgi_agirligi": 0
+        "yas_ilgi_agirligi": 0,
+        "kargo_barem": [
+          [
+            19999,
+            4399
+          ],
+          [
+            39999,
+            7599
+          ]
+        ]
       },
       "sosyal": {
         "ad": "Sosyal medya mağazası",
@@ -102,42 +122,42 @@
     },
     "birim": "",
     "aciklama": "Kanal tanımları: trafik payı (pazarın o kanaldan gelen kısmı), organik görünürlük başlangıcı, kurulum/bakım, komisyon (pazaryerinde kategoriye göre aşağıda), ödeme vadesi, kurallar.",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "Karma, alan alan: docs/gercek-degerler.md",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   },
   "pazaryeri_komisyon": {
     "deger": {
       "pazaryeri_a": {
-        "giyim": 0.19,
-        "elektronik": 0.09,
-        "aksesuar": 0.14,
-        "gida": 0.11,
-        "kozmetik": 0.16,
-        "ev": 0.15,
-        "kitap": 0.13,
+        "giyim": 0.2136,
+        "elektronik": 0.11,
+        "aksesuar": 0.2,
+        "gida": 0.1444,
+        "kozmetik": 0.1678,
+        "ev": 0.1766,
+        "kitap": 0.1856,
         "dijital": 0.2,
         "hizmet": 0.18,
-        "abonelik": 0.12
+        "abonelik": 0.1444
       },
       "pazaryeri_b": {
-        "giyim": 0.17,
-        "elektronik": 0.07,
-        "aksesuar": 0.12,
-        "gida": 0.1,
-        "kozmetik": 0.14,
-        "ev": 0.13,
-        "kitap": 0.1,
+        "giyim": 0.18,
+        "elektronik": 0.1113,
+        "aksesuar": 0.18,
+        "gida": 0.17,
+        "kozmetik": 0.17,
+        "ev": 0.18,
+        "kitap": 0.18,
         "dijital": 0.18,
         "hizmet": 0.16,
-        "abonelik": 0.1
+        "abonelik": 0.17
       }
     },
     "birim": "",
     "aciklama": "Pazaryeri komisyonu: kategoriye göre %5 ile %25 arası, satış fiyatı (KDV dahil) üzerinden. Tahmin.",
-    "kaynak": "Görev metni, bölüm 10.3",
-    "tarih": "2026-12-18",
+    "kaynak": "Pazaryeri komisyon karşılaştırması 2026 (cea.net.tr/pazaryeri-komisyon-oranlari); dijital ve hizmet oranları tahmin",
+    "tarih": "2026-12-27",
     "guven": "orta",
     "kontrol_et": true
   },

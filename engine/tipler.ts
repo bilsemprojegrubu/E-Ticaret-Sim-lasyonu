@@ -165,6 +165,8 @@ export interface AciklamaSatiri { etmen: string; metin: string; deger?: number }
 export interface Pazar {
   trend: Record<string, number>; viral: Record<string, { bitis: number; carpan: number }>;
   rakipler: Rakip[];
+  /** 1 Ocak'ta sabitlenen fiyat endeksi; eski kayıtlarda yoktur (1 sayılır). */
+  yilIndeks?: number;
   enflasyonIndeks: number; kur: number; kurSoku: { bitis: number; hedef: number } | null; faiz: number;
   aktifOlaylar: AktifOlay[];
   seo: number; marka: number; sosyal: number; eposta: number;

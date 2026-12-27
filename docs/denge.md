@@ -79,3 +79,36 @@ Küçük ve yalnızca fiziksel portföy zararda. Sebep: yıllık sabit gider yak
 ## Açık sorular
 - Bağ-Kur primi (3.500 TL/ay) PDF'te yok. Küçük portföyün zarar etmesi büyük ölçüde buna bağlı. Gerçek değer sorusu `SORULAR.md`'de.
 - Reklam doygunluğu ve tıklama başı maliyet tahmin. Gerçek veri bulunursa ayarlanmalı.
+
+# Dördüncü ölçüm: gerçek değerlerle eşleştirme (2026-12-27)
+
+Değerlerin listesi ve kaynakları: `docs/gercek-degerler.md` (`scripts/gercek-degerler.py` üretir). Ölçüm: `scripts/hayatta-kalma.ts`, 12 tohum.
+
+## Düzeltme: önceki ölçümler hatalıydı
+`portfoy.ts`, `tara.ts` ve `urun-taramasi.ts` satış hızını yanlış anahtarla okuyordu (`talep` anahtarı `ürün:kanal:grup` biçimindedir). Bot satışını 0 sanıp stoku doğru yenilemiyordu. Yukarıdaki üçüncü ölçümün kâr rakamları bu yüzden güvenilir değildir. Betikler düzeltildi.
+
+## Bu ölçümde bulunan motor hataları
+- **Alış zammı iki kez sayılıyordu:** Tedarikçi zamları enflasyonun üstüne kalıcı biniyordu (12. tohumda 3 yılda ek 4,8 kat). Artık zam, pazar fiyatı yetiştikçe erir.
+- **Yanlış fiyat girişi fazla sıktı:** %2 yerine %0,29.
+- **Eksik giderler:** Şahıs işletmesi mali müşavir ödemiyordu, çalışan maliyeti net ücretten hesaplanıyordu, kasadaki paraya kendiliğinden faiz işliyordu.
+
+## Sonuç (artıda = banka + stok + alacak − borç sıfırın üstünde)
+| Başlangıç | 1. yıl artıda | 2. yıl artıda |
+|---|---|---|
+| 50 bin TL, Bağ-Kurlu, tek ürün (kılıf) | 0/12 | 0/12 |
+| 50 bin TL, başka işte sigortalı, tek ürün (kılıf) | 12/12 | 11/12 |
+| 50 bin TL, başka işte sigortalı, 3 ürün | 12/12 | 12/12 |
+| 300 bin TL, Bağ-Kurlu, 4 ürün | 9/12 | 4/12 |
+| 50 bin TL, Bağ-Kurlu, dijital kurs | 11/12 | 11/12 |
+| 50 bin TL, Bağ-Kurlu, ev temizliği | 12/12 | 12/12 |
+| 100 bin TL, Bağ-Kurlu, damacana su | 11/12 | 9/12 |
+| 50 bin TL, Bağ-Kurlu, yemek kutusu | 1/12 | 0/12 |
+| Toplam | 68/96 (%71) | 59/96 (%61) |
+
+TÜİK 2025 iş demografisinde girişimlerin 1 yıl hayatta kalma oranı %74,2, 2 yıl %59,7. Sayılar yakın ama **bu bir doğrulama değildir**: senaryo karışımını biz seçtik, "artıda olmak" ile "kapanmamış olmak" aynı şey değildir ve talep değerleri tahmindir.
+
+## Hâlâ gerçek hayattan ayrılan noktalar
+- Yeni mağazanın ilk aylardaki sipariş sayısı ve organik görünürlüğü için veri bulunamadı; talep muhtemelen iyimser.
+- Eksi hesabın limiti yok; gerçekte banka bir noktada ödemeyi keser. Haciz ve iflas akışı da eksik.
+- Toptan alış maliyetlerinin çoğu tahmindir.
+- 2027 gelir vergisi dilimleri yayımlanmadığı için 2026 tarifesi yeniden değerleme oranıyla büyütüldü.

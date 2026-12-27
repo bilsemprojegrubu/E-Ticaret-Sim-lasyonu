@@ -4,8 +4,8 @@
     "deger": {
       "kart": {
         "ad": "Kredi/banka kartı",
-        "pay": 0.66,
-        "komisyon": 0.027,
+        "pay": 0.625,
+        "komisyon": 0.0299,
         "sabit_kurus": 25,
         "tahsilat_gun": [
           2,
@@ -16,7 +16,7 @@
       },
       "havale": {
         "ad": "Havale/EFT",
-        "pay": 0.26,
+        "pay": 0.292,
         "komisyon": 0,
         "sabit_kurus": 0,
         "tahsilat_gun": [
@@ -28,7 +28,7 @@
       },
       "kapida": {
         "ad": "Kapıda ödeme",
-        "pay": 0.03,
+        "pay": 0.035,
         "komisyon": 0,
         "sabit_kurus": 0,
         "tahsilat_gun": [
@@ -40,7 +40,7 @@
       },
       "diger": {
         "ad": "Diğer (cüzdan vb.)",
-        "pay": 0.05,
+        "pay": 0.048,
         "komisyon": 0.02,
         "sabit_kurus": 25,
         "tahsilat_gun": [
@@ -53,8 +53,8 @@
     },
     "birim": "",
     "aciklama": "Her yöntemin komisyonu, tahsilat gecikmesi, iade şekli ve teslim reddi riski ayrı. Başlangıç payları metinden.",
-    "kaynak": "Görev metni, bölüm 4-S",
-    "tarih": "2026-12-18",
+    "kaynak": "Karma, alan alan: docs/gercek-degerler.md",
+    "tarih": "2026-12-27",
     "guven": "orta",
     "kontrol_et": true
   },
@@ -68,13 +68,13 @@
     "kontrol_et": true
   },
   "komisyon_ust": {
-    "deger": 0.035,
+    "deger": 0.0339,
     "birim": "",
     "aciklama": "Ödeme komisyonu üst sınırı.",
-    "kaynak": "Görev metni, bölüm 10.3",
-    "tarih": "2026-12-18",
-    "guven": "orta",
-    "kontrol_et": true
+    "kaynak": "TCMB üye işyeri azami komisyon tablosu, Ocak 2027 (tcmb.gov.tr)",
+    "tarih": "2026-12-27",
+    "guven": "yüksek",
+    "kontrol_et": false
   },
   "taksit_ek_komisyon": {
     "deger": {

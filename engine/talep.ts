@@ -8,7 +8,7 @@ import type { Dunya, Rakip, Urun, TalepDokumu } from './tipler';
 
 export type UrunKarti = {
   ad: string; kategori: string; tip: string; kdv: 'g1' | 'g10' | 'g20'; temel_talep: number; fiyat_pazar_kurus: number; maliyet_kurus: number;
-  fiyat_duyarlilik: number; mevsim: number[]; hafta: number[]; kampanya_ilgisi: Record<string, number>; agirlik_kg: number; boyut_cm: number[];
+  fiyat_duyarlilik: number; mevsim: number[]; hafta: number[]; kampanya_ilgisi: Record<string, number>; agirlik_kg: number; yerel_teslim_kurus?: number; boyut_cm: number[];
   iade_orani: [number, number]; yeniden_satilabilir: number; fire: { kirilma: number; calinma: number; raf_omru_gun: number | null };
   min_adet_tedarik: number; tedarik_sure_gun: number; kalite_beklentisi: number; sepet_adedi_ort: number; cayma_istisnasi: string | null; trend_yillik: number;
   varyantlar?: { beden: Record<string, number>; renk: Record<string, number>; beden_iade_carpani: number };

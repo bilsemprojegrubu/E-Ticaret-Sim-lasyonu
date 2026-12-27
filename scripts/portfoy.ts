@@ -21,7 +21,7 @@ for (const tohum of [1, 2, 3, 4, 5, 6]) {
     if (process.env.FIYAT && g % 30 === 29) for (const [id, u] of ids) komutUygula(d, { t: 'fiyat', urun: id, fiyat: Math.round(kartlar(d)[u.kartId].fiyat_pazar_kurus * d.pazar.enflasyonIndeks) });
     if (g % 5 === 1) for (const [id, u] of ids) {
       const mal = kartlar(d)[u.kartId].maliyet_kurus; const son = d.gunluk.slice(-14);
-      const hiz = son.reduce((x, r) => x + (r.talep[id]?.siparis ?? 0), 0) / Math.max(1, son.length);
+      const hiz = son.reduce((x, r) => x + Object.entries(r.talep).reduce((y, [k, v]) => y + (k.startsWith(id + ':') ? v.siparis : 0), 0), 0) / Math.max(1, son.length);
       const st = d.magaza.urunler[id].partiler.reduce((x, p) => x + p.adet, 0) + d.tedarik.filter((x) => x.urun === id && x.durum === 'yolda').reduce((x, y) => x + y.adet, 0);
       const hedef = Math.ceil(Math.max(10, hiz * 30)); const al = Math.min(hedef - st, Math.floor((Math.max(0, d.para.banka) * 0.25) / Math.max(1, mal) / ids.length));
       if (al >= Math.max(5, hiz * 3) && al > 0) komutUygula(d, { t: 'tedarikSiparis', urun: id, adet: al });

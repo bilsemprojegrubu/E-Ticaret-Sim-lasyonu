@@ -892,11 +892,20 @@
     "kontrol_et": true
   },
   "ceza_taban_kurus": {
-    "deger": 500000,
+    "deger": 218487000,
     "birim": "kuruş",
     "aciklama": "Ciro çok düşükse bile ceza tavanı en az bu kadardır (5.000 TL).",
-    "kaynak": "Motor sabiti (kendi tahminim, PDF sayı vermiyor)",
-    "tarih": "2026-12-20",
+    "kaynak": "VUK Genel Tebliği 599, KVKK 2027 ceza tablosu (cottgroup.com): aydınlatma yükümlülüğü üst sınırı",
+    "tarih": "2026-12-27",
+    "guven": "yüksek",
+    "kontrol_et": false
+  },
+  "tedarik_zam_yetisme_gunluk": {
+    "deger": 0.01,
+    "birim": "oran/gün",
+    "aciklama": "Tedarikçi zammının enflasyona göre fazlasının her gün eriyen payı (pazar fiyatı yetişir).",
+    "kaynak": "Kaynak bulunamadı; tahmin",
+    "tarih": "2026-12-27",
     "guven": "düşük",
     "kontrol_et": true
   }

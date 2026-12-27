@@ -18,7 +18,7 @@ describe('gün atlama', () => {
 import { gelirTablosuSatirlari } from '../engine/muhasebe';
 describe('gelir tablosu', () => {
   it('maliyet, reklam ve ceza dahil tüm 6xx/7xx hesapları satır olur; toplam neti verir', () => {
-    const { d } = kurulu(8, 9500, 20000);
+    const { d } = kurulu(8, 17000, 20000);
     gunleriIlerle(d, 120);
     const s = gelirTablosuSatirlari(d);
     const kodlar = s.map((x) => x.hesap);
@@ -32,7 +32,7 @@ describe('kişisel veri şikâyeti oyuncu kararına bağlı', () => {
   const katalog = () => 'kvkk_sikayeti';
   it('kendi sitede ürün yoksa şikâyet gelmez', () => {
     for (const tohum of [1, 2, 3, 4, 5, 6]) {
-      const { d } = kurulu(tohum, 9500, 20000);
+      const { d } = kurulu(tohum, 17000, 20000);
       d.magaza.urunler = Object.fromEntries(Object.entries(d.magaza.urunler).map(([k, u]) => [k, { ...u, kanallar: u.kanallar.filter((x) => x !== 'kendi_site') }]));
       const rap = gunleriIlerle(d, 1500);
       expect(rap.flatMap((r) => r.olaylar)).not.toContain('Kişisel veri kurulu şikâyeti');

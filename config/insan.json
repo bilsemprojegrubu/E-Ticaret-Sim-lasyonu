@@ -100,12 +100,12 @@
     "kontrol_et": true
   },
   "temel_hata_olasiligi": {
-    "deger": 0.02,
+    "deger": 0.0029,
     "birim": "oran",
     "aciklama": "İşlem başına temel hata olasılığı (yanlış fiyat girişi, yanlış stok sayımı vb.).",
-    "kaynak": "Görev metni (yaklaşık tahmin, kendi bilgimle tamamlandı)",
-    "tarih": "2026-12-18",
-    "guven": "düşük",
+    "kaynak": "Garza ve ark. sistematik derleme: elle tek girişte alan başına hata %0,29 (ncbi.nlm.nih.gov/pmc/articles/PMC10775420)",
+    "tarih": "2026-12-27",
+    "guven": "orta",
     "kontrol_et": true
   },
   "islem_saat_basi": {
